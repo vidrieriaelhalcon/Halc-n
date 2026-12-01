@@ -90,13 +90,15 @@
         '<a class="card__shot" href="' + href + '" aria-label="Ver ficha y galería de ' + esc(p.name) + '">' +
           '<img src="' + esc(p.cover || p.image) + '" alt="' + esc(p.name) + '" loading="lazy" />' +
           '<span class="card__cat">' + esc(p.categoryLabel) + '</span>' +
-          '<span class="card__count">' +
-            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.4"/><path d="M21 16l-5-5-4 4-2-2-5 5" stroke-linecap="round"/></svg>' +
-            nPhotos +
-          '</span>' +
+          (nPhotos > 1
+            ? '<span class="card__count">' +
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.4"/><path d="M21 16l-5-5-4 4-2-2-5 5" stroke-linecap="round"/></svg>' +
+                nPhotos +
+              '</span>'
+            : "") +
           '<span class="card__view">' +
             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>' +
-            'Ver galería' +
+            (nPhotos > 1 ? "Ver galería" : "Ver ficha") +
           '</span>' +
         '</a>' +
         '<div class="card__body">' +

@@ -25,8 +25,7 @@ automáticamente con **GitHub Pages** desde la rama `main`.
 | `app.js` | Lógica de la página principal (filtros, búsqueda, tarjetas) |
 | `producto.js` | Lógica de la ficha de producto |
 | `404.html` | Redirección de respaldo para GitHub Pages |
-| `assets/` | **Fotografías originales del negocio** + `logo-halcon.png` |
-| `assets/referencia/` | Renders de apoyo (no son fotos del taller) |
+| `assets/` | **Solo fotografías originales del negocio** + `logo-halcon.png` |
 
 ### Cómo navega el visitante
 
@@ -63,11 +62,14 @@ window.EL_HALCON_CONFIG = {
 
 ### Regla de imágenes
 
-- **`assets/`** → solo fotografías originales del negocio. Cada tarjeta, cada
-  mosaico de colección y las secciones principales usan **una foto distinta**,
-  sin repetir imagen ni nombre entre tarjetas.
-- **`assets/referencia/`** → renders de apoyo. Solo aparecen *después* de la foto
-  original en la galería de la ficha, nunca como portada.
+En `assets/` **solo van fotografías originales del negocio**. No se usan imágenes
+generadas ni de banco.
+
+- Cada tarjeta y cada mosaico de colección usa **una foto distinta**: sin repetir
+  imagen ni nombre entre tarjetas.
+- Cada producto muestra **su propia foto** en la tarjeta y en la ficha.
+- Cuando envíes más fotos de un producto, se agregan a su campo `extra` y
+  aparecen como galería (la portada se agrega sola al inicio).
 
 ### Agregar fotos de obras reales
 
@@ -100,9 +102,7 @@ Todo vive en `data.js`, arreglo `products`. La estructura de un producto:
   highlights: [                       // exactamente 3 bloques "Por qué elegirlo"
     { title: "…", text: "…" }
   ],
-  extra: [                            // fotos de apoyo; la portada se agrega sola
-    { src: "assets/referencia/…jpg", caption: "Descripción de la foto" }
-  ],
+  extra: [],                          // fotos adicionales del mismo producto
   specs: ["…"],                       // lista de especificaciones
   finishes: ["Blanco", "Negro"],      // opciones del selector de acabado
   applications: ["Fachadas", "Salas"] // etiquetas "Ideal para"
@@ -164,8 +164,7 @@ git push origin main
 
 ## Pendientes sugeridos
 
-- Reemplazar los renders de `assets/referencia/` por fotografías de trabajos
-  reales cuando estén disponibles.
+- Integrar las fotografías de obras reales en `works.js`.
 - Confirmar nombres, descripciones y acabados de cada producto.
 - Agregar precios si se decide publicarlos.
 - Dominio propio (`vidrieriaelhalcon.com`) apuntando a GitHub Pages.

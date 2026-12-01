@@ -46,12 +46,18 @@ window.Halcon = (function () {
   function product(id) {
     return DATA.products.find(function (p) { return p.id === id; }) || null;
   }
-  /** galería completa = foto original de portada + fotos extra de apoyo */
+  /** galería = foto de portada del producto + fotos extra (si las hay) */
   function galleryOf(p) {
+    var seen = {};
     var list = [];
-    if (p.cover || p.image) list.push({ src: p.cover || p.image, caption: p.name });
+    function push(src, caption) {
+      if (!src || seen[src]) return;
+      seen[src] = 1;
+      list.push({ src: src, caption: caption || "" });
+    }
+    push(p.cover || p.image, p.name);
     (p.extra || p.gallery || []).forEach(function (g) {
-      if (g && g.src) list.push({ src: g.src, caption: g.caption || "" });
+      if (g && g.src) push(g.src, g.caption);
     });
     return list;
   }

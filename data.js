@@ -69,10 +69,7 @@ window.EL_HALCON_DATA = {
         { title: "Cierre hermético", text: "Sellado perimetral contra polvo, viento y lluvia." },
         { title: "Acabado duradero", text: "Pintura electrostática en blanco, negro, bronce o natural." }
       ],
-      extra: [
-        { src: "assets/referencia/ventana-francesa-fachada.jpg", caption: "Referencia de aplicación en fachada" },
-        { src: "assets/referencia/ventana-francesa-interior.jpg", caption: "Referencia de aplicación en sala" }
-      ],
+      extra: [],
       specs: [
         "Perfilería de aluminio en tonos blanco, negro, bronce o natural",
         "Vidrio claro, bronce, gris o templado",
@@ -97,9 +94,7 @@ window.EL_HALCON_DATA = {
         { title: "Silencio real", text: "Reduce el ruido de calle y vecindario." },
         { title: "Cero corrosión", text: "No se oxida ni requiere pintura." }
       ],
-      extra: [
-        { src: "assets/referencia/ventana-pvc-interior.jpg", caption: "Referencia de perfil multicámara" }
-      ],
+      extra: [],
       specs: [
         "Perfiles multicámara con refuerzo interno",
         "Excelente aislamiento acústico y térmico",
@@ -124,9 +119,7 @@ window.EL_HALCON_DATA = {
         { title: "Cedazo integrado", text: "Protección contra insectos sin marco adicional." },
         { title: "Deslizamiento suave", text: "Rodamientos silenciosos de alta duración." }
       ],
-      extra: [
-        { src: "assets/referencia/ventana-europeo-sala.jpg", caption: "Referencia de corrediza con cedazo integrado" }
-      ],
+      extra: [],
       specs: [
         "Perfilería robusta y acabado arquitectónico limpio",
         "Deslizamiento suave y cierre hermético",
@@ -152,9 +145,7 @@ window.EL_HALCON_DATA = {
         { title: "Vidrio de seguridad", text: "Templado o laminado según el uso." },
         { title: "A la medida", text: "De 2 a 4 hojas según tu espacio." }
       ],
-      extra: [
-        { src: "assets/referencia/puerta-corrediza-terraza.jpg", caption: "Referencia de corrediza de piso a techo" }
-      ],
+      extra: [],
       specs: [
         "Rieles de aluminio reforzado con rodamientos silenciosos",
         "Vidrio templado o laminado de seguridad",
@@ -256,9 +247,7 @@ window.EL_HALCON_DATA = {
         { title: "Con cerradura", text: "Puertas traseras que protegen tu producto." },
         { title: "Niveles a medida", text: "Ajustamos alturas y cantidad de repisas." }
       ],
-      extra: [
-        { src: "assets/referencia/vitrina-comercio.jpg", caption: "Referencia de vitrina iluminada en local" }
-      ],
+      extra: [],
       specs: [
         "Estructura en aluminio natural, negro o champagne",
         "Entrepaños de vidrio con cantos pulidos",
@@ -283,9 +272,7 @@ window.EL_HALCON_DATA = {
         { title: "Ventanilla de atención", text: "Vidrio protector en el punto de cobro." },
         { title: "Módulo adaptable", text: "Se ajusta a la forma de tu recepción." }
       ],
-      extra: [
-        { src: "assets/referencia/taquillera-modulo.jpg", caption: "Referencia de módulo con ventanilla de vidrio" }
-      ],
+      extra: [],
       specs: [
         "Estructura firme en perfilería de aluminio comercial",
         "Gavetas inferiores con haladeras y cerradura",
@@ -312,9 +299,7 @@ window.EL_HALCON_DATA = {
         { title: "3 mm a 10 mm", text: "El espesor correcto para cada uso." },
         { title: "Canto biselado", text: "Acabado brillante que realza el borde." }
       ],
-      extra: [
-        { src: "assets/referencia/vidrio-mesa.jpg", caption: "Referencia de cubierta redonda de vidrio" }
-      ],
+      extra: [],
       specs: [
         "Cortes rectos, redondos y formas especiales",
         "Espesores desde 3 mm hasta 10 mm",

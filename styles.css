@@ -417,6 +417,43 @@ p{margin:0}
 }
 .work:hover .work__cap,.work:focus-visible .work__cap{opacity:1;transform:translateY(0)}
 
+/* ───────────── BANDA DE SERVICIO ───────────── */
+.band{padding-block:clamp(28px,3.6vw,44px);border-block:1px solid var(--line)}
+.band--gold{background:var(--gold-wash);border-color:rgba(185,152,90,.26)}
+.band__inner{display:flex;flex-wrap:wrap;align-items:center;gap:clamp(16px,2.4vw,30px)}
+.band__mark{
+  display:grid;place-items:center;width:52px;height:52px;flex:0 0 52px;
+  border-radius:50%;background:var(--ink);color:var(--gold-2);
+}
+.band__mark svg{display:block;width:23px;height:23px;max-width:23px;max-height:23px}
+.band__copy{flex:1 1 260px;min-width:0}
+.band__copy h3{
+  font-family:"Fraunces",Georgia,serif;font-weight:500;
+  font-size:clamp(1.05rem,1.9vw,1.4rem);letter-spacing:-.02em;margin-bottom:5px;
+}
+.band__copy p{font-size:.875rem;color:var(--tx-2);line-height:1.65;max-width:64ch}
+
+/* ───────────── OBRAS: ESPACIO RESERVADO ───────────── */
+.works-soon{
+  display:flex;flex-direction:column;align-items:center;text-align:center;
+  padding:clamp(34px,4.6vw,60px) clamp(20px,4vw,44px);
+  border:1px dashed rgba(255,255,255,.2);border-radius:var(--r-lg);
+  background:rgba(255,255,255,.028);
+}
+.works-soon__mark{
+  display:grid;place-items:center;width:54px;height:54px;margin-bottom:16px;
+  border-radius:50%;border:1px solid rgba(185,152,90,.4);color:var(--gold-2);
+}
+.works-soon__mark svg{display:block;width:23px;height:23px;max-width:23px;max-height:23px}
+.works-soon__title{
+  font-family:"Fraunces",Georgia,serif;font-size:clamp(1.08rem,2vw,1.38rem);
+  color:var(--paper);margin-bottom:10px;
+}
+.works-soon__text{
+  font-size:.9rem;color:rgba(247,244,238,.55);line-height:1.7;
+  max-width:56ch;margin-bottom:22px;
+}
+
 /* ───────────── PASOS ───────────── */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,3vw,44px);counter-reset:s}
 .step{position:relative;padding-top:26px;border-top:1px solid var(--line)}
