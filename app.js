@@ -106,7 +106,8 @@
           '<h3 class="card__name">' + esc(p.name) + '</h3>' +
           '<p class="card__desc">' + esc(p.shortDesc) + '</p>' +
           '<div class="card__foot">' +
-            '<a class="card__open" href="' + href + '">Ficha y galería' +
+            '<a class="card__open" href="' + href + '">' +
+              (nPhotos > 1 ? "Ficha y galería" : "Ver ficha") +
               '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>' +
             '</a>' +
             '<button class="pick" type="button" data-pick="' + esc(p.id) + '" ' +
