@@ -129,6 +129,32 @@ window.EL_HALCON_DATA = {
       finishes: ["Negro", "Bronce", "Blanco", "Natural"],
       applications: ["Terrazas", "Salas familiares", "Apartamentos", "Locales"]
     },
+
+    {
+      id: "ventanas-solaire",
+      name: "Ventanas Solaire",
+      category: "ventanas",
+      categoryLabel: "Ventanas",
+      badge: "Ventilación Regulable",
+      cover: "assets/cat-ventanas.jpg",
+      shortDesc: "Paletas de vidrio orientables para regular el aire fresco y la luz natural en cocinas, baños y pasillos.",
+      details:
+        "Las ventanas Solaire son la solución práctica para áreas que requieren ventilación constante y controlada con privacidad.",
+      highlights: [
+        { title: "Aire a tu medida", text: "Gira las paletas y regula la entrada de aire." },
+        { title: "Privacidad", text: "Vidrio bronce o polarizado que filtra la vista." },
+        { title: "Ideal en húmedos", text: "Perfecta para baños y cocinas." }
+      ],
+      extra: [],
+      specs: [
+        "Paletas de vidrio graduables con mecanismo resistente",
+        "Vidrio claro, bronce o polarizado",
+        "Fácil limpieza y mantenimiento",
+        "Opción de cedazo integrado"
+      ],
+      finishes: ["Natural", "Blanco", "Negro"],
+      applications: ["Baños", "Cocinas", "Pasillos", "Lavanderías"]
+    },
     /* ─────────── PUERTAS (4 fotos originales) ─────────── */
     {
       id: "puertas-corredizas",
@@ -156,28 +182,30 @@ window.EL_HALCON_DATA = {
       applications: ["Terrazas", "Oficinas", "Divisiones", "Balcones"]
     },
     {
-      id: "puerta-embisagrada-cuadricula",
-      name: "Puerta Embisagrada de Cuadrícula",
+      id: "puerta-embisagrada-cuadricula-hielo",
+      name: "Puerta Embisagrada de Cuadrícula o Vidrio Hielo",
       category: "puertas",
       categoryLabel: "Puertas",
       badge: "Privacidad & Estilo",
       cover: "assets/puerta-cuadricula-clasica.jpg",
-      shortDesc: "Cuadrícula clásica con bisagras reforzadas para entradas principales, cocinas y divisiones interiores.",
+      shortDesc: "Elige entre el encanto de la cuadrícula clásica o la privacidad luminosa del vidrio hielo con cierre hidráulico.",
       details:
-        "Puerta abatible con bisagras reforzadas para uso diario continuo, con cuadrícula clásica tradicional que aporta presencia y ventilación.",
+        "Puerta abatible con bisagras reforzadas para entradas principales, cocinas, patios o divisiones interiores. Disponible con cuadrícula clásica tradicional o vidrio hielo esmerilado.",
       highlights: [
-        { title: "Cuadrícula clásica", text: "Divisiones simétricas con perfilería de aluminio." },
-        { title: "Bisagras firmes", text: "Reforzadas para uso diario continuo." },
-        { title: "Sellado limpio", text: "Chapa de seguridad y cierre perimetral parejo." }
+        { title: "Dos acabados", text: "Cuadrícula clásica o vidrio hielo esmerilado." },
+        { title: "Cierre hidráulico", text: "Brazo cierrapuertas opcional para alto tránsito." },
+        { title: "Bisagras firmes", text: "Reforzadas para uso diario continuo." }
       ],
-      extra: [],
+      extra: [
+        { src: "assets/puerta-vidrio-hielo.jpg", caption: "Variante en vidrio hielo esmerilado" }
+      ],
       specs: [
         "Bisagras reforzadas para uso diario continuo",
-        "Cuadrícula clásica con perfilería de aluminio",
+        "Disponible en cuadrícula clásica o vidrio hielo",
         "Opción de brazo hidráulico cierrapuertas",
         "Chapa de seguridad y sellado perimetral limpio"
       ],
-      finishes: ["Natural", "Blanco", "Negro", "Bronce"],
+      finishes: ["Cuadrícula clásica", "Vidrio hielo"],
       applications: ["Entradas", "Cocinas", "Patios", "Divisiones"]
     },
     {
@@ -259,7 +287,7 @@ window.EL_HALCON_DATA = {
     },
     {
       id: "taquilleras",
-      name: "Taquilleras",
+      name: "Taquilleras de Aluminio y Vidrio",
       category: "vitrinas",
       categoryLabel: "Vitrinas",
       badge: "Módulos & Gavetas",
@@ -286,7 +314,7 @@ window.EL_HALCON_DATA = {
     /* ─────────── ESPEJOS Y CORTES (1 foto original) ─────────── */
     {
       id: "cortes-de-vidrio",
-      name: "Cortes de Vidrio a la Medida",
+      name: "Espejos y Cortes de Vidrio a la Medida",
       category: "vidrio",
       categoryLabel: "Espejos y cortes",
       badge: "Corte de Precisión",
@@ -335,6 +363,33 @@ window.EL_HALCON_DATA = {
       ],
       finishes: ["Negro mate", "Anticorrosivo", "Madera"],
       applications: ["Accesos", "Portones", "Bodegas", "Exteriores"]
+    },
+
+    {
+      id: "aluminio-mayor-menor",
+      name: "Aluminio por Mayor y Menor",
+      category: "metal",
+      categoryLabel: "Aluminio y metal",
+      badge: "Venta Directa",
+      cover: "assets/cat-aluminio.jpg",
+      shortDesc: "Perfiles, tubos, ángulos y accesorios de aluminio por mayor y menor para instaladores y proyectos propios.",
+      details:
+        "Contamos con amplio surtido en perfilería de aluminio arquitectónico para ventanas, puertas y vitrinas, con atención tanto a contratistas como a clientes particulares.",
+      highlights: [
+        { title: "Surtido amplio", text: "Perfiles para ventana, puerta y vitrina." },
+        { title: "Por barra o lote", text: "Compra la cantidad exacta que necesitas." },
+        { title: "Asesoría técnica", text: "Más de 25 años eligiendo el perfil correcto." }
+      ],
+      extra: [],
+      specs: [
+        "Perfiles para ventanas, puertas y vitrinas",
+        "Acabados natural, blanco, negro y bronce",
+        "Venta por barra, lote o proyecto completo",
+        "Asesoría con más de 25 años de experiencia"
+      ],
+      finishes: ["Natural", "Blanco", "Negro", "Bronce"],
+      applications: ["Instaladores", "Contratistas", "Talleres", "Proyectos"]
     }
+
   ]
 };
