@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Outfit:wght@300;400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" />
-  <link rel="icon" href="assets/logo-halcon.jpg" />
+  <link rel="icon" href="assets/logo-halcon.png" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -16,7 +16,7 @@
     "name": "Vidriería El Halcón",
     "description": "Fabricación e instalación de ventanas, puertas, vitrinas, espejos, puertas metálicas y venta de aluminio por mayor y menor.",
     "telephone": "+50322815247",
-    "image": "assets/logo-halcon.jpg",
+    "image": "assets/logo-halcon.png",
     "priceRange": "$$",
     "areaServed": { "@type": "Country", "name": "El Salvador" },
     "address": { "@type": "PostalAddress", "addressCountry": "SV", "addressRegion": "San Salvador" },
@@ -37,7 +37,7 @@
   <header class="hdr" id="top">
     <div class="hdr__bar wrap">
       <a href="index.html" class="hdr__brand" aria-label="Vidriería El Halcón — inicio">
-        <img src="assets/logo-halcon.jpg" alt="Vidriería El Halcón" class="hdr__logo" width="120" height="40" />
+        <img src="assets/logo-halcon.png" alt="Vidriería El Halcón" class="hdr__logo" width="380" height="159" />
       </a>
 
       <nav class="hdr__nav" aria-label="Navegación principal">
@@ -154,9 +154,9 @@
             <h2 class="sec-title">Todo lo que podemos fabricar para ti</h2>
           </div>
           <p class="sec-lede">
-            Abre cualquier ficha para ver su galería completa. Marca con el
-            <span class="inline-add">+</span> los productos que te interesan y arma una
-            sola cotización al final.
+            Abre la ficha de cada producto para ver sus detalles. Marca con el
+            <span class="inline-add">+</span> los que te interesan y arma una sola
+            cotización al final.
           </p>
         </div>
 
@@ -197,6 +197,20 @@
       </div>
     </section>
 
+    <!-- ══════════ SERVICIO: MAYOREO ══════════ -->
+    <section class="band band--gold">
+      <div class="wrap band__inner">
+        <div class="band__mark">
+          <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 4-9 4-9-4 9-4z"/><path d="M3 12l9 4 9-4"/><path d="M3 17l9 4 9-4"/></svg>
+        </div>
+        <div class="band__copy">
+          <h3>También vendemos aluminio por mayor y menor</h3>
+          <p>Perfiles, tubos, ángulos y accesorios de aluminio arquitectónico para instaladores, talleres y proyectos. Acabados natural, blanco, negro y bronce.</p>
+        </div>
+        <a class="btn btn--dark" href="tel:22815247">Consultar existencias</a>
+      </div>
+    </section>
+
     <!-- ══════════ OBRAS REALES ══════════ -->
     <section class="section section--dark" id="obras">
       <div class="wrap">
@@ -211,35 +225,17 @@
           </p>
         </div>
 
-        <div class="works" id="works">
-          <button class="work work--tall" data-full="assets/showroom-halcon.jpg" data-cap="Nuestro showroom en San Salvador">
-            <img src="assets/showroom-halcon.jpg" alt="Showroom de Vidriería El Halcón" loading="lazy" />
-            <span class="work__cap">Showroom</span>
-          </button>
-          <button class="work" data-full="assets/ventana-francesa.jpg" data-cap="Ventana francesa fabricada a la medida">
-            <img src="assets/ventana-francesa.jpg" alt="Ventana francesa terminada" loading="lazy" />
-            <span class="work__cap">Ventana francesa</span>
-          </button>
-          <button class="work" data-full="assets/espejos-cortes.jpg" data-cap="Corte circular de vidrio con canto pulido">
-            <img src="assets/espejos-cortes.jpg" alt="Corte circular de vidrio" loading="lazy" />
-            <span class="work__cap">Corte circular</span>
-          </button>
-          <button class="work work--wide" data-full="assets/promo-halcon.jpg" data-cap="Acceso con puerta y ventanal instalados">
-            <img src="assets/promo-halcon.jpg" alt="Puerta y ventanal instalados" loading="lazy" />
-            <span class="work__cap">Instalación de acceso</span>
-          </button>
-          <button class="work" data-full="assets/taquilleras.jpg" data-cap="Taquilleras de aluminio y vidrio terminadas">
-            <img src="assets/taquilleras.jpg" alt="Taquilleras terminadas" loading="lazy" />
-            <span class="work__cap">Taquilleras</span>
-          </button>
-          <button class="work" data-full="assets/puerta-metalica.jpg" data-cap="Puerta metálica decorativa a la medida">
-            <img src="assets/puerta-metalica.jpg" alt="Puerta metálica decorativa" loading="lazy" />
-            <span class="work__cap">Puerta metálica</span>
-          </button>
-          <button class="work" data-full="assets/vitrina-vidrio.jpg" data-cap="Vitrina de mostrador con entrepaños de vidrio">
-            <img src="assets/vitrina-vidrio.jpg" alt="Vitrina de mostrador" loading="lazy" />
-            <span class="work__cap">Vitrina de mostrador</span>
-          </button>
+        <div class="works" id="works" hidden></div>
+
+        <div class="works-soon" id="worksSoon">
+          <div class="works-soon__mark">
+            <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 16l-5-5-4 4-2-2-5 5"/></svg>
+          </div>
+          <p class="works-soon__title">Espacio reservado para nuestras obras</p>
+          <p class="works-soon__text">Aquí se publicarán las fotografías de los trabajos terminados. Si quieres ver ejemplos de algún producto en particular, escríbenos y te enviamos fotos directo por WhatsApp.</p>
+          <a class="btn btn--gold btn--sm" href="#" id="worksWa" target="_blank" rel="noopener">
+            <span class="wa-icon"></span> Pedir fotos por WhatsApp
+          </a>
         </div>
       </div>
     </section>
@@ -260,7 +256,7 @@
           <li class="step">
             <span class="step__n">01</span>
             <h3>Explora y marca</h3>
-            <p>Abre las fichas, mira las galerías y agrega con <strong>+</strong> todo lo que te interesa.</p>
+            <p>Abre las fichas de los productos y agrega con <strong>+</strong> todo lo que te interesa.</p>
           </li>
           <li class="step">
             <span class="step__n">02</span>
@@ -285,7 +281,8 @@
     <section class="section" id="nosotros">
       <div class="wrap about">
         <div class="about__media">
-          <img src="assets/showroom-halcon.jpg" alt="Fachada del showroom de Vidriería El Halcón" />
+          <img class="about__img-main" src="assets/showroom-halcon.jpg" alt="Fachada del showroom de Vidriería El Halcón" />
+          <img class="about__img-alt" src="assets/promo-halcon.jpg" alt="Puerta y ventanal instalados por Vidriería El Halcón" loading="lazy" />
           <div class="about__badge">
             <strong>+25</strong>
             <span>años<br />en el rubro</span>
@@ -338,7 +335,7 @@
   <footer class="ftr">
     <div class="wrap ftr__grid">
       <div class="ftr__brand">
-        <img src="assets/logo-halcon.jpg" alt="Vidriería El Halcón" />
+        <img src="assets/logo-halcon.png" alt="Vidriería El Halcón" />
         <p>Vidrio, aluminio, PVC y metal fabricados a la medida.<br />Más de 25 años de experiencia.</p>
       </div>
       <nav class="ftr__col" aria-label="Colecciones">
@@ -417,6 +414,7 @@
 
   <script src="config.js"></script>
   <script src="data.js"></script>
+  <script src="works.js"></script>
   <script src="quote.js"></script>
   <script src="shared.js"></script>
   <script src="app.js"></script>

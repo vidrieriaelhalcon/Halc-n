@@ -17,14 +17,15 @@ automáticamente con **GitHub Pages** desde la rama `main`.
 | `index.html` | Página principal: hero, colecciones, portafolio, obras reales, proceso y nosotros |
 | `producto.html` | Ficha de producto con galería completa, especificaciones y relacionados |
 | `styles.css` | Sistema de diseño completo (tokens, componentes, responsive) |
-| `data.js` | **Contenido editable:** colecciones y los 12 productos con sus galerías |
+| `data.js` | **Contenido editable:** colecciones y los 11 productos |
+| `works.js` | **Fotos de obras reales** (lista a llenar) |
 | `config.js` | **Datos de contacto:** WhatsApp, teléfono y nombre del negocio |
 | `quote.js` | Sistema de cotización (lista persistente en `localStorage`) |
 | `shared.js` | Componentes comunes: header, panel de cotización, lightbox, avisos |
 | `app.js` | Lógica de la página principal (filtros, búsqueda, tarjetas) |
 | `producto.js` | Lógica de la ficha de producto |
 | `404.html` | Redirección de respaldo para GitHub Pages |
-| `assets/` | Fotografías optimizadas (1600 px máx., calidad 82) |
+| `assets/` | **Solo fotografías originales del negocio** + `logo-halcon.png` |
 
 ### Cómo navega el visitante
 
@@ -59,6 +60,31 @@ window.EL_HALCON_CONFIG = {
 > Si cambias el número, actualiza también el texto visible en `index.html` y
 > `producto.html` (aparece como `7306-0376` en el pie de página).
 
+### Regla de imágenes
+
+En `assets/` **solo van fotografías originales del negocio**. No se usan imágenes
+generadas ni de banco.
+
+- Cada tarjeta y cada mosaico de colección usa **una foto distinta**: sin repetir
+  imagen ni nombre entre tarjetas.
+- Cada producto muestra **su propia foto** en la tarjeta y en la ficha.
+- Cuando envíes más fotos de un producto, se agregan a su campo `extra` y
+  aparecen como galería (la portada se agrega sola al inicio).
+
+### Agregar fotos de obras reales
+
+Edita `works.js`:
+
+```js
+window.EL_HALCON_WORKS = [
+  { src: "assets/obra-01.jpg", caption: "Ventanal para casa en Soyapango" },
+  { src: "assets/obra-02.jpg", caption: "Vitrina para panadería", size: "tall" },
+];
+```
+
+Mientras la lista esté vacía, la sección muestra un aviso de espacio reservado
+con un botón para pedir fotos por WhatsApp.
+
 ### Agregar, quitar o editar un producto
 
 Todo vive en `data.js`, arreglo `products`. La estructura de un producto:
@@ -70,15 +96,13 @@ Todo vive en `data.js`, arreglo `products`. La estructura de un producto:
   category: "ventanas",               // ventanas | puertas | vitrinas | vidrio | metal
   categoryLabel: "Ventanas",
   badge: "Clásico & Elegante",
-  cover: "assets/ventana-francesa-fachada.jpg",
+  cover: "assets/ventana-francesa.jpg",   // SIEMPRE foto original del negocio
   shortDesc: "…",                     // aparece en la tarjeta
   details: "…",                       // aparece en la ficha
   highlights: [                       // exactamente 3 bloques "Por qué elegirlo"
     { title: "…", text: "…" }
   ],
-  gallery: [                          // todas las fotos de la ficha
-    { src: "assets/…jpg", caption: "Descripción de la foto" }
-  ],
+  extra: [],                          // fotos adicionales del mismo producto
   specs: ["…"],                       // lista de especificaciones
   finishes: ["Blanco", "Negro"],      // opciones del selector de acabado
   applications: ["Fachadas", "Salas"] // etiquetas "Ideal para"
@@ -128,6 +152,8 @@ git push origin main
 
 - **Tipografías:** Fraunces (títulos, serif editorial), Outfit (interfaz) y DM Sans (texto).
 - **Paleta:** obsidiana `#0d0c0b`, hueso `#f7f4ee`, rojo Halcón `#c0131b`, oro `#b9985a`.
+  El encabezado y el pie usan **negro puro** (`#000000`) para que el logo
+  transparente se integre sin que se note el borde.
 - **Responsive:** puntos de quiebre en 1080 px, 820 px y 640 px.
 - **Accesibilidad:** foco visible, `alt` en todas las imágenes, navegación por teclado
   en galerías (← → Esc) y respeto a `prefers-reduced-motion`.
@@ -138,7 +164,7 @@ git push origin main
 
 ## Pendientes sugeridos
 
-- Reemplazar las fotos de referencia (las generadas por IA) por fotografías de
-  trabajos reales del taller cuando estén disponibles.
+- Integrar las fotografías de obras reales en `works.js`.
+- Confirmar nombres, descripciones y acabados de cada producto.
 - Agregar precios si se decide publicarlos.
 - Dominio propio (`vidrieriaelhalcon.com`) apuntando a GitHub Pages.

@@ -84,19 +84,21 @@
 
     grid.innerHTML = list.map(function (p) {
       var picked = H.has(p.id);
-      var nPhotos = (p.gallery || []).length;
+      var nPhotos = H.galleryOf(p).length;
       var href = "producto.html?p=" + encodeURIComponent(p.id);
       return '<article class="card' + (picked ? " is-picked" : "") + '" data-id="' + esc(p.id) + '">' +
         '<a class="card__shot" href="' + href + '" aria-label="Ver ficha y galería de ' + esc(p.name) + '">' +
           '<img src="' + esc(p.cover || p.image) + '" alt="' + esc(p.name) + '" loading="lazy" />' +
           '<span class="card__cat">' + esc(p.categoryLabel) + '</span>' +
-          '<span class="card__count">' +
-            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.4"/><path d="M21 16l-5-5-4 4-2-2-5 5" stroke-linecap="round"/></svg>' +
-            nPhotos +
-          '</span>' +
+          (nPhotos > 1
+            ? '<span class="card__count">' +
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.4"/><path d="M21 16l-5-5-4 4-2-2-5 5" stroke-linecap="round"/></svg>' +
+                nPhotos +
+              '</span>'
+            : "") +
           '<span class="card__view">' +
             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>' +
-            'Ver galería' +
+            (nPhotos > 1 ? "Ver galería" : "Ver ficha") +
           '</span>' +
         '</a>' +
         '<div class="card__body">' +
@@ -135,12 +137,40 @@
     });
   }
 
-  /* ══════════ OBRAS REALES ══════════ */
-  UI.$$(".work").forEach(function (w) {
-    w.addEventListener("click", function () {
-      UI.openLb([{ src: w.dataset.full, caption: w.dataset.cap }], 0);
-    });
-  });
+  /* ══════════ OBRAS REALES ══════════
+     Las fotos viven en works.js (window.EL_HALCON_WORKS).
+     Mientras la lista esté vacía se muestra el aviso de espacio reservado. */
+  var worksEl = $("#works"), worksSoon = $("#worksSoon");
+  var WORKS = window.EL_HALCON_WORKS || [];
+
+  if (worksEl && worksSoon) {
+    if (WORKS.length) {
+      worksSoon.hidden = true;
+      worksEl.hidden = false;
+      worksEl.innerHTML = WORKS.map(function (w, i) {
+        return '<button class="work' + (w.size === "tall" ? " work--tall" : w.size === "wide" ? " work--wide" : "") + '" ' +
+          'type="button" data-work="' + i + '">' +
+          '<img src="' + esc(w.src) + '" alt="' + esc(w.caption || "Trabajo realizado") + '" loading="lazy" />' +
+          (w.caption ? '<span class="work__cap">' + esc(w.caption) + '</span>' : "") +
+        '</button>';
+      }).join("");
+      worksEl.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-work]");
+        if (!b) return;
+        var idx = parseInt(b.dataset.work, 10);
+        UI.openLb(WORKS.map(function (w) { return { src: w.src, caption: w.caption }; }), idx);
+      });
+    } else {
+      worksEl.hidden = true;
+      worksSoon.hidden = false;
+    }
+  }
+
+  /* WhatsApp para pedir fotos de referencia */
+  var worksWa = $("#worksWa");
+  if (worksWa) {
+    worksWa.href = H.waUrl("Hola Vidriería El Halcón, me gustaría ver fotos de trabajos que hayan hecho. ¿Me pueden enviar algunas?");
+  }
 
   /* ══════════ FOOTER: filtro por colección ══════════ */
   UI.$$("[data-goto-cat]").forEach(function (a) {

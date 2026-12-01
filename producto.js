@@ -34,9 +34,7 @@
   }
 
   var coll = H.collection(prod.category);
-  var gallery = (prod.gallery && prod.gallery.length)
-    ? prod.gallery.slice()
-    : [{ src: prod.cover || prod.image, caption: prod.name }];
+  var gallery = H.galleryOf(prod);
 
   document.title = prod.name + " | Vidriería El Halcón";
 
@@ -83,12 +81,14 @@
           '</button>' +
           '<span class="pdp__main-cap" id="mainCap">' + esc(gallery[0].caption || "") + '</span>' +
         '</div>' +
-        '<div class="pdp__thumbs" id="thumbs">' +
-          gallery.map(function (g, i) {
-            return '<button class="pdp__thumb' + (i === 0 ? " is-active" : "") + '" type="button" data-thumb="' + i + '" aria-label="Foto ' + (i + 1) + '">' +
-              '<img src="' + esc(g.src) + '" alt="" loading="lazy" /></button>';
-          }).join("") +
-        '</div>' +
+        (gallery.length > 1
+          ? '<div class="pdp__thumbs" id="thumbs">' +
+              gallery.map(function (g, i) {
+                return '<button class="pdp__thumb' + (i === 0 ? " is-active" : "") + '" type="button" data-thumb="' + i + '" aria-label="Foto ' + (i + 1) + '">' +
+                  '<img src="' + esc(g.src) + '" alt="" loading="lazy" /></button>';
+              }).join("") +
+            '</div>'
+          : "") +
       '</div>' +
 
       '<aside class="pdp__side">' +
@@ -107,9 +107,11 @@
                 '<div class="tags">' + prod.applications.map(function (a) { return '<span class="tag">' + esc(a) + '</span>'; }).join("") + '</div>' +
               '</div>'
             : "") +
-          '<div class="pdp__meta-row"><span class="pdp__meta-label">Galería</span>' +
-            '<div class="tags"><span class="tag">' + gallery.length + ' fotos de referencia</span></div>' +
-          '</div>' +
+          (gallery.length > 1
+            ? '<div class="pdp__meta-row"><span class="pdp__meta-label">Galería</span>' +
+                '<div class="tags"><span class="tag">' + gallery.length + ' fotos</span></div>' +
+              '</div>'
+            : "") +
         '</div>' +
 
         '<div class="pdp__actions">' +
@@ -217,7 +219,7 @@
     );
   }
 
-  blocks.push(
+  if (gallery.length > 1) blocks.push(
     '<section class="pdp__block">' +
       '<div class="pdp__block-head"><h2>Galería completa</h2></div>' +
       '<div class="pdp__gallery" id="galTiles">' +
