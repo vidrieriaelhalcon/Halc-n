@@ -469,9 +469,9 @@ p{margin:0}
 /* ───────────── NOSOTROS ───────────── */
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:center}
 .about__media{position:relative;border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--sh-3);background:var(--ink-2)}
-.about__media img{width:100%;object-fit:cover;display:block;aspect-ratio:4/3.2;object-position:center 42%}
+.about__media img{width:100%;object-fit:cover;display:block;aspect-ratio:3/4;object-position:center top}
 .about__badge{
-  position:absolute;right:clamp(14px,2vw,24px);bottom:clamp(14px,2vw,24px);
+  position:absolute;right:clamp(14px,2vw,24px);top:clamp(14px,2vw,24px);
   display:flex;align-items:center;gap:12px;
   padding:14px 18px;border-radius:var(--r-sm);
   background:rgba(13,12,11,.86);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.16)
