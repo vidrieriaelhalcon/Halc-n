@@ -36,9 +36,9 @@ window.EL_HALCON_DATA = {
     },
     {
       id: "vidrio",
-      name: "Espejos y cortes",
+      name: "Cortes de vidrio",
       tagline: "Corte de precisión a la medida",
-      blurb: "Cubiertas para mesas y escritorios, espejos con canto biselado y cortes rectos, redondos o especiales.",
+      blurb: "Cubiertas para mesas y escritorios con cortes rectos, redondos o formas especiales y canto pulido o biselado.",
       image: "assets/cat-espejos.jpg"
     },
     {
@@ -205,33 +205,8 @@ window.EL_HALCON_DATA = {
         "Opción de brazo hidráulico cierrapuertas",
         "Chapa de seguridad y sellado perimetral limpio"
       ],
-      finishes: ["Cuadrícula clásica", "Vidrio hielo"],
-      applications: ["Entradas", "Cocinas", "Patios", "Divisiones"]
-    },
-    {
-      id: "puerta-embisagrada-vidrio-hielo",
-      name: "Puerta Embisagrada de Vidrio Hielo",
-      category: "puertas",
-      categoryLabel: "Puertas",
-      badge: "Privacidad Luminosa",
-      cover: "assets/puerta-vidrio-hielo.jpg",
-      shortDesc: "Vidrio hielo esmerilado que deja pasar la luz sin mostrar el interior del ambiente.",
-      details:
-        "La versión en vidrio hielo ofrece privacidad luminosa: ilumina el ambiente sin exponer lo que hay dentro. Ideal para baños, consultorios y divisiones interiores.",
-      highlights: [
-        { title: "Vidrio hielo", text: "Deja pasar la luz y protege la privacidad." },
-        { title: "Luz sin calor", text: "Ilumina el ambiente sin abrir el vano." },
-        { title: "Bisagras reforzadas", text: "Soportan apertura y cierre constantes." }
-      ],
-      extra: [],
-      specs: [
-        "Vidrio hielo esmerilado de privacidad",
-        "Bisagras reforzadas para uso continuo",
-        "Chapa de seguridad",
-        "Fabricación a la medida del vano"
-      ],
-      finishes: ["Natural", "Blanco", "Negro"],
-      applications: ["Baños", "Consultorios", "Divisiones", "Oficinas"]
+      finishes: ["Cuadrícula clásica", "Vidrio hielo esmerilado"],
+      applications: ["Entradas", "Cocinas", "Baños", "Divisiones"]
     },
     {
       id: "puertas-abatibles",
@@ -289,7 +264,7 @@ window.EL_HALCON_DATA = {
       id: "taquilleras",
       name: "Taquilleras de Aluminio y Vidrio",
       category: "vitrinas",
-      categoryLabel: "Vitrinas",
+      categoryLabel: "Taquilleras",
       badge: "Módulos & Gavetas",
       cover: "assets/taquilleras.jpg",
       shortDesc: "Módulos de aluminio y vidrio con gavetas seguras para atención al público y comercio.",
@@ -314,9 +289,9 @@ window.EL_HALCON_DATA = {
     /* ─────────── ESPEJOS Y CORTES (1 foto original) ─────────── */
     {
       id: "cortes-de-vidrio",
-      name: "Espejos y Cortes de Vidrio a la Medida",
+      name: "Cortes de Vidrio a la Medida",
       category: "vidrio",
-      categoryLabel: "Espejos y cortes",
+      categoryLabel: "Cortes de vidrio",
       badge: "Corte de Precisión",
       cover: "assets/espejos-cortes.jpg",
       shortDesc: "Cortes exactos rectos o redondos con canto pulido para cubiertas de mesas, escritorios y muebles.",
@@ -343,7 +318,7 @@ window.EL_HALCON_DATA = {
       id: "puertas-metalicas",
       name: "Puertas Metálicas",
       category: "metal",
-      categoryLabel: "Aluminio y metal",
+      categoryLabel: "Metal",
       badge: "Máxima Seguridad",
       cover: "assets/puerta-metalica.jpg",
       shortDesc: "Puertas metálicas de diseño moderno y estructura reforzada para proteger accesos principales y exteriores.",
