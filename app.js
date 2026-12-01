@@ -1,204 +1,163 @@
+/**
+ * Vidriería El Halcón — Página principal
+ */
 (function () {
   "use strict";
 
-  var C = window.EL_HALCON_CONFIG || {};
-  var P = window.EL_HALCON_PRODUCTS || [];
+  var H = window.Halcon, UI = window.UI;
+  if (!H || !UI) return;
 
-  /* ── DOM refs ── */
-  var grid      = document.getElementById("grid");
-  var empty     = document.getElementById("empty");
-  var search    = document.getElementById("searchInput");
-  var pills     = document.querySelectorAll(".pill");
-  var resetBtn  = document.getElementById("resetBtn");
+  var $ = UI.$, esc = UI.esc;
 
-  var modal     = document.getElementById("modal");
-  var modalX    = document.getElementById("modalX");
-  var mImg      = document.getElementById("mImg");
-  var mCat      = document.getElementById("mCat");
-  var mVars     = document.getElementById("mVars");
-  var mBadge    = document.getElementById("mBadge");
-  var mTitle    = document.getElementById("mTitle");
-  var mDesc     = document.getElementById("mDesc");
-  var mSpecs    = document.getElementById("mSpecs");
-  var qDim      = document.getElementById("qDim");
-  var qNote     = document.getElementById("qNote");
-  var mWa       = document.getElementById("mWa");
+  /* ══════════ COLECCIONES ══════════ */
+  var collsEl = $("#collections");
 
-  var activeCat = "todos";
-  var query     = "";
-  var activeProd = null;
-
-  /* ── helpers ── */
-  function waUrl(msg) {
-    var num = String(C.whatsappNumber || "").replace(/\D/g, "");
-    return "https://wa.me/" + num + "?text=" + encodeURIComponent(msg);
+  function collMarkup() {
+    return H.collections.map(function (c) {
+      var n = H.products.filter(function (p) { return p.category === c.id; }).length;
+      return '<button class="coll" data-cat="' + esc(c.id) + '" type="button">' +
+        '<img src="' + esc(c.image) + '" alt="' + esc(c.name) + '" loading="lazy" />' +
+        '<span class="coll__tag">' + n + ' productos</span>' +
+        '<span class="coll__name">' + esc(c.name) + '</span>' +
+        '<span class="coll__tagline">' + esc(c.tagline) + '</span>' +
+        '<span class="coll__go">Explorar colección ' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>' +
+        '</span>' +
+      '</button>';
+    }).join("");
   }
 
-  function quoteMsg(p, dim, note) {
-    var m = "Hola " + (C.companyName || "Vidriería El Halcón") +
-            ", me interesa cotizar: *" + p.name + "*.";
-    if (dim && dim.trim()) m += "\n• Medidas: " + dim.trim();
-    if (note && note.trim()) m += "\n• Detalles: " + note.trim();
-    m += "\n¿Me pueden dar precio y disponibilidad?";
-    return m;
+  if (collsEl) {
+    collsEl.innerHTML = collMarkup();
+    collsEl.addEventListener("click", function (e) {
+      var b = e.target.closest(".coll");
+      if (!b) return;
+      setCat(b.dataset.cat);
+      var target = document.getElementById("portafolio");
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
   }
 
-  /* ── static WA links ── */
-  function initLinks() {
-    var gen = waUrl("Hola " + (C.companyName || "Vidriería El Halcón") +
-                    ", vi su catálogo en línea y me gustaría una cotización.");
-    var aboutWa = document.getElementById("aboutWa");
-    if (aboutWa) aboutWa.href = gen;
-    var yr = document.getElementById("yr");
-    if (yr) yr.textContent = new Date().getFullYear();
-  }
+  /* ══════════ FILTROS ══════════ */
+  var activeCat = "todos", query = "";
+  var grid = $("#grid"), empty = $("#empty"),
+      search = $("#searchInput"), resetBtn = $("#resetBtn"),
+      filterBtns = UI.$$(".chip-filter");
 
-  /* ── category counts ── */
   function setCounts() {
-    var c = { todos: P.length, ventanas: 0, puertas: 0, vitrinas: 0, vidrio: 0, metal: 0 };
-    P.forEach(function (p) { if (c[p.category] !== undefined) c[p.category]++; });
+    var c = { todos: H.products.length };
+    H.products.forEach(function (p) { c[p.category] = (c[p.category] || 0) + 1; });
     Object.keys(c).forEach(function (k) {
       var el = document.getElementById("n-" + k);
       if (el) el.textContent = c[k];
     });
   }
 
-  /* ── render grid ── */
-  function render() {
-    var q = query.trim().toLowerCase();
-    var list = P.filter(function (p) {
-      if (activeCat !== "todos" && p.category !== activeCat) return false;
-      if (!q) return true;
-      return (p.name + " " + p.shortDesc + " " + p.categoryLabel + " " + p.badge)
-        .toLowerCase().indexOf(q) !== -1;
-    });
-
-    grid.innerHTML = "";
-    if (!list.length) { empty.classList.remove("hidden"); return; }
-    empty.classList.add("hidden");
-
-    var frag = document.createDocumentFragment();
-    list.forEach(function (p) {
-      var card = document.createElement("article");
-      card.className = "card";
-      var href = waUrl(quoteMsg(p));
-      var vars = p.variants
-        ? '<div class="card__variants">' +
-          p.variants.map(function (v, i) {
-            return '<button class="card__var' + (i === 0 ? ' active' : '') +
-                   '" data-vimg="' + v.image + '">' + v.label + '</button>';
-          }).join("") + '</div>'
-        : "";
-
-      card.innerHTML =
-        '<div class="card__img js-open" data-id="' + p.id + '">' +
-          '<img src="' + p.image + '" alt="' + p.name + '" loading="lazy"/>' +
-          '<span class="card__tag">' + p.categoryLabel + '</span>' +
-          vars +
-        '</div>' +
-        '<div class="card__body">' +
-          '<h3 class="card__name">' + p.name + '</h3>' +
-          '<p class="card__desc">' + p.shortDesc + '</p>' +
-          '<div class="card__btns">' +
-            '<button class="btn btn--outline btn--sm js-open" data-id="' + p.id + '">Detalles</button>' +
-            '<a href="' + href + '" target="_blank" rel="noopener" class="btn btn--wa btn--sm">' +
-              '<span class="wa-icon"></span> Cotizar por WhatsApp</a>' +
-          '</div>' +
-        '</div>';
-
-      frag.appendChild(card);
-    });
-    grid.appendChild(frag);
-  }
-
-  /* ── modal ── */
-  function updateMWa() {
-    if (!activeProd) return;
-    mWa.href = waUrl(quoteMsg(activeProd, qDim.value, qNote.value));
-  }
-
-  function openModal(id) {
-    var p = P.find(function (x) { return x.id === id; });
-    if (!p) return;
-    activeProd = p;
-    mImg.src = p.image; mImg.alt = p.name;
-    mCat.textContent = p.categoryLabel;
-    mBadge.textContent = p.badge;
-    mTitle.textContent = p.name;
-    mDesc.textContent = p.details;
-    mSpecs.innerHTML = (p.specs || []).map(function (s) { return "<li>" + s + "</li>"; }).join("");
-
-    if (p.variants && p.variants.length) {
-      mVars.innerHTML = p.variants.map(function (v, i) {
-        return '<button class="card__var' + (i === 0 ? ' active' : '') +
-               '" data-vimg="' + v.image + '">' + v.label + '</button>';
-      }).join("");
-      mVars.classList.remove("hidden");
-    } else {
-      mVars.innerHTML = ""; mVars.classList.add("hidden");
-    }
-
-    qDim.value = ""; qNote.value = "";
-    updateMWa();
-    modal.classList.remove("hidden");
-    document.body.style.overflow = "hidden";
-  }
-
-  function closeModal() {
-    modal.classList.add("hidden");
-    document.body.style.overflow = "";
-    activeProd = null;
-  }
-
   function setCat(cat) {
     activeCat = cat;
-    pills.forEach(function (p) {
-      var on = p.dataset.cat === cat;
-      p.classList.toggle("active", on);
-      p.setAttribute("aria-selected", on ? "true" : "false");
+    filterBtns.forEach(function (b) {
+      var on = b.dataset.cat === cat;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
     });
     render();
   }
 
-  /* ── events ── */
-  pills.forEach(function (p) {
-    p.addEventListener("click", function () { setCat(p.dataset.cat); });
-  });
+  /* ══════════ TARJETAS ══════════ */
+  function render() {
+    var q = query.trim().toLowerCase();
+    var list = H.products.filter(function (p) {
+      if (activeCat !== "todos" && p.category !== activeCat) return false;
+      if (!q) return true;
+      var hay = [p.name, p.shortDesc, p.categoryLabel, p.badge,
+                 (p.applications || []).join(" "), (p.finishes || []).join(" ")]
+                 .join(" ").toLowerCase();
+      return hay.indexOf(q) !== -1;
+    });
 
-  search.addEventListener("input", function (e) { query = e.target.value; render(); });
-  resetBtn.addEventListener("click", function () { query = ""; search.value = ""; setCat("todos"); });
-
-  grid.addEventListener("click", function (e) {
-    var vb = e.target.closest(".card__var");
-    if (vb) {
-      e.stopPropagation();
-      var wrap = vb.closest(".card__img");
-      wrap.querySelector("img").src = vb.dataset.vimg;
-      wrap.querySelectorAll(".card__var").forEach(function (b) { b.classList.remove("active"); });
-      vb.classList.add("active");
+    if (!list.length) {
+      grid.innerHTML = "";
+      empty.classList.remove("hidden");
       return;
     }
-    var t = e.target.closest(".js-open");
-    if (t) openModal(t.dataset.id);
+    empty.classList.add("hidden");
+
+    grid.innerHTML = list.map(function (p) {
+      var picked = H.has(p.id);
+      var nPhotos = (p.gallery || []).length;
+      var href = "producto.html?p=" + encodeURIComponent(p.id);
+      return '<article class="card' + (picked ? " is-picked" : "") + '" data-id="' + esc(p.id) + '">' +
+        '<a class="card__shot" href="' + href + '" aria-label="Ver ficha y galería de ' + esc(p.name) + '">' +
+          '<img src="' + esc(p.cover || p.image) + '" alt="' + esc(p.name) + '" loading="lazy" />' +
+          '<span class="card__cat">' + esc(p.categoryLabel) + '</span>' +
+          '<span class="card__count">' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.4"/><path d="M21 16l-5-5-4 4-2-2-5 5" stroke-linecap="round"/></svg>' +
+            nPhotos +
+          '</span>' +
+          '<span class="card__view">' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>' +
+            'Ver galería' +
+          '</span>' +
+        '</a>' +
+        '<div class="card__body">' +
+          '<span class="card__badge">' + esc(p.badge) + '</span>' +
+          '<h3 class="card__name">' + esc(p.name) + '</h3>' +
+          '<p class="card__desc">' + esc(p.shortDesc) + '</p>' +
+          '<div class="card__foot">' +
+            '<a class="card__open" href="' + href + '">Ficha y galería' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>' +
+            '</a>' +
+            '<button class="pick" type="button" data-pick="' + esc(p.id) + '" ' +
+              'aria-pressed="' + (picked ? "true" : "false") + '" ' +
+              'title="' + (picked ? "Quitar de mi cotización" : "Agregar a mi cotización") + '">' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>' +
+            '</button>' +
+          '</div>' +
+        '</div>' +
+      '</article>';
+    }).join("");
+
+    UI.$$("[data-pick]", grid).forEach(function (btn) {
+      UI.bindPick(btn);
+    });
+  }
+
+  if (search) {
+    search.addEventListener("input", function (e) { query = e.target.value; render(); });
+  }
+  filterBtns.forEach(function (b) {
+    b.addEventListener("click", function () { setCat(b.dataset.cat); });
+  });
+  if (resetBtn) {
+    resetBtn.addEventListener("click", function () {
+      query = ""; if (search) search.value = "";
+      setCat("todos");
+    });
+  }
+
+  /* ══════════ OBRAS REALES ══════════ */
+  UI.$$(".work").forEach(function (w) {
+    w.addEventListener("click", function () {
+      UI.openLb([{ src: w.dataset.full, caption: w.dataset.cap }], 0);
+    });
   });
 
-  mVars.addEventListener("click", function (e) {
-    var vb = e.target.closest(".card__var");
-    if (!vb) return;
-    mImg.src = vb.dataset.vimg;
-    mVars.querySelectorAll(".card__var").forEach(function (b) { b.classList.remove("active"); });
-    vb.classList.add("active");
+  /* ══════════ FOOTER: filtro por colección ══════════ */
+  UI.$$("[data-goto-cat]").forEach(function (a) {
+    a.addEventListener("click", function () { setCat(a.dataset.gotoCat); });
   });
 
-  [qDim, qNote].forEach(function (inp) { inp.addEventListener("input", updateMWa); });
-  modalX.addEventListener("click", closeModal);
-  modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && !modal.classList.contains("hidden")) closeModal();
-  });
-
-  /* ── init ── */
-  initLinks();
+  /* ══════════ INIT ══════════ */
   setCounts();
-  render();
+
+  /* si venimos de otra página pidiendo una colección concreta */
+  try {
+    var wanted = sessionStorage.getItem("halcon.cat");
+    if (wanted) {
+      sessionStorage.removeItem("halcon.cat");
+      if (document.querySelector('.chip-filter[data-cat="' + wanted + '"]')) activeCat = wanted;
+    }
+  } catch (e) {}
+
+  setCat(activeCat);
 })();

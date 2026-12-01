@@ -3,142 +3,330 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vidriería El Halcón | Ventanas, Puertas, Vitrinas y Vidrio a la Medida</title>
-  <meta name="description" content="Vidriería El Halcón: más de 25 años fabricando ventanas, puertas, vitrinas, espejos, puertas metálicas y aluminio por mayor y menor. Cotiza por WhatsApp." />
+  <title>Vidriería El Halcón | Portafolio de Ventanas, Puertas, Vitrinas y Vidrio a la Medida</title>
+  <meta name="description" content="Vidriería El Halcón: más de 25 años fabricando ventanas, puertas, vitrinas, espejos, puertas metálicas y aluminio por mayor y menor en El Salvador. Ve el portafolio completo y arma tu cotización." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Outfit:wght@300;400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" />
+  <link rel="icon" href="assets/logo-halcon.jpg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HomeAndConstructionBusiness",
+    "name": "Vidriería El Halcón",
+    "description": "Fabricación e instalación de ventanas, puertas, vitrinas, espejos, puertas metálicas y venta de aluminio por mayor y menor.",
+    "telephone": "+50322815247",
+    "image": "assets/logo-halcon.jpg",
+    "priceRange": "$$",
+    "areaServed": { "@type": "Country", "name": "El Salvador" },
+    "address": { "@type": "PostalAddress", "addressCountry": "SV", "addressRegion": "San Salvador" },
+    "makesOffer": [
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Ventanas de aluminio y PVC a la medida" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Puertas corredizas y abatibles de vidrio" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Vitrinas y taquilleras de aluminio y vidrio" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Espejos y cortes de vidrio a la medida" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Puertas metálicas y venta de aluminio por mayor y menor" } }
+    ]
+  }
+  </script>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
-  <!-- ═══ HEADER ═══ -->
-  <header class="header" id="inicio">
-    <div class="wrap header__inner">
-      <a href="#inicio" class="header__brand">
-        <img src="assets/logo-halcon.jpg" alt="Vidriería El Halcón" class="header__logo" />
+  <!-- ══════════ HEADER ══════════ -->
+  <header class="hdr" id="top">
+    <div class="hdr__bar wrap">
+      <a href="index.html" class="hdr__brand" aria-label="Vidriería El Halcón — inicio">
+        <img src="assets/logo-halcon.jpg" alt="Vidriería El Halcón" class="hdr__logo" width="120" height="40" />
       </a>
-      <nav class="header__nav">
-        <a href="#catalogo">Catálogo</a>
-        <a href="#proceso">Proceso</a>
+
+      <nav class="hdr__nav" aria-label="Navegación principal">
+        <a href="#colecciones">Colecciones</a>
+        <a href="#portafolio">Portafolio</a>
+        <a href="#obras">Obras reales</a>
+        <a href="#proceso">Cómo cotizar</a>
         <a href="#nosotros">Nosotros</a>
       </nav>
-      <div class="header__cta">
-        <a href="tel:22815247" class="header__phone">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+
+      <div class="hdr__actions">
+        <a href="tel:22815247" class="hdr__phone">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
           <span>2281-5247</span>
         </a>
+        <button class="btn btn--quote" id="hdrQuote" type="button" aria-label="Abrir mi cotización">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span>Mi cotización</span>
+          <b class="btn--quote__n" id="hdrCount" data-empty="true">0</b>
+        </button>
+        <button class="hdr__burger" id="burger" aria-label="Abrir menú" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
       </div>
+    </div>
+    <div class="hdr__mobile" id="mobileNav">
+      <a href="#colecciones">Colecciones</a>
+      <a href="#portafolio">Portafolio</a>
+      <a href="#obras">Obras reales</a>
+      <a href="#proceso">Cómo cotizar</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="tel:22815247" class="hdr__mobile-tel">Tel. 2281-5247</a>
     </div>
   </header>
 
   <main>
 
-    <!-- ═══ HERO ═══ -->
+    <!-- ══════════ HERO ══════════ -->
     <section class="hero">
-      <div class="hero__bg">
-        <img src="assets/showroom-halcon.jpg" alt="" class="hero__bg-img" />
-        <div class="hero__overlay"></div>
+      <div class="hero__media">
+        <img src="assets/hero-architecture.jpg" alt="Fachada residencial con ventanales de aluminio y vidrio" fetchpriority="high" />
+        <span class="hero__veil"></span>
       </div>
-      <div class="wrap hero__content">
-        <span class="chip chip--gold">Más de 25 años de experiencia</span>
-        <h1 class="hero__title">Ventanas, Puertas y Vidrio<br/><em>a la medida</em> de tu proyecto</h1>
-        <p class="hero__sub">Fabricamos e instalamos soluciones en vidrio, aluminio, PVC y metal para hogares, comercios y construcción. Cotización directa por WhatsApp.</p>
-        <div class="hero__actions">
-          <a href="#catalogo" class="btn btn--red">Ver Catálogo</a>
-        </div>
-        <div class="hero__stats">
-          <div class="hero__stat"><strong>+25</strong><span>Años</span></div>
-          <div class="hero__stat-sep"></div>
-          <div class="hero__stat"><strong>12</strong><span>Líneas de producto</span></div>
-          <div class="hero__stat-sep"></div>
-          <div class="hero__stat"><strong>A medida</strong><span>Mayor y menor</span></div>
-        </div>
-      </div>
-    </section>
 
-    <!-- ═══ CATALOG ═══ -->
-    <section class="catalog" id="catalogo">
-      <div class="wrap">
-        <div class="catalog__head">
-          <div>
-            <span class="label">Nuestro Catálogo</span>
-            <h2 class="section-title">Encuentra lo que necesitas</h2>
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <span class="eyebrow eyebrow--gold">El Salvador · desde 1999</span>
+          <h1 class="hero__title">
+            Vidrio, aluminio y metal<br />
+            <em>hechos a la medida</em><br />
+            de tu proyecto
+          </h1>
+          <p class="hero__lede">
+            Portafolio de ventanas, puertas, vitrinas, espejos y estructuras.
+            Fabricamos, instalamos y vendemos perfilería por mayor y menor.
+          </p>
+          <div class="hero__cta">
+            <a href="#portafolio" class="btn btn--gold btn--lg">
+              Ver el portafolio
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a href="#proceso" class="btn btn--ghost btn--lg">Cómo cotizar</a>
           </div>
-          <div class="catalog__search">
-            <svg class="catalog__search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35" stroke-linecap="round"/></svg>
-            <input type="search" id="searchInput" placeholder="Buscar producto…" />
-          </div>
         </div>
-        <div class="catalog__filters" role="tablist">
-          <button class="pill active" data-cat="todos" role="tab" aria-selected="true">Todo <span class="pill__n" id="n-todos"></span></button>
-          <button class="pill" data-cat="ventanas" role="tab" aria-selected="false">Ventanas <span class="pill__n" id="n-ventanas"></span></button>
-          <button class="pill" data-cat="puertas" role="tab" aria-selected="false">Puertas <span class="pill__n" id="n-puertas"></span></button>
-          <button class="pill" data-cat="vitrinas" role="tab" aria-selected="false">Vitrinas <span class="pill__n" id="n-vitrinas"></span></button>
-          <button class="pill" data-cat="vidrio" role="tab" aria-selected="false">Espejos y Cortes <span class="pill__n" id="n-vidrio"></span></button>
-          <button class="pill" data-cat="metal" role="tab" aria-selected="false">Metal y Aluminio <span class="pill__n" id="n-metal"></span></button>
-        </div>
-        <div class="grid" id="grid"></div>
-        <div class="empty hidden" id="empty">
-          <p>No encontramos ese producto.</p>
-          <button class="btn btn--outline btn--sm" id="resetBtn">Mostrar todo</button>
-        </div>
-      </div>
-    </section>
 
-    <!-- ═══ PROCESS ═══ -->
-    <section class="process" id="proceso">
-      <div class="wrap">
-        <div class="process__head">
-          <span class="label">¿Cómo cotizar?</span>
-          <h2 class="section-title">Tres pasos, cero complicaciones</h2>
-        </div>
-        <div class="process__steps">
-          <div class="pstep">
-            <div class="pstep__num">1</div>
-            <h3>Elige tu producto</h3>
-            <p>Revisa las fotos reales y detalles en nuestro catálogo.</p>
-          </div>
-          <div class="pstep__arrow">→</div>
-          <div class="pstep">
-            <div class="pstep__num">2</div>
-            <h3>Cotiza por WhatsApp</h3>
-            <p>Presiona el botón verde y envíanos tus medidas directamente.</p>
-          </div>
-          <div class="pstep__arrow">→</div>
-          <div class="pstep">
-            <div class="pstep__num">3</div>
-            <h3>Recibe asesoría</h3>
-            <p>Te orientamos en materiales, acabados y tiempos de entrega.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══ ABOUT ═══ -->
-    <section class="about" id="nosotros">
-      <div class="wrap about__grid">
-        <div class="about__img-wrap">
-          <img src="assets/promo-halcon.jpg" alt="Trabajos con la mejor calidad y seguridad – Vidriería El Halcón" />
-        </div>
-        <div class="about__text">
-          <span class="label">Sobre Nosotros</span>
-          <h2 class="section-title">Calidad y seguridad que realzan tus espacios</h2>
-          <p>En <strong>Vidriería El Halcón</strong> trabajamos con dedicación para hogares, comercios y proyectos de construcción. Fabricamos a la medida y también vendemos aluminio por mayor y menor.</p>
-          <ul class="about__list">
-            <li>Asesoría personalizada según tu proyecto</li>
-            <li>Fabricación sobre medida residencial y comercial</li>
-            <li>Venta de aluminio por mayor y menor</li>
+        <aside class="hero__card">
+          <p class="hero__card-kicker">Trabajamos con</p>
+          <ul class="hero__mats">
+            <li><span></span>Aluminio arquitectónico</li>
+            <li><span></span>Vidrio templado y laminado</li>
+            <li><span></span>PVC multicámara</li>
+            <li><span></span>Estructura metálica</li>
           </ul>
+          <div class="hero__card-foot">
+            <strong>Atención residencial, comercial y por mayor</strong>
+          </div>
+        </aside>
+      </div>
+
+      <div class="wrap">
+        <dl class="hero__stats">
+          <div><dt>+25</dt><dd>años de experiencia</dd></div>
+          <div><dt>12</dt><dd>líneas de producto</dd></div>
+          <div><dt>Medida</dt><dd>fabricación exacta</dd></div>
+          <div><dt>Mayor &amp; menor</dt><dd>venta de aluminio</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ══════════ COLECCIONES ══════════ -->
+    <section class="section section--stone" id="colecciones">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="eyebrow">01 — Colecciones</span>
+            <h2 class="sec-title">Cinco familias,<br />una sola medida: la tuya</h2>
+          </div>
+          <p class="sec-lede">
+            Cada colección reúne los productos que fabricamos. Entra a una y explora
+            las fichas con galería, materiales y aplicaciones.
+          </p>
+        </div>
+
+        <div class="colls" id="collections"></div>
+      </div>
+    </section>
+
+    <!-- ══════════ PORTAFOLIO ══════════ -->
+    <section class="section" id="portafolio">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="eyebrow">02 — Portafolio</span>
+            <h2 class="sec-title">Todo lo que podemos fabricar para ti</h2>
+          </div>
+          <p class="sec-lede">
+            Abre cualquier ficha para ver su galería completa. Marca con el
+            <span class="inline-add">+</span> los productos que te interesan y arma una
+            sola cotización al final.
+          </p>
+        </div>
+
+        <div class="toolbar">
+          <div class="filters" role="tablist" aria-label="Filtrar por colección">
+            <button class="chip-filter is-active" data-cat="todos" role="tab" aria-selected="true">
+              Todo <span class="chip-filter__n" id="n-todos">0</span>
+            </button>
+            <button class="chip-filter" data-cat="ventanas" role="tab" aria-selected="false">
+              Ventanas <span class="chip-filter__n" id="n-ventanas">0</span>
+            </button>
+            <button class="chip-filter" data-cat="puertas" role="tab" aria-selected="false">
+              Puertas <span class="chip-filter__n" id="n-puertas">0</span>
+            </button>
+            <button class="chip-filter" data-cat="vitrinas" role="tab" aria-selected="false">
+              Vitrinas <span class="chip-filter__n" id="n-vitrinas">0</span>
+            </button>
+            <button class="chip-filter" data-cat="vidrio" role="tab" aria-selected="false">
+              Vidrio y espejos <span class="chip-filter__n" id="n-vidrio">0</span>
+            </button>
+            <button class="chip-filter" data-cat="metal" role="tab" aria-selected="false">
+              Aluminio y metal <span class="chip-filter__n" id="n-metal">0</span>
+            </button>
+          </div>
+
+          <label class="search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7.5"/><path d="M21 21l-4.3-4.3" stroke-linecap="round"/></svg>
+            <input type="search" id="searchInput" placeholder="Buscar ventana, vitrina, espejo…" aria-label="Buscar producto" />
+          </label>
+        </div>
+
+        <div class="cards" id="grid"></div>
+
+        <div class="empty hidden" id="empty">
+          <p>No encontramos ese producto en el portafolio.</p>
+          <button class="btn btn--outline" id="resetBtn" type="button">Ver todo el portafolio</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ OBRAS REALES ══════════ -->
+    <section class="section section--dark" id="obras">
+      <div class="wrap">
+        <div class="sec-head sec-head--dark">
+          <div>
+            <span class="eyebrow eyebrow--gold">03 — Obras reales</span>
+            <h2 class="sec-title">Fotos de nuestro taller y de instalaciones</h2>
+          </div>
+          <p class="sec-lede">
+            No todo es render: aquí hay trabajos que salieron de nuestro taller.
+            Toca cualquier imagen para ampliarla.
+          </p>
+        </div>
+
+        <div class="works" id="works">
+          <button class="work work--tall" data-full="assets/showroom-halcon.jpg" data-cap="Nuestro showroom en San Salvador">
+            <img src="assets/showroom-halcon.jpg" alt="Showroom de Vidriería El Halcón" loading="lazy" />
+            <span class="work__cap">Showroom</span>
+          </button>
+          <button class="work" data-full="assets/ventana-francesa.jpg" data-cap="Ventana francesa fabricada a la medida">
+            <img src="assets/ventana-francesa.jpg" alt="Ventana francesa terminada" loading="lazy" />
+            <span class="work__cap">Ventana francesa</span>
+          </button>
+          <button class="work" data-full="assets/espejos-cortes.jpg" data-cap="Corte circular de vidrio con canto pulido">
+            <img src="assets/espejos-cortes.jpg" alt="Corte circular de vidrio" loading="lazy" />
+            <span class="work__cap">Corte circular</span>
+          </button>
+          <button class="work work--wide" data-full="assets/promo-halcon.jpg" data-cap="Acceso con puerta y ventanal instalados">
+            <img src="assets/promo-halcon.jpg" alt="Puerta y ventanal instalados" loading="lazy" />
+            <span class="work__cap">Instalación de acceso</span>
+          </button>
+          <button class="work" data-full="assets/taquilleras.jpg" data-cap="Taquilleras de aluminio y vidrio terminadas">
+            <img src="assets/taquilleras.jpg" alt="Taquilleras terminadas" loading="lazy" />
+            <span class="work__cap">Taquilleras</span>
+          </button>
+          <button class="work" data-full="assets/puerta-metalica.jpg" data-cap="Puerta metálica decorativa a la medida">
+            <img src="assets/puerta-metalica.jpg" alt="Puerta metálica decorativa" loading="lazy" />
+            <span class="work__cap">Puerta metálica</span>
+          </button>
+          <button class="work" data-full="assets/vitrina-vidrio.jpg" data-cap="Vitrina de mostrador con entrepaños de vidrio">
+            <img src="assets/vitrina-vidrio.jpg" alt="Vitrina de mostrador" loading="lazy" />
+            <span class="work__cap">Vitrina de mostrador</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ PROCESO ══════════ -->
+    <section class="section section--stone" id="proceso">
+      <div class="wrap">
+        <div class="sec-head sec-head--center">
+          <span class="eyebrow">04 — Cómo cotizar</span>
+          <h2 class="sec-title">De la idea al precio, en tres pasos</h2>
+          <p class="sec-lede">
+            Sin formularios largos ni llamadas eternas. Arma tu lista y envíasela
+            completa a un solo número de WhatsApp.
+          </p>
+        </div>
+
+        <ol class="steps">
+          <li class="step">
+            <span class="step__n">01</span>
+            <h3>Explora y marca</h3>
+            <p>Abre las fichas, mira las galerías y agrega con <strong>+</strong> todo lo que te interesa.</p>
+          </li>
+          <li class="step">
+            <span class="step__n">02</span>
+            <h3>Ajusta detalles</h3>
+            <p>En tu cotización eliges acabado, escribes medidas y agregas notas por producto.</p>
+          </li>
+          <li class="step">
+            <span class="step__n">03</span>
+            <h3>Envía por WhatsApp</h3>
+            <p>Un solo mensaje con toda tu lista. Te respondemos con precio y disponibilidad.</p>
+          </li>
+        </ol>
+
+        <div class="steps__cta">
+          <a href="#portafolio" class="btn btn--dark">Empezar mi lista</a>
+          <span>o llámanos al <a href="tel:22815247">2281-5247</a></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ NOSOTROS ══════════ -->
+    <section class="section" id="nosotros">
+      <div class="wrap about">
+        <div class="about__media">
+          <img src="assets/showroom-halcon.jpg" alt="Fachada del showroom de Vidriería El Halcón" />
+          <div class="about__badge">
+            <strong>+25</strong>
+            <span>años<br />en el rubro</span>
+          </div>
+        </div>
+
+        <div class="about__copy">
+          <span class="eyebrow">05 — Nosotros</span>
+          <h2 class="sec-title">Un taller, no un intermediario</h2>
+          <p>
+            En <strong>Vidriería El Halcón</strong> cortamos, armamos e instalamos nosotros
+            mismos. Eso nos permite ajustar cada pieza al milímetro, responder por el
+            acabado y sostener los tiempos que prometemos.
+          </p>
+          <p>
+            Atendemos hogares, comercios y proyectos de construcción, y también vendemos
+            perfilería de aluminio por mayor y menor a instaladores de la zona.
+          </p>
+
+          <ul class="about__list">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+              Fabricación propia a la medida
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+              Asesoría técnica incluida
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+              Venta de aluminio por mayor y menor
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+              Instalación en San Salvador y alrededores
+            </li>
+          </ul>
+
           <div class="about__contact">
-            <a id="aboutWa" href="#" target="_blank" rel="noopener" class="btn btn--wa">
-              <span class="wa-icon"></span>
-              WhatsApp: 7306-0376
-            </a>
-            <a href="tel:22815247" class="btn btn--outline">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              Tel: 2281-5247
-            </a>
+            <a href="tel:22815247" class="btn btn--dark">Llamar: 2281-5247</a>
+            <a href="#portafolio" class="btn btn--outline">Ver portafolio</a>
           </div>
         </div>
       </div>
@@ -146,52 +334,91 @@
 
   </main>
 
-  <!-- ═══ FOOTER ═══ -->
-  <footer class="footer">
-    <div class="wrap footer__inner">
-      <div class="footer__left">
-        <img src="assets/logo-halcon.jpg" alt="Vidriería El Halcón" class="footer__logo" />
-        <p>Más de 25 años de experiencia en vidrio, aluminio, PVC y metal.</p>
+  <!-- ══════════ FOOTER ══════════ -->
+  <footer class="ftr">
+    <div class="wrap ftr__grid">
+      <div class="ftr__brand">
+        <img src="assets/logo-halcon.jpg" alt="Vidriería El Halcón" />
+        <p>Vidrio, aluminio, PVC y metal fabricados a la medida.<br />Más de 25 años de experiencia.</p>
       </div>
-      <div class="footer__right">
-        <span class="footer__copy">&copy; <span id="yr"></span> Vidriería El Halcón</span>
+      <nav class="ftr__col" aria-label="Colecciones">
+        <h4>Colecciones</h4>
+        <a href="#portafolio" data-goto-cat="ventanas">Ventanas</a>
+        <a href="#portafolio" data-goto-cat="puertas">Puertas</a>
+        <a href="#portafolio" data-goto-cat="vitrinas">Vitrinas y taquilleras</a>
+        <a href="#portafolio" data-goto-cat="vidrio">Vidrio y espejos</a>
+        <a href="#portafolio" data-goto-cat="metal">Aluminio y metal</a>
+      </nav>
+      <div class="ftr__col">
+        <h4>Contacto</h4>
+        <a href="tel:22815247">Tel. 2281-5247</a>
+        <a href="#" id="ftrWa" target="_blank" rel="noopener">WhatsApp 7306-0376</a>
+        <span>Atención residencial, comercial y por mayor</span>
       </div>
+      <div class="ftr__col ftr__col--note">
+        <h4>Cotiza en un solo mensaje</h4>
+        <p>Marca los productos que te interesan y envía tu lista completa por WhatsApp.</p>
+        <button class="btn btn--gold btn--sm" id="ftrQuote" type="button">Abrir mi cotización</button>
+      </div>
+    </div>
+    <div class="wrap ftr__base">
+      <span>&copy; <span id="yr"></span> Vidriería El Halcón. Todos los derechos reservados.</span>
+      <span>Fabricación e instalación a la medida · El Salvador</span>
     </div>
   </footer>
 
-  <!-- ═══ MODAL ═══ -->
-  <div class="modal hidden" id="modal" role="dialog" aria-modal="true">
-    <div class="modal__card">
-      <button class="modal__x" id="modalX" aria-label="Cerrar">&times;</button>
-      <div class="modal__body">
-        <div class="modal__photo">
-          <img id="mImg" src="" alt="" />
-          <span class="modal__cat" id="mCat"></span>
-          <div class="modal__vars hidden" id="mVars"></div>
+  <!-- ══════════ BOTÓN FLOTANTE ══════════ -->
+  <button class="fab hidden" id="fab" type="button" aria-label="Ver mi cotización">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+    <span class="fab__label"><b id="fabCount">0</b> en mi cotización</span>
+  </button>
+
+  <!-- ══════════ PANEL DE COTIZACIÓN ══════════ -->
+  <div class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer__scrim" data-close="1"></div>
+    <aside class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <header class="drawer__head">
+        <div>
+          <h2 id="drawerTitle">Mi cotización</h2>
+          <p id="drawerSub">0 productos seleccionados</p>
         </div>
-        <div class="modal__info">
-          <span class="chip chip--red" id="mBadge"></span>
-          <h2 id="mTitle"></h2>
-          <p class="modal__desc" id="mDesc"></p>
-          <ul class="modal__specs" id="mSpecs"></ul>
-          <div class="modal__quote">
-            <p class="modal__quote-label">Agrega medidas o acabado (opcional)</p>
-            <div class="modal__quote-row">
-              <input type="text" id="qDim" placeholder="Ej: 1.50m × 1.20m" />
-              <input type="text" id="qNote" placeholder="Ej: Color negro, vidrio claro…" />
-            </div>
-          </div>
-          <a id="mWa" href="#" target="_blank" rel="noopener" class="btn btn--wa btn--block">
-            <span class="wa-icon"></span>
-            Solicitar Cotización por WhatsApp
-          </a>
+        <button class="drawer__x" data-close="1" aria-label="Cerrar">&times;</button>
+      </header>
+
+      <div class="drawer__body" id="drawerBody"></div>
+
+      <footer class="drawer__foot" id="drawerFoot">
+        <div class="drawer__note">
+          <label for="generalNote">Nota general (opcional)</label>
+          <textarea id="generalNote" rows="2" placeholder="Ej: Es para una casa en Soyapango, necesito instalación incluida."></textarea>
         </div>
-      </div>
-    </div>
+        <a href="#" id="drawerWa" class="btn btn--wa btn--block btn--lg" target="_blank" rel="noopener">
+          <span class="wa-icon"></span>
+          Enviar cotización por WhatsApp
+        </a>
+        <button class="drawer__clear" id="drawerClear" type="button">Vaciar lista</button>
+      </footer>
+    </aside>
   </div>
+
+  <!-- ══════════ LIGHTBOX ══════════ -->
+  <div class="lb" id="lightbox" aria-hidden="true">
+    <button class="lb__x" data-lb-close="1" aria-label="Cerrar">&times;</button>
+    <button class="lb__nav lb__nav--prev" data-lb-step="-1" aria-label="Anterior">&#8249;</button>
+    <button class="lb__nav lb__nav--next" data-lb-step="1" aria-label="Siguiente">&#8250;</button>
+    <figure class="lb__fig">
+      <img id="lbImg" src="" alt="" />
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+  </div>
+
+  <!-- ══════════ TOAST ══════════ -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="config.js"></script>
   <script src="data.js"></script>
+  <script src="quote.js"></script>
+  <script src="shared.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

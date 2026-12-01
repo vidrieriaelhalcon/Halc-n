@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Vidriería El Halcón</title>
+<style>
+  html,body{height:100%}
+  body{margin:0;display:grid;place-items:center;background:#0d0c0b;color:#f7f4ee;
+       font-family:"Outfit",system-ui,-apple-system,sans-serif;text-align:center;padding:24px}
+  a{color:#d8bb7d}
+</style>
+</head>
+<body>
+<p>Cargando…</p>
+<a href="/">Ir al portafolio de Vidriería El Halcón</a>
+<script>
+(function () {
+  var m = window.location.pathname.match(/\/productos\/([^\/]+)\/?$/);
+  if (m) {
+    window.location.replace("/producto.html?p=" + encodeURIComponent(decodeURIComponent(m[1])));
+  } else {
+    window.location.replace("/");
+  }
+})();
+</script>
+</body>
+</html>
