@@ -1,0 +1,169 @@
+/**
+ * Vidriería El Halcón — Sistema de cotización
+ * Lista persistente de productos seleccionados, compartida entre
+ * index.html y las páginas de producto (localStorage).
+ */
+window.Halcon = (function () {
+  "use strict";
+
+  var DATA = window.EL_HALCON_DATA || { products: [], collections: [] };
+  var CFG = window.EL_HALCON_CONFIG || {};
+  var KEY = "halcon.quote.v1";
+  var NOTE_KEY = "halcon.note.v1";
+
+  /* ───────── estado ───────── */
+  var items = load();          // [{ id, finish }]
+  var note = "";
+  var subs = [];
+
+  try { note = localStorage.getItem(NOTE_KEY) || ""; } catch (e) { note = ""; }
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return [];
+      var arr = JSON.parse(raw);
+      if (!Array.isArray(arr)) return [];
+      return arr.filter(function (it) {
+        return it && typeof it.id === "string" && DATA.products.some(function (p) { return p.id === it.id; });
+      });
+    } catch (e) { return []; }
+  }
+
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(items));
+      localStorage.setItem(NOTE_KEY, note);
+    } catch (e) { /* modo privado */ }
+  }
+
+  function emit() {
+    save();
+    subs.forEach(function (fn) { try { fn(items.slice()); } catch (e) {} });
+  }
+
+  /* ───────── helpers ───────── */
+  function product(id) {
+    return DATA.products.find(function (p) { return p.id === id; }) || null;
+  }
+  function collection(id) {
+    return DATA.collections.find(function (c) { return c.id === id; }) || null;
+  }
+  function has(id) { return items.some(function (i) { return i.id === id; }); }
+  function find(id) { return items.find(function (i) { return i.id === id; }); }
+
+  function add(id, finish) {
+    var p = product(id);
+    if (!p) return false;
+    if (has(id)) return false;
+    items.push({ id: id, finish: finish || (p.finishes && p.finishes[0]) || "", extra: "" });
+    emit();
+    return true;
+  }
+
+  function remove(id) {
+    var i = items.findIndex(function (it) { return it.id === id; });
+    if (i < 0) return false;
+    items.splice(i, 1);
+    emit();
+    return true;
+  }
+
+  function toggle(id) {
+    if (has(id)) { remove(id); return false; }
+    add(id); return true;
+  }
+
+  function setFinish(id, finish) {
+    var it = find(id);
+    if (!it) return;
+    it.finish = finish;
+    emit();
+  }
+
+  function setExtra(id, text) {
+    var it = find(id);
+    if (!it) return;
+    it.extra = String(text || "");
+    save();
+  }
+
+  function clear() {
+    items = [];
+    note = "";
+    emit();
+  }
+
+  function count() { return items.length; }
+
+  function onChange(fn) {
+    subs.push(fn);
+    fn(items.slice());
+    return function () { subs = subs.filter(function (f) { return f !== fn; }); };
+  }
+
+  /* ───────── WhatsApp ───────── */
+  function waUrl(msg) {
+    var num = String(CFG.whatsappNumber || "").replace(/\D/g, "");
+    return "https://wa.me/" + num + "?text=" + encodeURIComponent(msg);
+  }
+
+  function singleMessage(p) {
+    return "Hola " + (CFG.companyName || "Vidriería El Halcón") +
+      ", me interesa cotizar: *" + p.name + "*." +
+      "\n¿Me pueden dar precio y disponibilidad?";
+  }
+
+  function quoteMessage() {
+    if (!items.length) {
+      return "Hola " + (CFG.companyName || "Vidriería El Halcón") +
+        ", vi su portafolio en línea y me gustaría una cotización.";
+    }
+
+    var lines = [];
+    lines.push("Hola " + (CFG.companyName || "Vidriería El Halcón") + ", quiero cotizar estos productos de su portafolio:");
+
+    items.forEach(function (it, i) {
+      var p = product(it.id);
+      if (!p) return;
+      var line = (i + 1) + ". " + p.name;
+      if (it.finish) line += " — acabado: " + it.finish;
+      lines.push(line);
+      if (it.extra && it.extra.trim()) lines.push("   Medidas/detalles: " + it.extra.trim());
+    });
+
+    lines.push("");
+    lines.push("Total: " + items.length + (items.length === 1 ? " producto" : " productos") + ".");
+
+    if (note && note.trim()) {
+      lines.push("");
+      lines.push("Nota: " + note.trim());
+    }
+
+    lines.push("");
+    lines.push("¿Me pueden enviar precio, disponibilidad y tiempo de entrega?");
+    return lines.join("\n");
+  }
+
+  return {
+    products: DATA.products,
+    collections: DATA.collections,
+    product: product,
+    collection: collection,
+    items: function () { return items.slice(); },
+    has: has,
+    add: add,
+    remove: remove,
+    toggle: toggle,
+    setFinish: setFinish,
+    setExtra: setExtra,
+    clear: clear,
+    count: count,
+    onChange: onChange,
+    getNote: function () { return note; },
+    setNote: function (v) { note = v; save(); },
+    waUrl: waUrl,
+    singleMessage: singleMessage,
+    quoteMessage: quoteMessage
+  };
+})();
