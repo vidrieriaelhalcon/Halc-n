@@ -7,6 +7,7 @@
 /* ───────────── TOKENS ───────────── */
 :root{
   --ink:#0d0c0b;
+  --ink-bar:#000000;   /* encabezado y pie: igual que el fondo del logo */
   --ink-2:#191817;
   --ink-3:#26241f;
   --line-dark:rgba(255,255,255,.11);
@@ -126,13 +127,13 @@ p{margin:0}
 
 /* ═══════════════════ HEADER ═══════════════════ */
 .hdr{
-  position:sticky;top:0;z-index:90;background:rgba(13,12,11,.92);
+  position:sticky;top:0;z-index:90;background:var(--ink-bar);
   backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);
   border-bottom:1px solid var(--line-dark);
 }
 .hdr__bar{display:flex;align-items:center;justify-content:space-between;gap:20px;height:74px}
 .hdr__brand{display:flex;align-items:center;flex-shrink:0}
-.hdr__logo{height:40px;width:auto;object-fit:contain;border-radius:4px}
+.hdr__logo{height:40px;width:auto;object-fit:contain;border-radius:0;mix-blend-mode:normal}
 
 .hdr__nav{display:flex;gap:clamp(14px,2.2vw,34px)}
 .hdr__nav a{
@@ -180,7 +181,7 @@ p{margin:0}
 .hdr__burger[aria-expanded="true"] span:nth-child(2){opacity:0}
 .hdr__burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
 
-.hdr__mobile{display:none;flex-direction:column;border-top:1px solid var(--line-dark);background:var(--ink);padding:8px 0 18px}
+.hdr__mobile{display:none;flex-direction:column;border-top:1px solid var(--line-dark);background:var(--ink-bar);padding:8px 0 18px}
 .hdr__mobile.is-open{display:flex}
 .hdr__mobile a{padding:13px var(--pad);color:rgba(247,244,238,.8);font-family:"Outfit",sans-serif;font-size:.95rem;border-bottom:1px solid rgba(255,255,255,.055)}
 .hdr__mobile-tel{color:var(--gold-2)!important;font-weight:600}
@@ -449,9 +450,9 @@ p{margin:0}
 .about__contact{display:flex;flex-wrap:wrap;gap:11px}
 
 /* ═══════════════════ FOOTER ═══════════════════ */
-.ftr{background:var(--ink);color:rgba(247,244,238,.62);padding-top:clamp(44px,6vw,76px)}
+.ftr{background:var(--ink-bar);color:rgba(247,244,238,.62);padding-top:clamp(44px,6vw,76px)}
 .ftr__grid{display:grid;grid-template-columns:1.5fr .8fr 1fr 1.15fr;gap:clamp(24px,3vw,48px);padding-bottom:clamp(32px,4vw,52px)}
-.ftr__brand img{height:44px;width:auto;border-radius:4px;margin-bottom:14px}
+.ftr__brand img{height:44px;width:auto;border-radius:0;margin-bottom:16px}
 .ftr__brand p{font-size:.845rem;line-height:1.7;max-width:32ch}
 .ftr__col{display:flex;flex-direction:column;gap:9px}
 .ftr__col h4{

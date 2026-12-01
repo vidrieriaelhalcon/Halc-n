@@ -34,9 +34,7 @@
   }
 
   var coll = H.collection(prod.category);
-  var gallery = (prod.gallery && prod.gallery.length)
-    ? prod.gallery.slice()
-    : [{ src: prod.cover || prod.image, caption: prod.name }];
+  var gallery = H.galleryOf(prod);
 
   document.title = prod.name + " | Vidriería El Halcón";
 

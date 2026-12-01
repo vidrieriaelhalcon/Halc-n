@@ -84,7 +84,7 @@
 
     grid.innerHTML = list.map(function (p) {
       var picked = H.has(p.id);
-      var nPhotos = (p.gallery || []).length;
+      var nPhotos = H.galleryOf(p).length;
       var href = "producto.html?p=" + encodeURIComponent(p.id);
       return '<article class="card' + (picked ? " is-picked" : "") + '" data-id="' + esc(p.id) + '">' +
         '<a class="card__shot" href="' + href + '" aria-label="Ver ficha y galería de ' + esc(p.name) + '">' +
@@ -135,12 +135,40 @@
     });
   }
 
-  /* ══════════ OBRAS REALES ══════════ */
-  UI.$$(".work").forEach(function (w) {
-    w.addEventListener("click", function () {
-      UI.openLb([{ src: w.dataset.full, caption: w.dataset.cap }], 0);
-    });
-  });
+  /* ══════════ OBRAS REALES ══════════
+     Las fotos viven en works.js (window.EL_HALCON_WORKS).
+     Mientras la lista esté vacía se muestra el aviso de espacio reservado. */
+  var worksEl = $("#works"), worksSoon = $("#worksSoon");
+  var WORKS = window.EL_HALCON_WORKS || [];
+
+  if (worksEl && worksSoon) {
+    if (WORKS.length) {
+      worksSoon.hidden = true;
+      worksEl.hidden = false;
+      worksEl.innerHTML = WORKS.map(function (w, i) {
+        return '<button class="work' + (w.size === "tall" ? " work--tall" : w.size === "wide" ? " work--wide" : "") + '" ' +
+          'type="button" data-work="' + i + '">' +
+          '<img src="' + esc(w.src) + '" alt="' + esc(w.caption || "Trabajo realizado") + '" loading="lazy" />' +
+          (w.caption ? '<span class="work__cap">' + esc(w.caption) + '</span>' : "") +
+        '</button>';
+      }).join("");
+      worksEl.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-work]");
+        if (!b) return;
+        var idx = parseInt(b.dataset.work, 10);
+        UI.openLb(WORKS.map(function (w) { return { src: w.src, caption: w.caption }; }), idx);
+      });
+    } else {
+      worksEl.hidden = true;
+      worksSoon.hidden = false;
+    }
+  }
+
+  /* WhatsApp para pedir fotos de referencia */
+  var worksWa = $("#worksWa");
+  if (worksWa) {
+    worksWa.href = H.waUrl("Hola Vidriería El Halcón, me gustaría ver fotos de trabajos que hayan hecho. ¿Me pueden enviar algunas?");
+  }
 
   /* ══════════ FOOTER: filtro por colección ══════════ */
   UI.$$("[data-goto-cat]").forEach(function (a) {

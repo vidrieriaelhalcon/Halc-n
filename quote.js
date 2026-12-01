@@ -46,6 +46,16 @@ window.Halcon = (function () {
   function product(id) {
     return DATA.products.find(function (p) { return p.id === id; }) || null;
   }
+  /** galería completa = foto original de portada + fotos extra de apoyo */
+  function galleryOf(p) {
+    var list = [];
+    if (p.cover || p.image) list.push({ src: p.cover || p.image, caption: p.name });
+    (p.extra || p.gallery || []).forEach(function (g) {
+      if (g && g.src) list.push({ src: g.src, caption: g.caption || "" });
+    });
+    return list;
+  }
+
   function collection(id) {
     return DATA.collections.find(function (c) { return c.id === id; }) || null;
   }
@@ -149,6 +159,7 @@ window.Halcon = (function () {
     products: DATA.products,
     collections: DATA.collections,
     product: product,
+    galleryOf: galleryOf,
     collection: collection,
     items: function () { return items.slice(); },
     has: has,
