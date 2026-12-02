@@ -27,7 +27,6 @@
         '<a class="btn btn--dark" href="index.html#portafolio">Ver el portafolio completo</a>' +
       '</div>';
     wrap$("pdpBlocks").innerHTML = "";
-    wrap$("crumb").innerHTML = '<a href="index.html">Inicio</a>';
     return;
   }
 
@@ -59,14 +58,6 @@
   var md = document.querySelector('meta[name="description"]');
   if (md) md.setAttribute("content", prod.shortDesc + " Vidriería El Halcón, fabricación a la medida.");
 
-  /* ══════════ BREADCRUMB ══════════ */
-  wrap$("crumb").innerHTML =
-    '<a href="index.html">Inicio</a>' +
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
-    '<a href="index.html#portafolio">' + esc(coll ? coll.name : prod.categoryLabel) + '</a>' +
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
-    '<b>' + esc(prod.name) + '</b>';
-
   /* ══════════ HERO ══════════ */
   var picked = H.has(prod.id);
   wrap$("pdpHero").innerHTML =
@@ -77,7 +68,6 @@
           '<button class="pdp__zoom" id="zoomBtn" type="button" aria-label="Ampliar imagen">' +
             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>' +
           '</button>' +
-          '<span class="pdp__main-cap" id="mainCap">' + esc(gallery[0].caption || "") + '</span>' +
         '</div>' +
         (gallery.length > 1
           ? '<div class="pdp__thumbs" id="thumbs" aria-label="Más fotos de este producto">' +
@@ -126,7 +116,7 @@
     '</div>';
 
   /* ── galería principal ── */
-  var mainImg = $("#mainImg"), mainCap = $("#mainCap"), thumbs = $("#thumbs");
+  var mainImg = $("#mainImg"), thumbs = $("#thumbs");
   var current = 0;
 
   function show(i) {
@@ -136,7 +126,6 @@
     setTimeout(function () {
       mainImg.src = g.src;
       mainImg.alt = g.caption || prod.name;
-      mainCap.textContent = g.caption || "";
       mainImg.style.opacity = "1";
     }, 110);
     UI.$$("[data-thumb]", thumbs).forEach(function (b) {

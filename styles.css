@@ -622,7 +622,7 @@ p{margin:0}
 .pdp__topbar{
   position:sticky;top:74px;z-index:85;
   display:flex;align-items:center;gap:14px;flex-wrap:wrap;
-  padding-block:12px;margin-bottom:4px;
+  padding-block:12px;margin-bottom:10px;
   background:var(--bone);
   border-bottom:1px solid transparent;
   transition:border-color .2s,box-shadow .2s
@@ -643,34 +643,18 @@ p{margin:0}
 .pdp__back:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 .pdp__back:hover svg{transform:translateX(-3px)}
 
-.pdp__crumb{
-  display:flex;align-items:center;flex-wrap:wrap;gap:8px;
-  padding-block:0;font-family:"Outfit",sans-serif;font-size:.78rem;color:var(--tx-3);
-  min-width:0
-}
-.pdp__crumb a{color:var(--tx-2);transition:color .2s}
-.pdp__crumb a:hover{color:var(--red)}
-.pdp__crumb svg{width:12px;height:12px;opacity:.5}
-.pdp__crumb b{color:var(--tx);font-weight:600}
-
 .pdp__hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(22px,3.4vw,52px);align-items:start;padding-bottom:clamp(40px,5vw,64px)}
-.pdp__stage{display:flex;flex-direction:column;gap:10px;min-width:0}
+.pdp__stage{display:flex;flex-direction:column;align-items:center;gap:12px;min-width:0}
+/* La foto vive sobre el fondo de la página, sin caja ni franjas alrededor */
 .pdp__main{
-  position:relative;border-radius:var(--r-lg);overflow:hidden;background:var(--ink-2);
-  box-shadow:var(--sh-2)
-}
-.pdp__main{
-  display:grid;place-items:center;padding:clamp(10px,1.4vw,18px);
-  background:var(--bone-2)
+  position:relative;width:fit-content;max-width:100%;
+  margin-inline:auto;border-radius:var(--r-md);overflow:hidden;
+  box-shadow:0 14px 40px -22px rgba(20,18,14,.45)
 }
 .pdp__main img{
-  width:auto;height:auto;max-width:100%;max-height:min(72vh,720px);
-  border-radius:calc(var(--r-lg) - 8px);cursor:zoom-in;transition:opacity .3s
-}
-.pdp__main-cap{
-  position:absolute;left:0;right:0;bottom:0;padding:40px 18px 14px;
-  background:linear-gradient(to top,rgba(10,9,8,.82),transparent);
-  color:rgba(255,255,255,.9);font-size:.8rem;font-family:"Outfit",sans-serif
+  display:block;width:auto;height:auto;max-width:100%;
+  max-height:min(72vh,680px);
+  cursor:zoom-in;transition:opacity .3s
 }
 .pdp__zoom{
   position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;
@@ -769,11 +753,10 @@ p{margin:0}
 @media(max-width:640px){
   html{scroll-padding-top:74px}
   .pdp__topbar{top:64px;padding-block:9px;gap:0}
-  .pdp__main{padding:0;border-radius:var(--r-md)}
-  .pdp__main img{max-height:58vh;border-radius:0}
+  .pdp__main{border-radius:var(--r-sm)}
+  .pdp__main img{max-height:56vh}
   .pdp__thumbs{justify-content:flex-start}
   .pdp__back{font-size:.78rem;padding:8px 14px 8px 10px}
-  .pdp__crumb{display:none}
 
   /* navegación: la barra de categorías pasa a fichas compactas deslizables */
   .cats{gap:8px;margin-bottom:16px}
