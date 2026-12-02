@@ -194,17 +194,13 @@ p{margin:0}
 .hero{position:relative;background:var(--ink);overflow:hidden}
 .hero__media{position:absolute;inset:0}
 .hero__media img{width:100%;height:100%;object-fit:cover;object-position:center 62%}
-/* Velo del hero: se concentra donde va el texto (izquierda y zona baja
-   derecha) y deja el centro-derecha casi limpio para que el letrero del
-   local y la puerta se vean. El texto lleva además su propia sombra, así
-   se lee sobre cualquier zona de la foto. */
+/* El velo es el de siempre: la foto se ve igual. La legibilidad del texto
+   se resuelve con una sombra propia, sin oscurecer más la imagen. */
 .hero__veil{
   position:absolute;inset:0;
   background:
-    linear-gradient(100deg,rgba(13,12,11,.93) 0%,rgba(13,12,11,.80) 30%,rgba(13,12,11,.20) 56%,rgba(13,12,11,.10) 74%,rgba(13,12,11,.30) 100%),
-    linear-gradient(to top,rgba(13,12,11,.90) 0%,rgba(13,12,11,.55) 22%,rgba(13,12,11,.12) 48%,transparent 66%),
-    radial-gradient(110% 90% at 0% 100%,rgba(13,12,11,.72),transparent 62%),
-    radial-gradient(120% 80% at 100% 0%,rgba(185,152,90,.16),transparent 60%);
+    linear-gradient(100deg,rgba(13,12,11,.95) 0%,rgba(13,12,11,.82) 34%,rgba(13,12,11,.28) 62%,rgba(13,12,11,.18) 100%),
+    radial-gradient(120% 80% at 100% 0%,rgba(185,152,90,.18),transparent 60%);
 }
 .hero__grid{
   position:relative;z-index:1;
@@ -413,7 +409,7 @@ p{margin:0}
 .work img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--e-out),filter .5s}
 .work:hover img{transform:scale(1.055)}
 .work--tall{grid-row:span 2}
-.work--pan{grid-column:span 2}
+.work--wide{grid-column:span 2}
 .work__cap{
   position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;
   background:linear-gradient(to top,rgba(10,9,8,.88),transparent);
@@ -750,7 +746,7 @@ p{margin:0}
   .hero__stats{grid-template-columns:repeat(2,1fr);gap:18px 0}
   .hero__stats>div:nth-child(3){padding-left:0;border-left:0}
   .works{grid-template-columns:repeat(2,1fr);grid-auto-rows:clamp(110px,26vw,170px)}
-  .work--pan{grid-column:span 2}
+  .work--wide{grid-column:span 2}
   .steps{grid-template-columns:1fr;gap:26px}
   .step__n{position:static;display:block;padding:0;margin-bottom:6px}
   .step{padding-top:18px}
@@ -783,10 +779,8 @@ p{margin:0}
   .search{width:100%;flex:1 1 100%}
   .cards{grid-template-columns:1fr}
   .card__shot{aspect-ratio:16/11}
-  .works{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px;gap:8px}
-  .work--pan,.work--tall{grid-column:span 1;grid-row:span 1}
-  /* las cinco obras se muestran: antes la quinta se ocultaba */
-  .works .work:nth-child(5){grid-column:span 2}
+  .works{grid-template-columns:1fr;grid-auto-rows:180px}
+  .work--wide,.work--tall{grid-column:span 1;grid-row:span 1}
   .ftr__grid{grid-template-columns:1fr;gap:26px}
   .ftr__base{flex-direction:column;align-items:flex-start;gap:6px}
   .drawer__panel{width:100%}
