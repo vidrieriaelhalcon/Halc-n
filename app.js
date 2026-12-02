@@ -9,56 +9,41 @@
 
   var $ = UI.$, esc = UI.esc;
 
-  /* ══════════ COLECCIONES ══════════ */
-  var collsEl = $("#collections");
+  /* ══════════ BARRA DE CATEGORÍAS ══════════ */
+  var rail = $("#catRail");
+  if (rail) {
+    var todos = '<button class="cat cat--all" type="button" data-cat="todos">' +
+      '<span class="cat__shot cat__shot--all">' +
+        '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>' +
+      '</span>' +
+      '<span class="cat__txt">' +
+        '<span class="cat__name">Todo</span>' +
+        '<span class="cat__n">' + H.products.length + ' productos</span>' +
+      '</span>' +
+    '</button>';
 
-  function collMarkup() {
-    return H.collections.map(function (c) {
+    rail.innerHTML = todos + H.collections.map(function (c) {
       var n = H.products.filter(function (p) { return p.category === c.id; }).length;
-      return '<button class="coll" data-cat="' + esc(c.id) + '" type="button">' +
-        '<img src="' + esc(c.image) + '" alt="' + esc(c.name) + '" loading="lazy" />' +
-        '<span class="coll__tag">' + n + ' productos</span>' +
-        '<span class="coll__name">' + esc(c.name) + '</span>' +
-        '<span class="coll__tagline">' + esc(c.tagline) + '</span>' +
-        '<span class="coll__go">Explorar colección ' +
-          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>' +
+      return '<button class="cat" type="button" data-cat="' + esc(c.id) + '">' +
+        '<span class="cat__shot"><img src="' + esc(c.image) + '" alt="" loading="lazy" /></span>' +
+        '<span class="cat__txt">' +
+          '<span class="cat__name">' + esc(c.name) + '</span>' +
+          '<span class="cat__n">' + n + (n === 1 ? " producto" : " productos") + '</span>' +
         '</span>' +
       '</button>';
     }).join("");
-  }
-
-  if (collsEl) {
-    collsEl.innerHTML = collMarkup();
-    collsEl.addEventListener("click", function (e) {
-      var b = e.target.closest(".coll");
-      if (!b) return;
-      setCat(b.dataset.cat);
-      var target = document.getElementById("portafolio");
-      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
   }
 
   /* ══════════ FILTROS ══════════ */
   var activeCat = "todos", query = "";
   var grid = $("#grid"), empty = $("#empty"),
       search = $("#searchInput"), resetBtn = $("#resetBtn"),
-      filterBtns = UI.$$(".chip-filter");
-
-  function setCounts() {
-    var c = { todos: H.products.length };
-    H.products.forEach(function (p) { c[p.category] = (c[p.category] || 0) + 1; });
-    Object.keys(c).forEach(function (k) {
-      var el = document.getElementById("n-" + k);
-      if (el) el.textContent = c[k];
-    });
-  }
+      resultCount = $("#resultCount");
 
   function setCat(cat) {
     activeCat = cat;
-    filterBtns.forEach(function (b) {
-      var on = b.dataset.cat === cat;
-      b.classList.toggle("is-active", on);
-      b.setAttribute("aria-selected", on ? "true" : "false");
+    document.querySelectorAll(".cat").forEach(function (b) {
+      b.classList.toggle("is-active", b.dataset.cat === cat);
     });
     render();
   }
@@ -74,6 +59,10 @@
                  .join(" ").toLowerCase();
       return hay.indexOf(q) !== -1;
     });
+
+    if (resultCount) {
+      resultCount.textContent = list.length + (list.length === 1 ? " producto" : " productos");
+    }
 
     if (!list.length) {
       grid.innerHTML = "";
@@ -129,9 +118,6 @@
   if (search) {
     search.addEventListener("input", function (e) { query = e.target.value; render(); });
   }
-  filterBtns.forEach(function (b) {
-    b.addEventListener("click", function () { setCat(b.dataset.cat); });
-  });
   if (resetBtn) {
     resetBtn.addEventListener("click", function () {
       query = ""; if (search) search.value = "";
@@ -175,19 +161,30 @@
   }
 
   /* ══════════ FOOTER: filtro por colección ══════════ */
+  if (rail) {
+    rail.addEventListener("click", function (e) {
+      var b = e.target.closest(".cat");
+      if (!b) return;
+      setCat(b.dataset.cat);
+      var grid = document.getElementById("grid");
+      if (grid) {
+        var y = grid.getBoundingClientRect().top + window.pageYOffset - 90;
+        window.scrollTo({ top: y, behavior: "smooth" });
+      }
+    });
+  }
+
   UI.$$("[data-goto-cat]").forEach(function (a) {
     a.addEventListener("click", function () { setCat(a.dataset.gotoCat); });
   });
 
   /* ══════════ INIT ══════════ */
-  setCounts();
-
   /* si venimos de otra página pidiendo una colección concreta */
   try {
     var wanted = sessionStorage.getItem("halcon.cat");
     if (wanted) {
       sessionStorage.removeItem("halcon.cat");
-      if (document.querySelector('.chip-filter[data-cat="' + wanted + '"]')) activeCat = wanted;
+      if (document.querySelector('.cat[data-cat="' + wanted + '"]')) activeCat = wanted;
     }
   } catch (e) {}
 
