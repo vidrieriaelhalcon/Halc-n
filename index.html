@@ -41,8 +41,7 @@
       </a>
 
       <nav class="hdr__nav" aria-label="Navegación principal">
-        <a href="#colecciones">Colecciones</a>
-        <a href="#portafolio">Portafolio</a>
+        <a href="#portafolio">Catálogo</a>
         <a href="#obras">Obras reales</a>
         <a href="#proceso">Cómo cotizar</a>
         <a href="#nosotros">Nosotros</a>
@@ -64,8 +63,7 @@
       </div>
     </div>
     <div class="hdr__mobile" id="mobileNav">
-      <a href="#colecciones">Colecciones</a>
-      <a href="#portafolio">Portafolio</a>
+      <a href="#portafolio">Catálogo</a>
       <a href="#obras">Obras reales</a>
       <a href="#proceso">Cómo cotizar</a>
       <a href="#nosotros">Nosotros</a>
@@ -127,30 +125,12 @@
       </div>
     </section>
 
-    <!-- ══════════ COLECCIONES ══════════ -->
-    <section class="section section--stone" id="colecciones">
-      <div class="wrap">
-        <div class="sec-head">
-          <div>
-            <span class="eyebrow">01 — Colecciones</span>
-            <h2 class="sec-title">Cinco familias,<br />una sola medida: la tuya</h2>
-          </div>
-          <p class="sec-lede">
-            Cada colección reúne los productos que fabricamos. Entra a una y explora
-            las fichas con galería, materiales y aplicaciones.
-          </p>
-        </div>
-
-        <div class="colls" id="collections"></div>
-      </div>
-    </section>
-
     <!-- ══════════ PORTAFOLIO ══════════ -->
     <section class="section" id="portafolio">
       <div class="wrap">
         <div class="sec-head">
           <div>
-            <span class="eyebrow">02 — Portafolio</span>
+            <span class="eyebrow">01 — Catálogo</span>
             <h2 class="sec-title">Todo lo que podemos fabricar para ti</h2>
           </div>
           <p class="sec-lede">
@@ -160,32 +140,14 @@
           </p>
         </div>
 
-        <div class="toolbar">
-          <div class="filters" role="tablist" aria-label="Filtrar por colección">
-            <button class="chip-filter is-active" data-cat="todos" role="tab" aria-selected="true">
-              Todo <span class="chip-filter__n" id="n-todos">0</span>
-            </button>
-            <button class="chip-filter" data-cat="ventanas" role="tab" aria-selected="false">
-              Ventanas <span class="chip-filter__n" id="n-ventanas">0</span>
-            </button>
-            <button class="chip-filter" data-cat="puertas" role="tab" aria-selected="false">
-              Puertas <span class="chip-filter__n" id="n-puertas">0</span>
-            </button>
-            <button class="chip-filter" data-cat="vitrinas" role="tab" aria-selected="false">
-              Vitrinas <span class="chip-filter__n" id="n-vitrinas">0</span>
-            </button>
-            <button class="chip-filter" data-cat="vidrio" role="tab" aria-selected="false">
-              Cortes de vidrio <span class="chip-filter__n" id="n-vidrio">0</span>
-            </button>
-            <button class="chip-filter" data-cat="metal" role="tab" aria-selected="false">
-              Aluminio y metal <span class="chip-filter__n" id="n-metal">0</span>
-            </button>
-          </div>
+        <div class="cats" id="catRail"></div>
 
+        <div class="toolbar">
           <label class="search">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7.5"/><path d="M21 21l-4.3-4.3" stroke-linecap="round"/></svg>
             <input type="search" id="searchInput" placeholder="Buscar ventana, vitrina, espejo…" aria-label="Buscar producto" />
           </label>
+          <p class="toolbar__count" id="resultCount"></p>
         </div>
 
         <div class="cards" id="grid"></div>
@@ -202,7 +164,7 @@
       <div class="wrap">
         <div class="sec-head sec-head--dark">
           <div>
-            <span class="eyebrow eyebrow--gold">03 — Obras reales</span>
+            <span class="eyebrow eyebrow--gold">02 — Obras reales</span>
             <h2 class="sec-title">Fotos de nuestro taller y de instalaciones</h2>
           </div>
           <p class="sec-lede">
@@ -230,7 +192,7 @@
     <section class="section section--stone" id="proceso">
       <div class="wrap">
         <div class="sec-head sec-head--center">
-          <span class="eyebrow">04 — Cómo cotizar</span>
+          <span class="eyebrow">03 — Cómo cotizar</span>
           <h2 class="sec-title">De la idea al precio, en tres pasos</h2>
           <p class="sec-lede">
             Sin formularios largos ni llamadas eternas. Arma tu lista y envíasela
@@ -275,7 +237,7 @@
         </div>
 
         <div class="about__copy">
-          <span class="eyebrow">05 — Nosotros</span>
+          <span class="eyebrow">04 — Nosotros</span>
           <h2 class="sec-title">Un taller, no un intermediario</h2>
           <p>
             En <strong>Vidriería El Halcón</strong> cortamos, armamos e instalamos nosotros
