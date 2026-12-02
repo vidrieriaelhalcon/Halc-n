@@ -194,12 +194,17 @@ p{margin:0}
 .hero{position:relative;background:var(--ink);overflow:hidden}
 .hero__media{position:absolute;inset:0}
 .hero__media img{width:100%;height:100%;object-fit:cover;object-position:center 62%}
+/* Velo del hero: se concentra donde va el texto (izquierda y zona baja
+   derecha) y deja el centro-derecha casi limpio para que el letrero del
+   local y la puerta se vean. El texto lleva además su propia sombra, así
+   se lee sobre cualquier zona de la foto. */
 .hero__veil{
   position:absolute;inset:0;
   background:
-    linear-gradient(100deg,rgba(13,12,11,.95) 0%,rgba(13,12,11,.82) 34%,rgba(13,12,11,.30) 62%,rgba(13,12,11,.24) 100%),
-    linear-gradient(to top,rgba(13,12,11,.88) 0%,rgba(13,12,11,.45) 26%,transparent 58%),
-    radial-gradient(120% 80% at 100% 0%,rgba(185,152,90,.18),transparent 60%);
+    linear-gradient(100deg,rgba(13,12,11,.93) 0%,rgba(13,12,11,.80) 30%,rgba(13,12,11,.20) 56%,rgba(13,12,11,.10) 74%,rgba(13,12,11,.30) 100%),
+    linear-gradient(to top,rgba(13,12,11,.90) 0%,rgba(13,12,11,.55) 22%,rgba(13,12,11,.12) 48%,transparent 66%),
+    radial-gradient(110% 90% at 0% 100%,rgba(13,12,11,.72),transparent 62%),
+    radial-gradient(120% 80% at 100% 0%,rgba(185,152,90,.16),transparent 60%);
 }
 .hero__grid{
   position:relative;z-index:1;
@@ -213,8 +218,12 @@ p{margin:0}
   font-size:clamp(2.1rem,5.4vw,4.15rem);line-height:1.02;letter-spacing:-.035em;
   color:var(--paper);margin-bottom:22px;
 }
+.hero__title{text-shadow:0 2px 26px rgba(0,0,0,.72),0 1px 3px rgba(0,0,0,.5)}
 .hero__title em{font-style:italic;color:var(--gold-2)}
-.hero__lede{color:rgba(247,244,238,.68);font-size:clamp(.95rem,1.2vw,1.06rem);max-width:44ch;margin-bottom:32px}
+.hero__lede{
+  color:rgba(247,244,238,.82);font-size:clamp(.95rem,1.2vw,1.06rem);
+  max-width:44ch;margin-bottom:32px;text-shadow:0 1px 16px rgba(0,0,0,.8)
+}
 .hero__cta{display:flex;flex-wrap:wrap;gap:12px}
 
 /* Sin caja ni desenfoque: la información se apoya sobre la foto con
@@ -226,7 +235,7 @@ p{margin:0}
 }
 .hero__aside-mark{
   display:flex;align-items:center;gap:8px;
-  text-shadow:0 1px 14px rgba(0,0,0,.85);
+  text-shadow:0 1px 16px rgba(0,0,0,.95),0 0 30px rgba(0,0,0,.7);
   font-family:"Outfit",sans-serif;font-size:.68rem;font-weight:600;
   letter-spacing:.17em;text-transform:uppercase;color:var(--gold-2);
   margin-bottom:14px
@@ -234,8 +243,8 @@ p{margin:0}
 .hero__aside-mark svg{width:15px;height:15px;flex:0 0 auto}
 .hero__aside-line{
   font-size:clamp(.9rem,1.1vw,1rem);line-height:1.6;
-  color:rgba(247,244,238,.9);margin:0 0 18px;
-  text-shadow:0 1px 14px rgba(0,0,0,.8)
+  color:rgba(247,244,238,.95);margin:0 0 18px;
+  text-shadow:0 2px 18px rgba(0,0,0,.92),0 0 34px rgba(0,0,0,.65)
 }
 .hero__aside-line strong{color:var(--paper);font-weight:600}
 .hero__aside-tel{display:inline-flex;flex-direction:column;gap:2px;transition:opacity .2s}
@@ -325,24 +334,12 @@ p{margin:0}
 .card:hover{transform:translateY(-6px);box-shadow:var(--sh-2);border-color:var(--bone-3)}
 .card.is-picked{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),var(--sh-2)}
 
-/* La foto de la tarjeta se ve completa y el aire lo rellena una copia
-   desenfocada de la misma foto: las verticales y las panorámicas encajan
-   con el mismo alto sin recortarse. */
 .card__shot{
   position:relative;display:block;width:100%;padding:0;border:0;background:var(--bone-2);
-  aspect-ratio:4/3.15;overflow:hidden;isolation:isolate;
+  aspect-ratio:4/3.15;overflow:hidden;
 }
-.card__shot::before{
-  content:"";position:absolute;inset:-10%;z-index:0;
-  background-image:var(--shot);background-size:cover;background-position:center;
-  filter:blur(22px) saturate(.9) brightness(.9);
-}
-.card__shot img{
-  position:relative;z-index:1;
-  width:100%;height:100%;object-fit:contain;
-  transition:transform .8s var(--e-out)
-}
-.card:hover .card__shot img{transform:scale(1.03)}
+.card__shot img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--e-out)}
+.card:hover .card__shot img{transform:scale(1.05)}
 .card__shot::after{
   content:"";position:absolute;inset:0;
   background:linear-gradient(to top,rgba(10,9,8,.5),transparent 46%);
@@ -405,33 +402,16 @@ p{margin:0}
 .empty p{color:var(--tx-2);margin-bottom:18px}
 
 /* ───────────── OBRAS REALES ───────────── */
-/* Las obras llegan en proporciones muy distintas (verticales y panorámicas).
-   En vez de recortarlas todas al mismo molde, cada pieza conserva su
-   proporción y la rejilla la encaja. */
 .works{
-  display:grid;grid-template-columns:repeat(3,1fr);
-  align-items:stretch;gap:clamp(10px,1.2vw,16px);
+  display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:clamp(150px,19vw,240px);
+  gap:clamp(10px,1.2vw,16px);
 }
 .work{
   position:relative;overflow:hidden;border-radius:var(--r-md);border:0;padding:0;
-  background:var(--ink-3);isolation:isolate;
+  background:var(--ink-3);
 }
-/* La foto siempre se ve completa (sin recortes), y el aire que sobra lo
-   rellena una copia desenfocada de la misma foto: así una vertical y una
-   panorámica encajan con el mismo lenguaje visual. */
-.work img{
-  position:relative;z-index:1;
-  width:100%;height:100%;object-fit:contain;object-position:center;
-  transition:transform .9s var(--e-out),filter .5s
-}
-.work::before{
-  content:"";position:absolute;inset:-12%;z-index:0;
-  background-image:var(--shot);
-  background-size:cover;background-position:center;
-  filter:blur(26px) saturate(.85) brightness(.42);
-  transform:scale(1.06)
-}
-.work:hover img{filter:brightness(1.06)}
+.work img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--e-out),filter .5s}
+.work:hover img{transform:scale(1.055)}
 .work--tall{grid-row:span 2}
 .work--pan{grid-column:span 2}
 .work__cap{
@@ -803,11 +783,10 @@ p{margin:0}
   .search{width:100%;flex:1 1 100%}
   .cards{grid-template-columns:1fr}
   .card__shot{aspect-ratio:16/11}
-  .works{grid-template-columns:1fr;grid-auto-rows:auto;gap:10px}
-  .work{aspect-ratio:4/3}
+  .works{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px;gap:8px}
   .work--pan,.work--tall{grid-column:span 1;grid-row:span 1}
-  /* todas las obras se muestran: antes la quinta se ocultaba */
-  .work--pan{aspect-ratio:16/10}
+  /* las cinco obras se muestran: antes la quinta se ocultaba */
+  .works .work:nth-child(5){grid-column:span 2}
   .ftr__grid{grid-template-columns:1fr;gap:26px}
   .ftr__base{flex-direction:column;align-items:flex-start;gap:6px}
   .drawer__panel{width:100%}
