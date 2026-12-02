@@ -21,13 +21,9 @@ window.EL_HALCON_WORKS = [
     caption: "Ventanales y puerta corrediza en vivienda de dos niveles"
   },
   {
-    src: "assets/obra-05.jpg",
-    caption: "Ventanal corrido con perfil oscuro y vidrio bronce",
-    size: "wide"
-  },
-  {
     src: "assets/obra-02.jpg",
-    caption: "Ventanas fijas y proyectoras en obra en construcción"
+    caption: "Ventanas fijas y proyectoras en obra en construcción",
+    size: "wide"
   },
   {
     src: "assets/obra-03.jpg",
@@ -36,5 +32,9 @@ window.EL_HALCON_WORKS = [
   {
     src: "assets/obra-04.jpg",
     caption: "Puerta de vidrio templado con perfil negro"
+  },
+  {
+    src: "assets/obra-05.jpg",
+    caption: "Ventanal corrido con perfil oscuro y vidrio bronce"
   }
 ];
