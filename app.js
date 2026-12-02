@@ -76,7 +76,7 @@
       var nPhotos = H.galleryOf(p).length;
       var href = "producto.html?p=" + encodeURIComponent(p.id);
       return '<article class="card' + (picked ? " is-picked" : "") + '" data-id="' + esc(p.id) + '">' +
-        '<a class="card__shot" href="' + href + '" aria-label="Ver ficha y galería de ' + esc(p.name) + '" style="--shot:url(\'' + esc(p.cover || p.image) + '\')">' +
+        '<a class="card__shot" href="' + href + '" aria-label="Ver ficha y galería de ' + esc(p.name) + '">' +
           '<img src="' + esc(p.cover || p.image) + '" alt="' + esc(p.name) + '" loading="lazy" />' +
           (nPhotos > 1
             ? '<span class="card__count">' +
@@ -134,7 +134,7 @@
   if (worksEl && WORKS.length) {
     worksEl.innerHTML = WORKS.map(function (w, i) {
       return '<button class="work' + (w.size === "tall" ? " work--tall" : w.size === "wide" ? " work--pan" : "") + '" ' +
-        'type="button" data-work="' + i + '" style="--shot:url(\'' + esc(w.src) + '\')">' +
+        'type="button" data-work="' + i + '">' +
         '<img src="' + esc(w.src) + '" alt="' + esc(w.caption || "Trabajo realizado") + '" loading="lazy" />' +
         (w.caption ? '<span class="work__cap">' + esc(w.caption) + '</span>' : "") +
       '</button>';
