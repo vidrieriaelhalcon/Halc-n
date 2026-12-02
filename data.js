@@ -36,10 +36,10 @@ window.EL_HALCON_DATA = {
     },
     {
       id: "vidrio",
-      name: "Cortes de vidrio",
+      name: "Espejos y cortes",
       tagline: "Corte de precisión a la medida",
-      blurb: "Cubiertas para mesas y escritorios con cortes rectos, redondos o formas especiales y canto pulido o biselado.",
-      image: "assets/cat-espejos.jpg"
+      blurb: "Espejos en formas clásicas y especiales, y cubiertas para mesas o escritorios con canto pulido o biselado.",
+      image: "assets/espejos.jpg"
     },
     {
       id: "metal",
@@ -136,7 +136,7 @@ window.EL_HALCON_DATA = {
       category: "ventanas",
       categoryLabel: "Ventanas",
       badge: "Ventilación Regulable",
-      cover: "assets/cat-ventanas.jpg",
+      cover: "assets/ventana-solaire.jpg",
       shortDesc: "Paletas de vidrio orientables para regular el aire fresco y la luz natural en cocinas, baños y pasillos.",
       details:
         "Las ventanas Solaire son la solución práctica para áreas que requieren ventilación constante y controlada con privacidad.",
@@ -154,6 +154,31 @@ window.EL_HALCON_DATA = {
       ],
       finishes: ["Natural", "Blanco", "Negro"],
       applications: ["Baños", "Cocinas", "Pasillos", "Lavanderías"]
+    },
+    {
+      id: "ventanas-primavera",
+      name: "Ventanas Primavera",
+      category: "ventanas",
+      categoryLabel: "Ventanas",
+      badge: "Estilo Clásico",
+      cover: "assets/ventana-primavera.jpg",
+      shortDesc: "Perfilería oscura con divisiones en cruz y vidrio bronce: privacidad con carácter clásico.",
+      details:
+        "La línea Primavera rescata el diseño tradicional de divisiones rectangulares sobre perfiles oscuros. El vidrio bronce filtra la vista desde afuera sin oscurecer el interior.",
+      highlights: [
+        { title: "División en cruz", text: "Cuatro paños definidos por perfiles vistos." },
+        { title: "Vidrio bronce", text: "Privacidad hacia el exterior sin perder luz." },
+        { title: "Perfil oscuro", text: "Contraste marcado que no se despinta." }
+      ],
+      extra: [],
+      specs: [
+        "Perfilería de aluminio en negro o bronce",
+        "Vidrio bronce, gris o claro",
+        "Divisiones rectangulares a la medida del vano",
+        "Cierre hermético contra polvo y lluvia"
+      ],
+      finishes: ["Negro", "Bronce", "Blanco"],
+      applications: ["Fachadas", "Terrazas", "Pasillos", "Comercios"]
     },
     /* ─────────── PUERTAS (4 fotos originales) ─────────── */
     {
@@ -286,12 +311,37 @@ window.EL_HALCON_DATA = {
       applications: ["Bancos", "Clínicas", "Recepción", "Puntos de venta"]
     },
 
-    /* ─────────── ESPEJOS Y CORTES (1 foto original) ─────────── */
+    /* ─────────── ESPEJOS Y CORTES (2 fotos originales) ─────────── */
+    {
+      id: "espejos",
+      name: "Espejos a la Medida",
+      category: "vidrio",
+      categoryLabel: "Espejos y cortes",
+      badge: "Formas Especiales",
+      cover: "assets/espejos.jpg",
+      shortDesc: "Espejos redondos, de arco, hexagonales o con marco: la forma que pida tu pared, cortada en el taller.",
+      details:
+        "Cortamos y pulimos espejos en cualquier forma: redondos, ovalados, de arco o geométricos, con o sin marco. Se entregan listos para instalar en baños, salas, salones de belleza o comercios.",
+      highlights: [
+        { title: "Cualquier forma", text: "Redondo, arco, hexagonal, geométrico o rectangular." },
+        { title: "Canto pulido", text: "Borde biselado que no corta ni se desportilla." },
+        { title: "Con o sin marco", text: "Aluminio, madera o vidrio flotado al aire." }
+      ],
+      extra: [],
+      specs: [
+        "Espejo flotado de 3 mm a 6 mm",
+        "Corte en formas curvas, geométricas o rectas",
+        "Canto pulido, biselado o con marco de aluminio",
+        "Perforaciones y herrajes para instalación"
+      ],
+      finishes: ["Sin marco", "Marco negro", "Marco bronce", "Marco plata"],
+      applications: ["Baños", "Salas", "Salones de belleza", "Comercios"]
+    },
     {
       id: "cortes-de-vidrio",
       name: "Cortes de Vidrio a la Medida",
       category: "vidrio",
-      categoryLabel: "Cortes de vidrio",
+      categoryLabel: "Espejos y cortes",
       badge: "Corte de Precisión",
       cover: "assets/espejos-cortes.jpg",
       shortDesc: "Cortes exactos rectos o redondos con canto pulido para cubiertas de mesas, escritorios y muebles.",
