@@ -69,7 +69,9 @@ window.EL_HALCON_DATA = {
         { title: "Cierre hermético", text: "Sellado perimetral contra polvo, viento y lluvia." },
         { title: "Acabado duradero", text: "Pintura electrostática en blanco, negro, bronce o natural." }
       ],
-      extra: [],
+      extra: [
+        { src: "assets/ventana-francesa-2.jpg", caption: "Corrediza de dos hojas en perfil oscuro" }
+      ],
       specs: [
         "Perfilería de aluminio en tonos blanco, negro, bronce o natural",
         "Vidrio claro, bronce, gris o templado",
@@ -94,7 +96,10 @@ window.EL_HALCON_DATA = {
         { title: "Silencio real", text: "Reduce el ruido de calle y vecindario." },
         { title: "Cero corrosión", text: "No se oxida ni requiere pintura." }
       ],
-      extra: [],
+      extra: [
+        { src: "assets/ventana-pvc-2.jpg", caption: "Línea blanca con divisiones de cuatro paños" },
+        { src: "assets/ventana-pvc-3.jpg", caption: "Línea oscura con apertura corrediza" }
+      ],
       specs: [
         "Perfiles multicámara con refuerzo interno",
         "Excelente aislamiento acústico y térmico",
@@ -145,7 +150,9 @@ window.EL_HALCON_DATA = {
         { title: "Privacidad", text: "Vidrio bronce o polarizado que filtra la vista." },
         { title: "Ideal en húmedos", text: "Perfecta para baños y cocinas." }
       ],
-      extra: [],
+      extra: [
+        { src: "assets/ventana-solaire-2.jpg", caption: "Paletas de vidrio vistas de cerca" }
+      ],
       specs: [
         "Paletas de vidrio graduables con mecanismo resistente",
         "Vidrio claro, bronce o polarizado",
