@@ -27,8 +27,6 @@
         '<a class="btn btn--dark" href="index.html#portafolio">Ver el portafolio completo</a>' +
       '</div>';
     wrap$("pdpBlocks").innerHTML = "";
-    wrap$("pdpRelated").innerHTML = "";
-    wrap$("pdpCta").innerHTML = "";
     wrap$("crumb").innerHTML = '<a href="index.html">Inicio</a>';
     return;
   }
@@ -82,9 +80,9 @@
           '<span class="pdp__main-cap" id="mainCap">' + esc(gallery[0].caption || "") + '</span>' +
         '</div>' +
         (gallery.length > 1
-          ? '<div class="pdp__thumbs" id="thumbs">' +
+          ? '<div class="pdp__thumbs" id="thumbs" aria-label="Más fotos de este producto">' +
               gallery.map(function (g, i) {
-                return '<button class="pdp__thumb' + (i === 0 ? " is-active" : "") + '" type="button" data-thumb="' + i + '" aria-label="Foto ' + (i + 1) + '">' +
+                return '<button class="pdp__thumb' + (i === 0 ? " is-active" : "") + '" type="button" data-thumb="' + i + '" aria-label="Ver foto ' + (i + 1) + ' de ' + gallery.length + '">' +
                   '<img src="' + esc(g.src) + '" alt="" loading="lazy" /></button>';
               }).join("") +
             '</div>'
@@ -158,6 +156,16 @@
       UI.openLb(gallery, current);
     });
   }
+  /* la barra de regreso gana borde inferior al despegarse del header */
+  var topbar = document.querySelector(".pdp__topbar");
+  if (topbar) {
+    var onScroll = function () {
+      topbar.classList.toggle("is-stuck", window.pageYOffset > 8);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+
   var zoomBtn = $("#zoomBtn");
   if (zoomBtn) {
     zoomBtn.addEventListener("click", function () { UI.openLb(gallery, current); });
@@ -184,7 +192,7 @@
     });
   }
 
-  /* ══════════ BLOQUES: highlights / specs / galería ══════════ */
+  /* ══════════ BLOQUE: por qué elegirlo ══════════ */
   var blocks = [];
 
   if (prod.highlights && prod.highlights.length) {
@@ -204,81 +212,8 @@
     );
   }
 
-  if (prod.specs && prod.specs.length) {
-    blocks.push(
-      '<section class="pdp__block">' +
-        '<div class="pdp__block-head"><h2>Especificaciones</h2></div>' +
-        '<ul class="spec-list">' +
-          prod.specs.map(function (s) {
-            return '<li>' +
-              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>' +
-              esc(s) + '</li>';
-          }).join("") +
-        '</ul>' +
-      '</section>'
-    );
-  }
-
-  if (gallery.length > 1) blocks.push(
-    '<section class="pdp__block">' +
-      '<div class="pdp__block-head"><h2>Galería completa</h2></div>' +
-      '<div class="pdp__gallery" id="galTiles">' +
-        gallery.map(function (g, i) {
-          return '<button class="pdp__gtile" type="button" data-gal="' + i + '">' +
-            '<img src="' + esc(g.src) + '" alt="' + esc(g.caption || prod.name) + '" loading="lazy" />' +
-            (g.caption ? '<span>' + esc(g.caption) + '</span>' : "") +
-          '</button>';
-        }).join("") +
-      '</div>' +
-    '</section>'
-  );
-
   wrap$("pdpBlocks").innerHTML = blocks.join("");
 
-  var galTiles = $("#galTiles");
-  if (galTiles) {
-    galTiles.addEventListener("click", function (e) {
-      var t = e.target.closest("[data-gal]");
-      if (!t) return;
-      UI.openLb(gallery, parseInt(t.dataset.gal, 10));
-    });
-  }
 
-  /* ══════════ RELACIONADOS ══════════ */
-  var related = H.products
-    .filter(function (p) { return p.id !== prod.id && p.category === prod.category; })
-    .concat(H.products.filter(function (p) { return p.id !== prod.id && p.category !== prod.category; }))
-    .slice(0, 3);
 
-  wrap$("pdpRelated").innerHTML =
-    '<section class="pdp__block">' +
-      '<div class="pdp__block-head"><h2>También te puede interesar</h2></div>' +
-      '<div class="pdp__related">' +
-        related.map(function (p) {
-          return '<a class="rel" href="producto.html?p=' + encodeURIComponent(p.id) + '">' +
-            '<span class="rel__img"><img src="' + esc(p.cover || p.image) + '" alt="' + esc(p.name) + '" loading="lazy" /></span>' +
-            '<span class="rel__body">' +
-              '<span class="rel__cat">' + esc(p.categoryLabel) + '</span>' +
-              '<span class="rel__name">' + esc(p.name) + '</span>' +
-            '</span>' +
-          '</a>';
-        }).join("") +
-      '</div>' +
-    '</section>';
-
-  /* ══════════ CTA FINAL ══════════ */
-  wrap$("pdpCta").innerHTML =
-    '<section class="pdp__cta">' +
-      '<div>' +
-        '<h2>¿Lo hacemos a la medida de tu espacio?</h2>' +
-        '<p>Envíanos las medidas y te respondemos con precio, acabados y tiempo de entrega.</p>' +
-      '</div>' +
-      '<div class="hero__cta">' +
-        '<button class="btn btn--gold btn--lg" type="button" id="ctaQuote">Abrir mi cotización</button>' +
-        '<a class="btn btn--ghost btn--lg" href="tel:22815247">Llamar 2281-5247</a>' +
-      '</div>' +
-    '</section>';
-
-  var ctaQuote = $("#ctaQuote");
-  if (ctaQuote) ctaQuote.addEventListener("click", UI.openDrawer);
 })();
