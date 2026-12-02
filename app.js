@@ -133,7 +133,7 @@
 
   if (worksEl && WORKS.length) {
     worksEl.innerHTML = WORKS.map(function (w, i) {
-      return '<button class="work' + (w.size === "tall" ? " work--tall" : w.size === "wide" ? " work--pan" : "") + '" ' +
+      return '<button class="work' + (w.size === "tall" ? " work--tall" : w.size === "wide" ? " work--wide" : "") + '" ' +
         'type="button" data-work="' + i + '">' +
         '<img src="' + esc(w.src) + '" alt="' + esc(w.caption || "Trabajo realizado") + '" loading="lazy" />' +
         (w.caption ? '<span class="work__cap">' + esc(w.caption) + '</span>' : "") +
