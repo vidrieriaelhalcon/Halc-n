@@ -128,36 +128,23 @@
   /* ══════════ OBRAS REALES ══════════
      Las fotos viven en works.js (window.EL_HALCON_WORKS).
      Mientras la lista esté vacía se muestra el aviso de espacio reservado. */
-  var worksEl = $("#works"), worksSoon = $("#worksSoon");
+  var worksEl = $("#works");
   var WORKS = window.EL_HALCON_WORKS || [];
 
-  if (worksEl && worksSoon) {
-    if (WORKS.length) {
-      worksSoon.hidden = true;
-      worksEl.hidden = false;
-      worksEl.innerHTML = WORKS.map(function (w, i) {
-        return '<button class="work' + (w.size === "tall" ? " work--tall" : w.size === "wide" ? " work--wide" : "") + '" ' +
-          'type="button" data-work="' + i + '">' +
-          '<img src="' + esc(w.src) + '" alt="' + esc(w.caption || "Trabajo realizado") + '" loading="lazy" />' +
-          (w.caption ? '<span class="work__cap">' + esc(w.caption) + '</span>' : "") +
-        '</button>';
-      }).join("");
-      worksEl.addEventListener("click", function (e) {
-        var b = e.target.closest("[data-work]");
-        if (!b) return;
-        var idx = parseInt(b.dataset.work, 10);
-        UI.openLb(WORKS.map(function (w) { return { src: w.src, caption: w.caption }; }), idx);
-      });
-    } else {
-      worksEl.hidden = true;
-      worksSoon.hidden = false;
-    }
-  }
-
-  /* WhatsApp para pedir fotos de referencia */
-  var worksWa = $("#worksWa");
-  if (worksWa) {
-    worksWa.href = H.waUrl("Hola Vidriería El Halcón, me gustaría ver fotos de trabajos que hayan hecho. ¿Me pueden enviar algunas?");
+  if (worksEl && WORKS.length) {
+    worksEl.innerHTML = WORKS.map(function (w, i) {
+      return '<button class="work' + (w.size === "tall" ? " work--tall" : w.size === "wide" ? " work--wide" : "") + '" ' +
+        'type="button" data-work="' + i + '">' +
+        '<img src="' + esc(w.src) + '" alt="' + esc(w.caption || "Trabajo realizado") + '" loading="lazy" />' +
+        (w.caption ? '<span class="work__cap">' + esc(w.caption) + '</span>' : "") +
+      '</button>';
+    }).join("");
+    worksEl.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-work]");
+      if (!b) return;
+      var idx = parseInt(b.dataset.work, 10);
+      UI.openLb(WORKS.map(function (w) { return { src: w.src, caption: w.caption }; }), idx);
+    });
   }
 
   /* ══════════ FOOTER: filtro por colección ══════════ */

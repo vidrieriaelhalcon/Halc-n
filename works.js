@@ -2,9 +2,9 @@
  * Vidriería El Halcón — Obras reales
  *
  * ═══════════════════════════════════════════════════════════
- *  PENDIENTE: aquí van las FOTOS REALES de trabajos del taller.
+ *  Fotos reales de trabajos del taller.
  *
- *  Cuando envíes las fotos, solo agrega cada una a esta lista:
+ *  Para agregar más, solo suma una entrada a esta lista:
  *
  *    { src: "assets/obra-01.jpg", caption: "Ventanal para casa en Soyapango" },
  *    { src: "assets/obra-02.jpg", caption: "Vitrina para panadería" },
@@ -16,5 +16,25 @@
  * ═══════════════════════════════════════════════════════════
  */
 window.EL_HALCON_WORKS = [
-  // { src: "assets/obra-01.jpg", caption: "…" },
+  {
+    src: "assets/obra-01.jpg",
+    caption: "Ventanales y puerta corrediza en vivienda de dos niveles"
+  },
+  {
+    src: "assets/obra-05.jpg",
+    caption: "Ventanal corrido con perfil oscuro y vidrio bronce",
+    size: "wide"
+  },
+  {
+    src: "assets/obra-02.jpg",
+    caption: "Ventanas fijas y proyectoras en obra en construcción"
+  },
+  {
+    src: "assets/obra-03.jpg",
+    caption: "Ventanal de cuadrícula en fachada residencial"
+  },
+  {
+    src: "assets/obra-04.jpg",
+    caption: "Puerta de vidrio templado con perfil negro"
+  }
 ];
