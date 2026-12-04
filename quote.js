@@ -124,10 +124,22 @@ window.Halcon = (function () {
     return "https://wa.me/" + num + "?text=" + encodeURIComponent(msg);
   }
 
+  /* Enlace público de la ficha: al pegarlo en WhatsApp se muestra la foto
+     del producto junto al mensaje. */
+  function shareUrl(p) {
+    try {
+      var base = window.location.href.replace(/[^\/]*$/, "");
+      return new URL("producto.html?p=" + encodeURIComponent(p.id), base).href;
+    } catch (e) {
+      return "producto.html?p=" + encodeURIComponent(p.id);
+    }
+  }
+
   function singleMessage(p) {
     return "Hola " + (CFG.companyName || "Vidriería El Halcón") +
       ", me interesa cotizar: *" + p.name + "*." +
-      "\n¿Me pueden dar precio y disponibilidad?";
+      "\n¿Me pueden dar precio y disponibilidad?" +
+      "\n\n" + shareUrl(p);
   }
 
   function quoteMessage() {
@@ -146,6 +158,7 @@ window.Halcon = (function () {
       if (it.finish) line += " — acabado: " + it.finish;
       lines.push(line);
       if (it.extra && it.extra.trim()) lines.push("   Medidas/detalles: " + it.extra.trim());
+      lines.push("   " + shareUrl(p));
     });
 
     lines.push("");

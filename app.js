@@ -9,6 +9,24 @@
 
   var $ = UI.$, esc = UI.esc;
 
+  /* ══════════ VISTA PREVIA DEL ENLACE ══════════
+     WhatsApp y las redes piden URLs absolutas. Las etiquetas se declaran
+     relativas (funcionan en local y en GitHub Pages) y aquí se completan. */
+  (function () {
+    try {
+      var base = window.location.href.replace(/[^\/]*$/, "");
+      document.querySelectorAll('meta[property="og:image"],meta[name="twitter:image"]')
+        .forEach(function (m) {
+          var v = m.getAttribute("content");
+          if (v && !/^https?:/i.test(v)) m.setAttribute("content", new URL(v, base).href);
+        });
+      var ogUrl = document.createElement("meta");
+      ogUrl.setAttribute("property", "og:url");
+      ogUrl.setAttribute("content", window.location.href.split("?")[0]);
+      document.head.appendChild(ogUrl);
+    } catch (e) {}
+  })();
+
   /* ══════════ BARRA DE CATEGORÍAS ══════════ */
   var rail = $("#catRail");
   if (rail) {
