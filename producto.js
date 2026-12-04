@@ -48,6 +48,12 @@
       m.setAttribute("property", pair[0]);
       m.setAttribute("content", pair[1]);
       document.head.appendChild(m);
+      if (pair[0] === "og:image") {
+        var tw = document.createElement("meta");
+        tw.setAttribute("name", "twitter:image");
+        tw.setAttribute("content", pair[1]);
+        document.head.appendChild(tw);
+      }
     });
     var link = document.createElement("link");
     link.rel = "canonical";

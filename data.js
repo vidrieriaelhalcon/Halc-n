@@ -61,9 +61,9 @@ window.EL_HALCON_DATA = {
       categoryLabel: "Ventanas",
       badge: "Clásico & Elegante",
       cover: "assets/ventana-francesa.jpg",
-      shortDesc: "Cuadrícula tradicional con perfilería resistente que aporta luz natural y un estilo atemporal a tu hogar.",
+      shortDesc: "Cuadrícula tradicional con perfilería resistente, corrediza, que aporta luz natural y un estilo atemporal a tu hogar.",
       details:
-        "Nuestras ventanas francesas combinan perfilería de aluminio de alta resistencia con divisiones simétricas tipo cuadrícula. Ideales para fachadas, salas y estudios que buscan elegancia y durabilidad.",
+        "Nuestras ventanas francesas son corredizas y combinan perfilería de aluminio de alta resistencia con divisiones simétricas tipo cuadrícula. Ideales para fachadas, salas y estudios que buscan elegancia y durabilidad.",
       highlights: [
         { title: "Cuadrícula a tu gusto", text: "Divisiones de 2×3, 3×4 o el diseño que pida tu fachada." },
         { title: "Cierre hermético", text: "Sellado perimetral contra polvo, viento y lluvia." },
@@ -78,7 +78,7 @@ window.EL_HALCON_DATA = {
         "Sellado hermético contra polvo y lluvia",
         "Fabricación exacta a la medida de tu espacio"
       ],
-      finishes: ["Blanco", "Negro", "Bronce", "Natural"],
+      finishes: ["Blanco", "Negro"],
       applications: ["Fachadas", "Salas", "Estudios", "Comercios"]
     },
     {
@@ -88,9 +88,9 @@ window.EL_HALCON_DATA = {
       categoryLabel: "Ventanas",
       badge: "Aislamiento Térmico y Acústico",
       cover: "assets/ventana-pvc.jpg",
-      shortDesc: "Perfiles multicámara libres de corrosión que reducen el ruido exterior y mantienen tus espacios frescos.",
+      shortDesc: "Ventanas corredizas de perfiles multicámara, libres de corrosión, que reducen el ruido exterior y mantienen tus espacios frescos.",
       details:
-        "Las ventanas de PVC ofrecen un aislamiento superior frente al calor, frío y ruido urbano. Sus uniones garantizan hermeticidad y una larga vida útil sin oxidarse ni deformarse.",
+        "Las ventanas de PVC son corredizas y ofrecen un aislamiento superior frente al calor, frío y ruido urbano. Sus uniones garantizan hermeticidad y una larga vida útil sin oxidarse ni deformarse.",
       highlights: [
         { title: "Multicámara", text: "Perfiles con refuerzo interno que frenan el calor." },
         { title: "Silencio real", text: "Reduce el ruido de calle y vecindario." },
@@ -106,7 +106,7 @@ window.EL_HALCON_DATA = {
         "Compatible con vidrio simple, doble o de seguridad",
         "Libre de corrosión y de mínimo mantenimiento"
       ],
-      finishes: ["Blanco", "Crema", "Gris antracita"],
+      finishes: ["Blanco", "Negro", "Color madera"],
       applications: ["Recámaras", "Oficinas", "Zonas ruidosas", "Clima cálido"]
     },
     {
@@ -116,9 +116,9 @@ window.EL_HALCON_DATA = {
       categoryLabel: "Ventanas",
       badge: "Alta Hermeticidad",
       cover: "assets/ventana-europeo.jpg",
-      shortDesc: "Líneas modernas, cierre firme y opción de cedazo integrado para máxima comodidad y seguridad.",
+      shortDesc: "Ventanas corredizas de líneas modernas, cierre firme y opción de cedazo integrado para máxima comodidad y seguridad.",
       details:
-        "Inspiradas en la carpintería arquitectónica europea, destacan por sus perfiles robustos, estética limpia, desplazamiento suave y cierres seguros contra filtraciones.",
+        "Inspiradas en la carpintería arquitectónica europea, destacan por sus perfiles robustos, estética limpia, desplazamiento corredizo suave y cierres seguros contra filtraciones.",
       highlights: [
         { title: "Estética limpia", text: "Líneas delgadas que maximizan el vidrio visible." },
         { title: "Cedazo integrado", text: "Protección contra insectos sin marco adicional." },
@@ -131,7 +131,7 @@ window.EL_HALCON_DATA = {
         "Opción de cedazo integrado contra insectos",
         "Acabados en negro, bronce, blanco y natural"
       ],
-      finishes: ["Negro", "Bronce", "Blanco", "Natural"],
+      finishes: ["Negro", "Blanco"],
       applications: ["Terrazas", "Salas familiares", "Apartamentos", "Locales"]
     },
 
@@ -144,7 +144,7 @@ window.EL_HALCON_DATA = {
       cover: "assets/ventana-solaire.jpg",
       shortDesc: "Paletas de vidrio orientables para regular el aire fresco y la luz natural en cocinas, baños y pasillos.",
       details:
-        "Las ventanas Solaire son la solución práctica para áreas que requieren ventilación constante y controlada con privacidad.",
+        "Las ventanas Solaire son la solución práctica para áreas que requieren ventilación constante y controlada con privacidad. Funcionan muy bien en bodegas, donde el aire debe circular sin dejar entrar polvo ni lluvia.",
       highlights: [
         { title: "Aire a tu medida", text: "Gira las paletas y regula la entrada de aire." },
         { title: "Privacidad", text: "Vidrio bronce o polarizado que filtra la vista." },
@@ -159,7 +159,7 @@ window.EL_HALCON_DATA = {
         "Fácil limpieza y mantenimiento",
         "Opción de cedazo integrado"
       ],
-      finishes: ["Natural", "Blanco", "Negro"],
+      finishes: ["Negro", "Natural"],
       applications: ["Baños", "Cocinas", "Pasillos", "Lavanderías"]
     },
     {
@@ -184,7 +184,7 @@ window.EL_HALCON_DATA = {
         "Divisiones rectangulares a la medida del vano",
         "Cierre hermético contra polvo y lluvia"
       ],
-      finishes: ["Negro", "Bronce", "Blanco"],
+      finishes: ["Negro"],
       applications: ["Fachadas", "Terrazas", "Pasillos", "Comercios"]
     },
     /* ─────────── PUERTAS (4 fotos originales) ─────────── */
@@ -210,7 +210,7 @@ window.EL_HALCON_DATA = {
         "Cerradura con llave para mayor protección",
         "Diseños de 2, 3 o 4 hojas a la medida"
       ],
-      finishes: ["Negro", "Natural", "Blanco"],
+      finishes: ["Negro", "Blanco"],
       applications: ["Terrazas", "Oficinas", "Divisiones", "Balcones"]
     },
     {
@@ -220,16 +220,16 @@ window.EL_HALCON_DATA = {
       categoryLabel: "Puertas",
       badge: "Privacidad & Estilo",
       cover: "assets/puerta-cuadricula-clasica.jpg",
-      shortDesc: "Elige entre el encanto de la cuadrícula clásica o la privacidad luminosa del vidrio hielo con cierre hidráulico.",
+      shortDesc: "Elige entre la cuadrícula clásica o la privacidad luminosa del vidrio hielo, con cierre hidráulico.",
       details:
-        "Puerta abatible con bisagras reforzadas para entradas principales, cocinas, patios o divisiones interiores. Disponible con cuadrícula clásica tradicional o vidrio hielo esmerilado.",
+        "Puerta abatible con bisagras reforzadas para entradas principales, cocinas, patios o divisiones interiores. Disponible con cuadrícula clásica tradicional o vidrio hielo.",
       highlights: [
-        { title: "Dos acabados", text: "Cuadrícula clásica o vidrio hielo esmerilado." },
+        { title: "Dos acabados", text: "Cuadrícula clásica o vidrio hielo." },
         { title: "Cierre hidráulico", text: "Brazo cierrapuertas opcional para alto tránsito." },
         { title: "Bisagras firmes", text: "Reforzadas para uso diario continuo." }
       ],
       extra: [
-        { src: "assets/puerta-vidrio-hielo.jpg", caption: "Variante en vidrio hielo esmerilado" }
+        { src: "assets/puerta-vidrio-hielo.jpg", caption: "Variante en vidrio hielo" }
       ],
       specs: [
         "Bisagras reforzadas para uso diario continuo",
@@ -237,7 +237,7 @@ window.EL_HALCON_DATA = {
         "Opción de brazo hidráulico cierrapuertas",
         "Chapa de seguridad y sellado perimetral limpio"
       ],
-      finishes: ["Cuadrícula clásica", "Vidrio hielo esmerilado"],
+      finishes: ["Blanco", "Negro", "Natural"],
       applications: ["Entradas", "Cocinas", "Baños", "Divisiones"]
     },
     {
@@ -262,7 +262,7 @@ window.EL_HALCON_DATA = {
         "Vidrio templado, claro o polarizado",
         "Fabricación sobre medida para tu local u hogar"
       ],
-      finishes: ["Natural", "Negro", "Bronce"],
+      finishes: ["Negro", "Blanco", "Natural"],
       applications: ["Comercios", "Oficinas", "Clínicas", "Restaurantes"]
     },
 
@@ -289,7 +289,7 @@ window.EL_HALCON_DATA = {
         "Puertas traseras corredizas o abatibles con llave",
         "Medidas y niveles personalizados para tu negocio"
       ],
-      finishes: ["Natural", "Negro", "Champagne"],
+      finishes: ["Gris"],
       applications: ["Tiendas", "Joyerías", "Panaderías", "Farmacias"]
     },
     {
@@ -314,7 +314,7 @@ window.EL_HALCON_DATA = {
         "Vidrio protector claro o templado",
         "Diseño adaptable al espacio de tu negocio"
       ],
-      finishes: ["Natural", "Blanco", "Negro"],
+      finishes: ["Natural"],
       applications: ["Bancos", "Clínicas", "Recepción", "Puntos de venta"]
     },
 
@@ -341,7 +341,7 @@ window.EL_HALCON_DATA = {
         "Canto pulido, biselado o con marco de aluminio",
         "Perforaciones y herrajes para instalación"
       ],
-      finishes: ["Sin marco", "Marco negro", "Marco bronce", "Marco plata"],
+      finishes: ["A la medida"],
       applications: ["Baños", "Salas", "Salones de belleza", "Comercios"]
     },
     {
@@ -366,7 +366,7 @@ window.EL_HALCON_DATA = {
         "Canto pulido brillante o biselado",
         "Cubiertas para mesas, escritorios y muebles"
       ],
-      finishes: ["Claro", "Bronce", "Gris"],
+      finishes: ["Claro"],
       applications: ["Mesas", "Escritorios", "Muebles", "Cubiertas"]
     },
 
@@ -393,7 +393,7 @@ window.EL_HALCON_DATA = {
         "Preparación para cerraduras de seguridad",
         "Diseños personalizados y fabricación a la medida"
       ],
-      finishes: ["Negro mate", "Anticorrosivo", "Madera"],
+      finishes: ["Diferentes estilos"],
       applications: ["Accesos", "Portones", "Bodegas", "Exteriores"]
     },
 
@@ -419,7 +419,7 @@ window.EL_HALCON_DATA = {
         "Venta por barra, lote o proyecto completo",
         "Asesoría con más de 25 años de experiencia"
       ],
-      finishes: ["Natural", "Blanco", "Negro", "Bronce"],
+      finishes: ["Negro", "Blanco"],
       applications: ["Instaladores", "Contratistas", "Talleres", "Proyectos"]
     }
 
