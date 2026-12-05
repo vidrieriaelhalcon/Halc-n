@@ -65,13 +65,6 @@
   line-height:1.62;
   color:var(--tx-2, #5c574f);
 }
-.hl-mensaje__cierre{
-  margin:0 0 10px;
-  font-size:14px;
-  line-height:1.55;
-  color:var(--tx, #161513);
-  font-weight:600;
-}
 .hl-mensaje__firma{
   margin:0;
   font-size:12.5px;
@@ -82,20 +75,22 @@
 
 .hl-mensaje__cerrar{
   position:absolute;
-  top:10px;right:12px;
-  width:30px;height:30px;
+  top:8px;right:8px;
+  width:24px;height:24px;
   display:grid;place-items:center;
+  padding:0;
   border:0;border-radius:50%;
-  background:rgba(20,18,14,.06);
-  color:var(--tx-2, #5c574f);
-  font-size:19px;line-height:1;
+  background:transparent;
+  color:rgba(92,87,79,.45);
   cursor:pointer;
-  transition:background .25s ease, color .25s ease;
+  transition:background .2s ease, color .2s ease;
 }
+.hl-mensaje__cerrar svg{width:12px;height:12px}
 .hl-mensaje__cerrar:hover{
-  background:rgba(192,19,27,.12);
-  color:var(--red, #c0131b);
+  background:rgba(20,18,14,.07);
+  color:var(--tx-2, #5c574f);
 }
+.hl-mensaje__cerrar:focus-visible{outline:2px solid var(--gold-2, #d8bb7d);outline-offset:1px}
 
 /* en el hero queda debajo del contenido, con aire */
 .hl-mensaje-on .hero .hl-mensaje{

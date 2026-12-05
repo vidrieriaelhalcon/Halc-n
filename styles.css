@@ -504,6 +504,9 @@ p{margin:0}
 .ftr__dir a{line-height:1.55}
 .ftr__dir span{font-size:.8rem;color:rgba(247,244,238,.46)}
 .ftr__col--note .btn{margin-top:10px;align-self:flex-start}
+/* el aviso legal: visible pero callado, sin competir con el contenido */
+.ftr__legal{font-size:.72em;color:rgba(247,244,238,.34)}
+.ftr__legal:hover{color:rgba(247,244,238,.7)}
 .ftr__base{
   display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
   padding-block:20px;border-top:1px solid var(--line-dark);font-size:.76rem;color:rgba(247,244,238,.4)
