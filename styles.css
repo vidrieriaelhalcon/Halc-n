@@ -333,7 +333,15 @@ p{margin:0}
 .pdp__surtido svg{width:16px;height:16px;flex:none;margin-top:2px;color:var(--gold-2)}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
 /* surtimiento: menos tarjetas, más grandes, para que se vean los rollos y los perfiles */
-.cards--surtido{grid-template-columns:repeat(2,minmax(0,1fr));max-width:900px;margin-inline:auto}
+.cards--surtido{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  max-width:1000px;margin-inline:auto;
+  gap:clamp(14px,1.8vw,22px);
+}
+/* con 2 artículos, dos columnas grandes en vez de un hueco */
+.cards--surtido:has(> :nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+/* en tablet no se aprietan tres tarjetas: pasan a dos por fila */
+@media (max-width:980px){.cards--surtido{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:760px){.cards--surtido{grid-template-columns:1fr}}
 .card{
   display:flex;flex-direction:column;position:relative;
@@ -423,6 +431,8 @@ p{margin:0}
 /* empty */
 .empty{text-align:center;padding:clamp(36px,6vw,72px) 24px;border:1px dashed var(--line);border-radius:var(--r-md);background:var(--paper)}
 .empty p{color:var(--tx-2);margin-bottom:18px}
+.empty__acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.empty__acts .btn{flex:0 1 auto}
 
 /* ───────────── OBRAS REALES ───────────── */
 .works{

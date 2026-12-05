@@ -40,6 +40,8 @@
       '</span>' +
     '</button>';
 
+    /* las categorías que solo son de surtimiento no dan tarjetas en el catálogo:
+       al elegirlas, se salta a la sección de abajo */
     rail.innerHTML = todos + H.collections.map(function (c) {
       var n = H.products.filter(function (p) { return p.category === c.id; }).length;
       return '<button class="cat" type="button" data-cat="' + esc(c.id) + '">' +
@@ -57,6 +59,28 @@
   var grid = $("#grid"), gridSurtido = $("#gridSurtido"), empty = $("#empty"),
       search = $("#searchInput"), resetBtn = $("#resetBtn"),
       resultCount = $("#resultCount");
+
+  /* ══════════ ¿ES UNA CATEGORÍA SOLO DE SURTIMIENTO? ══════════
+     «Felpa y accesorios» y «Aluminio y metal» tienen artículos de taller:
+     al elegirlas no hay nada que poner arriba, así que se baja a su sección. */
+  function lineasSurtido() {
+    var s = (H.project && H.project("surtimiento")) || {};
+    return s.lineas || [];
+  }
+  function enSurtido(p) {
+    return p && lineasSurtido().indexOf(p.id) !== -1;
+  }
+  function catSoloSurtido(cat) {
+    if (!cat || cat === "todos") return false;
+    var ps = H.products.filter(function (p) { return p.category === cat; });
+    return ps.length > 0 && ps.every(enSurtido);
+  }
+  function irA(cat) {
+    var el = document.getElementById(catSoloSurtido(cat) ? "surtimiento" : "grid");
+    if (!el) return;
+    var y = el.getBoundingClientRect().top + window.pageYOffset - 90;
+    window.scrollTo({ top: y, behavior: "smooth" });
+  }
 
   function setCat(cat) {
     activeCat = cat;
@@ -82,29 +106,41 @@
       resultCount.textContent = list.length + (list.length === 1 ? " producto" : " productos");
     }
 
-    if (!list.length) {
-      grid.innerHTML = "";
-      empty.classList.remove("hidden");
-      return;
-    }
-    empty.classList.add("hidden");
-
     /* ══════════ DOS BLOQUES ══════════
        · portafolio   → lo que se fabrica a la medida del cliente
        · surtimiento  → lo que el taller vende suelto a otros talleres
-       El surtimiento tiene su propio orden (data.js → grupos). */
-    var surtido = (H.project && H.project("surtimiento")) || [];
-    var enSurtido = function (p) {
-      return surtido.lineas ? surtido.lineas.indexOf(p.id) !== -1 : false;
-    };
+       Un producto de taller nunca se repite arriba; con una categoría elegida
+       cada bloque muestra solo lo suyo (data.js → grupos → surtimiento). */
+    var surtido = (H.project && H.project("surtimiento")) || {};
+    var lineas = surtido.lineas || [];
 
-    /* con una categoría elegida manda el filtro; sin filtro, cada tarjeta va a su bloque */
-    var listaPortafolio = activeCat === "todos" ? list.filter(function (p) { return !enSurtido(p); }) : list;
-    var listaSurtido = activeCat === "todos"
-      ? surtido.lineas.map(function (id) { return H.product(id); }).filter(Boolean)
-      : list.filter(enSurtido);
+    /* la búsqueda también filtra el surtimiento: `list` ya viene cribada */
+    var vale = function (p) { return list.indexOf(p) !== -1; };
+    var listaPortafolio = list.filter(function (p) { return !enSurtido(p); });
+    var listaSurtido = (activeCat === "todos"
+      ? lineas.map(function (id) { return H.product(id); }).filter(Boolean)
+      : list.filter(enSurtido)).filter(vale);
 
     grid.innerHTML = listaPortafolio.map(tarjeta).join("");
+
+    /* el aviso de «aquí no hay» solo habla del catálogo: el surtimiento
+       sigue abajo con sus tarjetas y desde ahí se cotiza igual */
+    if (empty) {
+      if (listaPortafolio.length) {
+        empty.classList.add("hidden");
+      } else {
+        var soloTaller = catSoloSurtido(activeCat);
+        var msg = empty.querySelector("[data-empty-msg]");
+        if (msg) {
+          msg.textContent = (q && !list.length)
+            ? "No encontramos ese producto en el portafolio."
+            : "De esta categoría no hay nada en el catálogo: todo lo tenemos en Surtimiento a su taller, justo abajo.";
+        }
+        var bajar = empty.querySelector("[data-empty-gosurtido]");
+        if (bajar) bajar.classList.toggle("hidden", !listaSurtido.length || !soloTaller);
+        empty.classList.remove("hidden");
+      }
+    }
 
     if (gridSurtido) {
       gridSurtido.innerHTML = listaSurtido.map(tarjeta).join("");
@@ -199,16 +235,12 @@
       var b = e.target.closest(".cat");
       if (!b) return;
       setCat(b.dataset.cat);
-      var grid = document.getElementById("grid");
-      if (grid) {
-        var y = grid.getBoundingClientRect().top + window.pageYOffset - 90;
-        window.scrollTo({ top: y, behavior: "smooth" });
-      }
+      irA(b.dataset.cat);
     });
   }
 
   UI.$$("[data-goto-cat]").forEach(function (a) {
-    a.addEventListener("click", function () { setCat(a.dataset.gotoCat); });
+    a.addEventListener("click", function () { setCat(a.dataset.gotoCat); irA(a.dataset.gotoCat); });
   });
 
   /* ══════════ INIT ══════════ */
