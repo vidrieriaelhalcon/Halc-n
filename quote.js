@@ -180,11 +180,23 @@ window.Halcon = (function () {
     return base + encodeURIComponent(nombre) + "/";
   }
 
+  /* ══════════ MENSAJES CORTOS ══════════
+     Antes cada producto metía su enlace completo (58 caracteres de
+     "https://vidrieriaelhalcon.github.io/Halc-n/p/...") y con 5 productos
+     el mensaje quedaba lleno de letras azules ilegibles.
+     Ahora va UN SOLO enlace: la portada del sitio, que ya trae la vista
+     previa con la foto y el nombre. Los productos se leen como lista.
+     El enlace de la foto exacta se sigue ofreciendo aparte, con un botón
+     (producto.js), para quien lo quiera mandar solo. */
+  function urlSitio() {
+    return "https://vidrieriaelhalcon.github.io/Halc-n/";
+  }
+
   function singleMessage(p) {
     return "Hola " + (CFG.companyName || "Vidriería El Halcón") +
       ", me interesa cotizar: *" + p.name + "*." +
       "\n¿Me pueden dar precio y disponibilidad?" +
-      "\n\n" + shareUrl(p, photoFor(p));
+      "\n\n" + urlSitio();
   }
 
   function quoteMessage() {
@@ -203,7 +215,6 @@ window.Halcon = (function () {
       if (it.finish) line += " — acabado: " + it.finish;
       lines.push(line);
       if (it.extra && it.extra.trim()) lines.push("   Medidas/detalles: " + it.extra.trim());
-      lines.push("   " + shareUrl(p, photoFor(p)));
     });
 
     lines.push("");
@@ -214,6 +225,8 @@ window.Halcon = (function () {
       lines.push("Nota: " + note.trim());
     }
 
+    lines.push("");
+    lines.push("Los vio en el portafolio: " + urlSitio());
     lines.push("");
     lines.push("¿Me pueden enviar precio, disponibilidad y tiempo de entrega?");
     return lines.join("\n");
@@ -234,6 +247,8 @@ window.Halcon = (function () {
     setExtra: setExtra,
     setPhoto: setPhoto,
     photoFor: photoFor,
+    shareUrl: shareUrl,
+    urlSitio: urlSitio,
     syncViewed: syncViewed,
     clear: clear,
     count: count,

@@ -126,7 +126,11 @@
           '<a class="btn btn--wa btn--lg btn--block" id="pdpWa" href="#" target="_blank" rel="noopener">' +
             '<span class="wa-icon"></span> Cotizar solo este producto' +
           '</a>' +
-          '<p class="pdp__hint">Agrégalo a tu lista para cotizar varios productos en un solo mensaje, o escríbenos directo por este producto.</p>' +
+          '<button class="btn btn--outline btn--block" type="button" id="pdpShare">' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>' +
+            'Compartir esta foto' +
+          '</button>' +
+          '<p class="pdp__hint">Agrégalo a tu lista para cotizar varios productos en un solo mensaje. El botón de compartir copia el enlace de <b>la foto que estás viendo</b>, para que al pegarlo en WhatsApp salga esa imagen.</p>' +
         '</div>' +
       '</aside>' +
     '</div>';
@@ -235,6 +239,31 @@
       var g = fotoVisible();
       if (g) H.setPhoto(prod.id, g.src);
       pdpWa.href = H.waUrl(H.singleMessage(prod));
+    });
+  }
+
+  /* ── compartir la foto que se está viendo ──
+     El mensaje de cotización va corto (un solo enlace al portafolio),
+     para que no se llene de letras azules. Quien quiera mandar la foto
+     exacta de un producto tiene este botón: copia el enlace de esa foto,
+     que al pegarlo en WhatsApp muestra la imagen. */
+  var pdpShare = $("#pdpShare");
+  if (pdpShare) {
+    pdpShare.addEventListener("click", function () {
+      var g = fotoVisible();
+      var url = H.shareUrl(prod, g ? g.src : H.photoFor(prod));
+      function hecho() { UI.toast("Enlace de la foto copiado. Pégalo en WhatsApp."); }
+      function respaldo() {
+        var t = document.createElement("textarea");
+        t.value = url; t.style.position = "fixed"; t.style.opacity = "0";
+        document.body.appendChild(t); t.select();
+        try { document.execCommand("copy"); hecho(); }
+        catch (e) { UI.toast("Copia este enlace: " + url); }
+        document.body.removeChild(t);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(hecho, respaldo);
+      } else respaldo();
     });
   }
 
