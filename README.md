@@ -8,18 +8,22 @@ Sitio estático publicado con GitHub Pages:
 | Archivo | Qué contiene |
 |---|---|
 | `index.html` | Portada: hero, catálogo, obras reales, cómo cotizar, nosotros |
-| `producto.html` | Ficha de producto (lee `?p=<id>`) |
-| `data.js` | Catálogo: colecciones y productos |
+| `producto.html` | Ficha de producto (`?p=<id>` y `?f=<foto>` para abrir en una foto) |
+| `data.js` | Catálogo: 5 colecciones y 14 productos |
 | `works.js` | Fotos de obras reales |
-| `quote.js` | Lista de cotización y mensajes de WhatsApp |
+| `quote.js` | Lista de cotización, mensajes de WhatsApp y enlaces para compartir |
+| `shared.js` | Header, panel de cotización, visor y avisos |
 | `app.js` / `producto.js` | Portada y ficha |
-| `build-compartir.js` | Genera `p/<producto>/` para las vistas previas |
+| `build-compartir.js` | Genera `p/` y las vistas previas de `assets/share/` |
+
+Sin frameworks ni dependencias en el sitio: solo HTML, CSS y JS planos.
 
 ## ⚠️ Al cambiar el catálogo
 
 Después de editar `data.js`, ejecuta:
 
 ```bash
+npm install sharp      # solo la primera vez
 node build-compartir.js
 ```
 
@@ -28,34 +32,35 @@ Genera **una página por cada foto** de cada producto: `p/<id>/` (portada) y
 vistas previas en **1200x630**, con la foto completa sobre un fondo desenfocado de
 la misma foto: así las redes no recortan las fotos verticales.
 
-Necesita `sharp`:
+**¿Por qué?** WhatsApp, Facebook, Telegram y X **no ejecutan JavaScript**: leen el
+HTML tal como está en el servidor. Por eso cada foto que el cliente puede ver en la
+galería tiene su propia URL, con su `og:image` ya escrito. El sitio comparte justo
+esa URL, así que la vista previa es la foto que el cliente estaba mirando.
 
-```bash
-npm install sharp
-```
+Las páginas de `p/` no duplican el sitio: redirigen a `producto.html?p=<id>&f=<foto>`.
+Los visitantes ven la ficha real (siempre al día) y las redes leen la vista previa.
 
-**¿Por qué?** WhatsApp, Facebook, Telegram y X **no ejecutan JavaScript**: leen el HTML tal como está en el servidor. Si las etiquetas `og:image` se crean por código, esas redes nunca las ven y el enlace se comparte **sin foto**. Las páginas de `p/` llevan la foto ya escrita en el HTML, así que cada producto se comparte con su propia imagen.
+## Imágenes
 
-## Cómo se comparte
+- `assets/*.jpg` → fotos completas. Las usa la ficha, el visor y las obras.
+- `assets/thumbs/*.jpg` → 340px, para las tarjetas y miniaturas. `H.thumb()` arma
+  la ruta; las fotos grandes no se descargan para mostrar una tarjeta pequeña.
+- `assets/share/*.jpg` → vistas previas 1200x630 (generadas, no editar a mano).
 
-- **La web completa** → `compartir-halcon.jpg` (la foto del local con el logo)
-- **Un producto** → `p/<id>/` con la foto de su tarjeta
-- **Una foto concreta de la galería** → `p/<id>/<foto>/`, una página por foto
-- **El mensaje de WhatsApp** incluye el enlace de la ficha, así que llega con la foto
-  que el cliente estaba viendo. Si cambió de foto en la galería, el enlace se
-  comparte como `p/<id>/?f=<foto>` y las redes muestran esa foto.
+Al agregar una foto nueva hay que crear también su miniatura en `assets/thumbs/`
+y volver a correr `node build-compartir.js`.
 
 ## Reglas del contenido
 
 - Solo se usan fotografías del negocio. **No se usan imágenes generadas por IA.**
-- **El hero usa `local-halcon.jpg` completa, sin recortar.** El letrero de la fachada
-  anuncia un servicio que ya no se vende (*"selocia - cielo falso"*), pero el negocio
-  pidió dejar la foto tal como está. No recortarla.
+- **El hero usa `local-halcon.jpg` completa, sin recortar.**
+- **La foto del local con el logo** (`compartir-halcon.jpg`) es la vista previa del
+  enlace del sitio, y va en la sección *Nosotros* (`promo-halcon.jpg`).
 - `aluminio-mayor-menor` está marcado con `photoPending: true`: muestra un recuadro
   con el nombre en lugar de foto hasta que llegue una foto de perfiles. Al recibirla,
   se pone en `cover` y se quita la marca.
 
-### Si la vista previa no se actualiza
+## Si la vista previa no se actualiza
 
 WhatsApp y Facebook **guardan la imagen en caché**. Para forzar la actualización:
 

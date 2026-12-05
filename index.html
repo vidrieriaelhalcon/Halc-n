@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Vidriería El Halcón | Portafolio de Ventanas, Puertas, Vitrinas y Vidrio a la Medida</title>
+  <link rel="preload" as="image" href="assets/local-halcon.jpg" fetchpriority="high" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Vidriería El Halcón" />
   <meta property="og:title" content="Vidriería El Halcón | Ventanas, puertas, vitrinas y vidrio a la medida" />
@@ -21,7 +22,10 @@
   <meta name="description" content="Vidriería El Halcón: más de 25 años fabricando ventanas, puertas, vitrinas, espejos, puertas metálicas y aluminio por mayor y menor en El Salvador. Ve el portafolio completo y arma tu cotización." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Outfit:wght@300;400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" />
+  <!-- las fuentes no deben bloquear el dibujo de la página -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Outfit:wght@300;400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Outfit:wght@300;400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Outfit:wght@300;400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" /></noscript>
   <link rel="icon" href="assets/logo-halcon.png" />
   <script type="application/ld+json">
   {
@@ -90,7 +94,7 @@
     <!-- ══════════ HERO ══════════ -->
     <section class="hero">
       <div class="hero__media">
-        <img src="assets/local-halcon.jpg" alt="Fachada del local de Vidriería El Halcón, con sus puertas, ventanas y vitrinas en exhibición" fetchpriority="high" />
+        <img src="assets/local-halcon.jpg" alt="Fachada del local de Vidriería El Halcón, con sus puertas, ventanas y vitrinas en exhibición" width="1600" height="960" fetchpriority="high" />
         <span class="hero__veil"></span>
       </div>
 
@@ -235,7 +239,7 @@
     <section class="section" id="nosotros">
       <div class="wrap about">
         <div class="about__media">
-          <img src="assets/promo-halcon.jpg" alt="Trabajos con la mejor calidad y seguridad — Vidriería El Halcón" />
+          <img src="assets/promo-halcon.jpg" alt="Trabajos con la mejor calidad y seguridad — Vidriería El Halcón" width="682" height="1024" loading="lazy" />
           <div class="about__badge">
             <strong>+25</strong>
             <span>años<br />en el rubro</span>
@@ -288,7 +292,7 @@
   <footer class="ftr">
     <div class="wrap ftr__grid">
       <div class="ftr__brand">
-        <img src="assets/logo-halcon.png" alt="Vidriería El Halcón" />
+        <img src="assets/logo-halcon.png" alt="Vidriería El Halcón" width="380" height="159" />
         <p>Vidrio, aluminio, PVC y metal fabricados a la medida.<br />Más de 25 años de experiencia.</p>
       </div>
       <nav class="ftr__col" aria-label="Colecciones">
@@ -365,11 +369,11 @@
   <!-- ══════════ TOAST ══════════ -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="config.js"></script>
-  <script src="data.js"></script>
-  <script src="works.js"></script>
-  <script src="quote.js"></script>
-  <script src="shared.js"></script>
-  <script src="app.js"></script>
+  <script src="config.js" defer></script>
+  <script src="data.js" defer></script>
+  <script src="works.js" defer></script>
+  <script src="quote.js" defer></script>
+  <script src="shared.js" defer></script>
+  <script src="app.js" defer></script>
 </body>
 </html>

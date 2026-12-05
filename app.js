@@ -43,7 +43,7 @@
     rail.innerHTML = todos + H.collections.map(function (c) {
       var n = H.products.filter(function (p) { return p.category === c.id; }).length;
       return '<button class="cat" type="button" data-cat="' + esc(c.id) + '">' +
-        '<span class="cat__shot"><img src="' + esc(c.image) + '" alt="" loading="lazy" /></span>' +
+        '<span class="cat__shot"><img src="' + esc(H.thumb(c.image)) + '" alt="" loading="lazy" width="46" height="46" /></span>' +
         '<span class="cat__txt">' +
           '<span class="cat__name">' + esc(c.name) + '</span>' +
           '<span class="cat__n">' + n + (n === 1 ? " producto" : " productos") + '</span>' +
@@ -96,7 +96,7 @@
       return '<article class="card' + (picked ? " is-picked" : "") + '" data-id="' + esc(p.id) + '">' +
         '<a class="card__shot" href="' + href + '" aria-label="Ver ficha y galería de ' + esc(p.name) + '">' +
           (p.cover || p.image
-            ? '<img src="' + esc(p.cover || p.image) + '" alt="' + esc(p.name) + '" loading="lazy" />'
+            ? '<img src="' + esc(H.thumb(p.cover || p.image)) + '" alt="' + esc(p.name) + '" loading="lazy" width="340" height="340" />'
             : '<span class="card__noimg"><b>' + esc(p.name) + '</b>' +
                 '<small>Foto en camino</small></span>') +
           (nPhotos > 1
@@ -150,13 +150,14 @@
      Las fotos viven en works.js (window.EL_HALCON_WORKS).
      Mientras la lista esté vacía se muestra el aviso de espacio reservado. */
   var worksEl = $("#works");
-  var WORKS = window.EL_HALCON_WORKS || [];
+  /* data.js puede llegar después de este script: se lee en el momento de usarlo */
+  function works() { return window.EL_HALCON_WORKS || []; }
 
-  if (worksEl && WORKS.length) {
-    worksEl.innerHTML = WORKS.map(function (w, i) {
+  if (worksEl && works().length) {
+    worksEl.innerHTML = works().map(function (w, i) {
       return '<button class="work' + (w.size === "tall" ? " work--tall" : w.size === "wide" ? " work--wide" : "") + '" ' +
         'type="button" data-work="' + i + '">' +
-        '<img src="' + esc(w.src) + '" alt="' + esc(w.caption || "Trabajo realizado") + '" loading="lazy" />' +
+        '<img src="' + esc(H.thumb(w.src)) + '" alt="' + esc(w.caption || "Trabajo realizado") + '" loading="lazy" />' +
         (w.caption ? '<span class="work__cap">' + esc(w.caption) + '</span>' : "") +
       '</button>';
     }).join("");
@@ -164,7 +165,7 @@
       var b = e.target.closest("[data-work]");
       if (!b) return;
       var idx = parseInt(b.dataset.work, 10);
-      UI.openLb(WORKS.map(function (w) { return { src: w.src, caption: w.caption }; }), idx);
+      UI.openLb(works().map(function (w) { return { src: w.src, caption: w.caption }; }), idx);
     });
   }
 
