@@ -100,7 +100,9 @@ function escribir(p, foto, url, esPortada) {
   // el producto se resuelve por la ruta p/<id>/
   html = html.replace(
     '<script src="producto.js"></script>',
-    `<script>window.__PRODUCTO_FIJO__ = ${JSON.stringify(p.id)};</script>\n  <script src="producto.js"></script>`
+    `<script>window.__PRODUCTO_FIJO__ = ${JSON.stringify(p.id)};</script>\n  ` +
+    (esPortada ? "" : `<script>window.__FOTO_FIJA__ = ${JSON.stringify(foto)};</script>\n  `) +
+    `<script src="producto.js"></script>`
   );
 
   const dir = path.join(ROOT, "p", p.id);
