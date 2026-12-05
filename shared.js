@@ -73,6 +73,8 @@ window.UI = (function () {
     }
     var single = lbList.length < 2;
     $$(".lb__nav").forEach(function (b) { b.style.display = single ? "none" : "grid"; });
+    /* la foto que se está viendo en grande es la que se comparte al cotizar */
+    document.dispatchEvent(new CustomEvent("halcon:photo", { detail: it.src }));
   }
 
   function openLb(list, idx) {
@@ -142,6 +144,8 @@ window.UI = (function () {
   function paintDrawer() {
     if (!drawer) return;
     var items = H.items();
+    /* la miniatura del panel es la foto que se está viendo en la ficha */
+    if (typeof H.syncViewed === "function") H.syncViewed();
 
     drawerSub.textContent = items.length
       ? items.length + (items.length === 1 ? " producto seleccionado" : " productos seleccionados")
@@ -233,6 +237,13 @@ window.UI = (function () {
     });
   }
 
+  if (drawerWa) {
+    drawerWa.addEventListener("click", function () {
+      if (typeof H.syncViewed === "function") H.syncViewed();
+      drawerWa.href = H.waUrl(H.quoteMessage());
+    });
+  }
+
   if (drawerClear) {
     drawerClear.addEventListener("click", function () {
       H.clear();
@@ -299,6 +310,7 @@ window.UI = (function () {
 
   return {
     $: $, $$: $$, esc: esc,
+    lbPhoto: function () { var it = lbList[lbIdx]; return it ? it.src : ""; },
     toast: toast, bump: bump,
     openLb: openLb, closeLb: closeLb, stepLb: stepLb,
     openDrawer: openDrawer, closeDrawer: closeDrawer, paintDrawer: paintDrawer,

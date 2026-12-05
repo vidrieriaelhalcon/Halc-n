@@ -136,8 +136,18 @@
   var current = 0;
 
   /* la foto que el cliente está viendo es la que se comparte al cotizar */
+  /* devuelve la foto que el cliente tiene en pantalla: la del visor si está abierto */
+  function fotoVisible() {
+    var enVisor = UI.lbPhoto && UI.lbPhoto();
+    if (UI.isLbOpen() && enVisor) {
+      var i = gallery.findIndex(function (g) { return g.src === enVisor; });
+      if (i >= 0) return gallery[i];
+    }
+    return gallery[current];
+  }
+
   function syncPhoto() {
-    var g = gallery[current];
+    var g = fotoVisible();
     if (!g) return;
     if (H.setPhoto(prod.id, g.src) && pdpWa) {
       pdpWa.href = H.waUrl(H.singleMessage(prod));
@@ -171,6 +181,23 @@
       UI.openLb(gallery, current);
     });
   }
+
+  /* Si el cliente avanza fotos DENTRO del visor, esa es la foto que está viendo:
+     la ficha, el botón de WhatsApp y la cotización se sincronizan con ella. */
+  document.addEventListener("halcon:photo", function (e) {
+    var src = e.detail;
+    var i = gallery.findIndex(function (g) { return g.src === src; });
+    if (i < 0) return;
+    if (i !== current) {
+      current = i;
+      mainImg.src = gallery[i].src;
+      mainImg.alt = gallery[i].caption || prod.name;
+      UI.$$("[data-thumb]", thumbs).forEach(function (b) {
+        b.classList.toggle("is-active", parseInt(b.dataset.thumb, 10) === i);
+      });
+    }
+    syncPhoto();
+  });
   /* la barra de regreso gana borde inferior al despegarse del header */
   var topbar = document.querySelector(".pdp__topbar");
   if (topbar) {
@@ -203,6 +230,12 @@
     pdpWa.href = H.waUrl(H.singleMessage(prod));
     pdpWa.setAttribute("target", "_blank");
     pdpWa.setAttribute("rel", "noopener");
+    /* se recalcula al hacer clic: así nunca se queda con una foto anterior */
+    pdpWa.addEventListener("click", function () {
+      var g = fotoVisible();
+      if (g) H.setPhoto(prod.id, g.src);
+      pdpWa.href = H.waUrl(H.singleMessage(prod));
+    });
   }
 
   /* ── botón seleccionar ── */
@@ -212,7 +245,7 @@
       var lbl = pickBtn.querySelector("[data-pick-label]");
       if (lbl) lbl.textContent = added ? "En tu cotización" : "Agregar a mi cotización";
       if (added) {
-        var g = gallery[current];
+        var g = fotoVisible();
         if (g) { H.setPhoto(prod.id, g.src); pdpWa.href = H.waUrl(H.singleMessage(prod)); }
       }
     });
