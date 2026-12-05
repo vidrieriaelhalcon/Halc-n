@@ -45,7 +45,7 @@ window.EL_HALCON_DATA = {
       id: "felpa",
       name: "Felpa y accesorios",
       tagline: "Para ventaneros y proyectos",
-      blurb: "Rollo de felpa autoadhesiva para sellar ventanas y puertas corredizas. Disponible por mayor para talleres, vidrierías e instaladores.",
+      blurb: "Rollo de felpa para el sello de ventanas y puertas corredizas. Disponible por mayor para talleres, vidrierías e instaladores.",
       image: "assets/felpa-1.jpg"
     },
     {
@@ -412,7 +412,7 @@ window.EL_HALCON_DATA = {
 
     {
       id: "felpa",
-      name: "Felpa Autoadhesiva",
+      name: "Felpa",
       category: "felpa",
       categoryLabel: "Felpa y accesorios",
       badge: "Disponible por Mayor",
@@ -420,16 +420,16 @@ window.EL_HALCON_DATA = {
       extra: [
         { src: "assets/felpa-2.jpg", caption: "Rollos de felpa listos para entregar, venta por unidad o por lote" }
       ],
-      shortDesc: "Rollo de felpa autoadhesiva para el sello de ventanas y puertas corredizas. Disponible por mayor para nuestros amigos ventaneros y para todo el que la necesite en su proyecto.",
+      shortDesc: "Rollo de felpa para el sello de ventanas y puertas corredizas. Disponible por mayor para nuestros amigos ventaneros y para todo el que la necesite en su proyecto.",
       details:
         "Tenemos felpa disponible para nuestros amigos ventaneros y demás personas que la necesiten en sus proyectos. Se vende por rollo o por lote, para talleres de aluminio, vidrierías, instaladores y trabajos propios. Es la cinta que va en el marco de la ventana corrediza para que cierre parejo, no entre polvo ni agua y la hoja deslice sin ruido.",
       highlights: [
         { title: "Para ventaneros", text: "El mismo material que usamos en el taller, disponible para su negocio." },
         { title: "Por rollo o por lote", text: "Compra la cantidad exacta que necesita su proyecto." },
-        { title: "Autoadhesiva", text: "Se pega en el marco y sella la hoja corrediza." }
+        { title: "Sella la hoja", text: "Va en el marco para que la ventana cierre parejo." }
       ],
       specs: [
-        "Felpa autoadhesiva para marcos de ventanas y puertas corredizas",
+        "Felpa para marcos de ventanas y puertas corredizas",
         "Sella contra polvo, agua y ruido",
         "Venta por rollo, por lote o para proyectos completos",
         "Disponible para ventaneros, vidrierías e instaladores"
