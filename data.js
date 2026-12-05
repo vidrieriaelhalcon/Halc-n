@@ -42,6 +42,13 @@ window.EL_HALCON_DATA = {
       image: "assets/espejos.jpg"
     },
     {
+      id: "felpa",
+      name: "Felpa y accesorios",
+      tagline: "Para ventaneros y proyectos",
+      blurb: "Rollo de felpa autoadhesiva para sellar ventanas y puertas corredizas. Disponible por mayor para talleres, vidrierías e instaladores.",
+      image: "assets/felpa-1.jpg"
+    },
+    {
       id: "metal",
       name: "Aluminio y metal",
       tagline: "Estructura, seguridad y acabado",
@@ -274,6 +281,11 @@ window.EL_HALCON_DATA = {
       categoryLabel: "Vitrinas",
       badge: "Exhibición Comercial",
       cover: "assets/vitrina-vidrio.jpg",
+      extra: [
+        { src: "assets/vitrina-vidrio-2.jpg", caption: "Vitrina doble de aluminio y vidrio, entrepaños regulables" },
+        { src: "assets/vitrina-vidrio-3.jpg", caption: "Vitrina exhibidora con puertas corredizas y entrepaños de vidrio" },
+        { src: "assets/vitrina-vidrio-4.jpg", caption: "Vitrina de esquina en aluminio y vidrio, lista para entregar" }
+      ],
       shortDesc: "Vitrinas resistentes de aluminio y vidrio con entrepaños pulidos para destacar tus productos con claridad.",
       details:
         "Fabricamos vitrinas exhibidoras funcionales con excelente visibilidad, entrepaños de vidrio de canto pulido y puertas con cerradura para proteger tu mercadería.",
@@ -282,7 +294,6 @@ window.EL_HALCON_DATA = {
         { title: "Con cerradura", text: "Puertas traseras que protegen tu producto." },
         { title: "Niveles a medida", text: "Ajustamos alturas y cantidad de repisas." }
       ],
-      extra: [],
       specs: [
         "Estructura en aluminio natural, negro o champagne",
         "Entrepaños de vidrio con cantos pulidos",
@@ -351,6 +362,9 @@ window.EL_HALCON_DATA = {
       categoryLabel: "Espejos y cortes",
       badge: "Corte de Precisión",
       cover: "assets/espejos-cortes.jpg",
+      extra: [
+        { src: "assets/espejo-arco.jpg", caption: "Espejo de arco cortado a la medida y empacado para entrega" }
+      ],
       shortDesc: "Cortes exactos rectos o redondos con canto pulido para cubiertas de mesas, escritorios y muebles.",
       details:
         "Realizamos cortes de precisión a la medida exacta de tus muebles, mesas de comedor o escritorios, con canto pulido o biselado.",
@@ -359,7 +373,6 @@ window.EL_HALCON_DATA = {
         { title: "3 mm a 10 mm", text: "El espesor correcto para cada uso." },
         { title: "Canto biselado", text: "Acabado brillante que realza el borde." }
       ],
-      extra: [],
       specs: [
         "Cortes rectos, redondos y formas especiales",
         "Espesores desde 3 mm hasta 10 mm",
@@ -398,15 +411,40 @@ window.EL_HALCON_DATA = {
     },
 
     {
+      id: "felpa",
+      name: "Felpa Autoadhesiva",
+      category: "felpa",
+      categoryLabel: "Felpa y accesorios",
+      badge: "Disponible por Mayor",
+      cover: "assets/felpa-1.jpg",
+      extra: [
+        { src: "assets/felpa-2.jpg", caption: "Rollos de felpa listos para entregar, venta por unidad o por lote" }
+      ],
+      shortDesc: "Rollo de felpa autoadhesiva para el sello de ventanas y puertas corredizas. Disponible por mayor para nuestros amigos ventaneros y para todo el que la necesite en su proyecto.",
+      details:
+        "Tenemos felpa disponible para nuestros amigos ventaneros y demás personas que la necesiten en sus proyectos. Se vende por rollo o por lote, para talleres de aluminio, vidrierías, instaladores y trabajos propios. Es la cinta que va en el marco de la ventana corrediza para que cierre parejo, no entre polvo ni agua y la hoja deslice sin ruido.",
+      highlights: [
+        { title: "Para ventaneros", text: "El mismo material que usamos en el taller, disponible para su negocio." },
+        { title: "Por rollo o por lote", text: "Compra la cantidad exacta que necesita su proyecto." },
+        { title: "Autoadhesiva", text: "Se pega en el marco y sella la hoja corrediza." }
+      ],
+      specs: [
+        "Felpa autoadhesiva para marcos de ventanas y puertas corredizas",
+        "Sella contra polvo, agua y ruido",
+        "Venta por rollo, por lote o para proyectos completos",
+        "Disponible para ventaneros, vidrierías e instaladores"
+      ],
+      finishes: ["Negro", "Gris"],
+      applications: ["Ventanas corredizas", "Puertas corredizas", "Talleres de aluminio", "Vidrierías"]
+    },
+    {
       id: "aluminio-mayor-menor",
       name: "Aluminio por Mayor y Menor",
       category: "metal",
       categoryLabel: "Aluminio y metal",
       badge: "Venta Directa",
-      /* foto de perfiles pendiente: la envía el negocio. Mientras no llegue,
-         la tarjeta y la ficha muestran un recuadro con el nombre. */
-      cover: "",
-      photoPending: true,
+      /* llegó la foto real de perfiles del taller (ronda 18) */
+      cover: "assets/aluminio-perfiles.jpg",
       shortDesc: "Perfiles, tubos, ángulos y accesorios de aluminio por mayor y menor para instaladores y proyectos propios.",
       details:
         "Contamos con amplio surtido en perfilería de aluminio arquitectónico para ventanas, puertas y vitrinas, con atención tanto a contratistas como a clientes particulares.",
