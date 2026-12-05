@@ -23,7 +23,16 @@ Después de editar `data.js`, ejecuta:
 node build-compartir.js
 ```
 
-Genera una página estática por producto en `p/<id>/`.
+Genera **una página por cada foto** de cada producto: `p/<id>/` (portada) y
+`p/<id>/<foto>/` (cada foto de la galería). También arma en `assets/share/` las
+vistas previas en **1200x630**, con la foto completa sobre un fondo desenfocado de
+la misma foto: así las redes no recortan las fotos verticales.
+
+Necesita `sharp`:
+
+```bash
+npm install sharp
+```
 
 **¿Por qué?** WhatsApp, Facebook, Telegram y X **no ejecutan JavaScript**: leen el HTML tal como está en el servidor. Si las etiquetas `og:image` se crean por código, esas redes nunca las ven y el enlace se comparte **sin foto**. Las páginas de `p/` llevan la foto ya escrita en el HTML, así que cada producto se comparte con su propia imagen.
 
@@ -39,10 +48,9 @@ Genera una página estática por producto en `p/<id>/`.
 ## Reglas del contenido
 
 - Solo se usan fotografías del negocio. **No se usan imágenes generadas por IA.**
-- **Cuidado con la foto del local:** el letrero de la fachada anuncia servicios que
-  ya no se venden (*"selocia - cielo falso"*). Por eso el hero usa `hero-local.jpg`,
-  que es un recorte de esa misma foto donde el letrero no se ve. No volver a poner
-  `local-halcon.jpg` en el hero.
+- **El hero usa `local-halcon.jpg` completa, sin recortar.** El letrero de la fachada
+  anuncia un servicio que ya no se vende (*"selocia - cielo falso"*), pero el negocio
+  pidió dejar la foto tal como está. No recortarla.
 - `aluminio-mayor-menor` está marcado con `photoPending: true`: muestra un recuadro
   con el nombre en lugar de foto hasta que llegue una foto de perfiles. Al recibirla,
   se pone en `cover` y se quita la marca.

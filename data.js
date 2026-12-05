@@ -404,8 +404,8 @@ window.EL_HALCON_DATA = {
       categoryLabel: "Aluminio y metal",
       badge: "Venta Directa",
       /* foto de perfiles pendiente: la envía el negocio. Mientras no llegue,
-         las tarjetas y la ficha muestran un recuadro con el nombre. */
-      cover: "assets/cat-aluminio.jpg",
+         la tarjeta y la ficha muestran un recuadro con el nombre. */
+      cover: "",
       photoPending: true,
       shortDesc: "Perfiles, tubos, ángulos y accesorios de aluminio por mayor y menor para instaladores y proyectos propios.",
       details:

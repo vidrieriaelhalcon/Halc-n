@@ -162,10 +162,12 @@ window.Halcon = (function () {
        p/<id>/, que trae la foto del producto en og:image. */
     var SITE = "https://vidrieriaelhalcon.github.io/Halc-n/";
     var base = SITE + "p/" + encodeURIComponent(p.id) + "/";
-    /* la ?f= no le importa a nadie: solo sirve para que la vista previa sea la
-       foto elegida y para que WhatsApp no reutilice la que tenía en caché */
-    if (!photo || photo === (p.cover || p.image)) return base;
-    return base + "?f=" + encodeURIComponent(String(photo).split("/").pop().replace(/\.\w+$/, ""));
+    /* Cada foto de la galería tiene su propia página (p/<id>/<foto>/), con ESA
+       foto ya escrita en og:image. Así la red social muestra exactamente la
+       foto que el cliente estaba viendo. */
+    var nombre = photo && String(photo).split("/").pop().replace(/\.\w+$/, "");
+    if (!nombre || photo === (p.cover || p.image)) return base;
+    return base + encodeURIComponent(nombre) + "/";
   }
 
   function singleMessage(p) {
