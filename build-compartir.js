@@ -45,10 +45,22 @@ function plantilla() {
 }
 const BASE = plantilla();
 
-let generados = 0;
-DATA.products.forEach((p) => {
-  const img = SITE + encodeURI((p.cover || p.image).replace(/^\//, ""));
-  const url = SITE + "p/" + p.id + "/";
+/* galería del producto: portada + fotos extra (igual que en el sitio) */
+function galeria(p) {
+  const seen = {};
+  const out = [];
+  const push = (src) => {
+    if (!src || seen[src]) return;
+    seen[src] = 1;
+    out.push(src);
+  };
+  push(p.cover || p.image);
+  (p.extra || p.gallery || []).forEach((g) => g && g.src && push(g.src));
+  return out;
+}
+
+function escribir(p, foto, url, esPortada) {
+  const img = SITE + encodeURI(foto.replace(/^\//, ""));
   const titulo = p.name + " | Vidriería El Halcón";
   const desc = p.shortDesc + " Fabricación a la medida en El Salvador.";
 
@@ -79,9 +91,10 @@ DATA.products.forEach((p) => {
   /* Las rutas del HTML y las que arma producto.js son relativas a la raíz
      del sitio. Con <base> siguen apuntando bien desde /p/<id>/ sin tener
      que reescribir una por una (si no, las fotos de la galería se rompen). */
+  /* desde p/<id>/ hay que subir 2 niveles; desde p/<id>/<foto>/ son 3 */
   html = html.replace(
     '<meta charset="UTF-8" />',
-    '<meta charset="UTF-8" />\n  <base href="../../" />'
+    '<meta charset="UTF-8" />\n  <base href="' + (esPortada ? "../../" : "../../../") + '" />'
   );
 
   // el producto se resuelve por la ruta p/<id>/
@@ -92,8 +105,26 @@ DATA.products.forEach((p) => {
 
   const dir = path.join(ROOT, "p", p.id);
   fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, "index.html"), html);
+  /* la portada del producto vive en p/<id>/index.html; cada foto extra en su
+     propia carpeta, para que al compartirla salga ESA foto */
+  const file = esPortada ? path.join(dir, "index.html") : path.join(dir, slug(foto), "index.html");
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, html);
   generados++;
+}
+
+function slug(src) {
+  return String(src).split("/").pop().replace(/\.\w+$/, "");
+}
+
+let generados = 0;
+DATA.products.forEach((p) => {
+  const fotos = galeria(p);
+  if (!fotos.length) return; // producto esperando su foto
+  fotos.forEach((foto, i) => {
+    const url = SITE + "p/" + p.id + "/" + (i === 0 ? "" : slug(foto) + "/");
+    escribir(p, foto, url, i === 0);
+  });
 });
 
 console.log(`✅ ${generados} páginas generadas en p/<producto>/`);

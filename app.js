@@ -95,7 +95,10 @@
       var href = "producto.html?p=" + encodeURIComponent(p.id);
       return '<article class="card' + (picked ? " is-picked" : "") + '" data-id="' + esc(p.id) + '">' +
         '<a class="card__shot" href="' + href + '" aria-label="Ver ficha y galería de ' + esc(p.name) + '">' +
-          '<img src="' + esc(p.cover || p.image) + '" alt="' + esc(p.name) + '" loading="lazy" />' +
+          (p.cover || p.image
+            ? '<img src="' + esc(p.cover || p.image) + '" alt="' + esc(p.name) + '" loading="lazy" />'
+            : '<span class="card__noimg"><b>' + esc(p.name) + '</b>' +
+                '<small>Foto en camino</small></span>') +
           (nPhotos > 1
             ? '<span class="card__count">' +
                 '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.4"/><path d="M21 16l-5-5-4 4-2-2-5 5" stroke-linecap="round"/></svg>' +

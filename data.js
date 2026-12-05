@@ -18,21 +18,21 @@ window.EL_HALCON_DATA = {
       name: "Ventanas",
       tagline: "Luz natural, controlada y hermética",
       blurb: "Perfilería de aluminio y PVC con sellado contra polvo y lluvia, fabricada a la medida exacta de tu vano.",
-      image: "assets/cat-ventanas.jpg"
+      image: "assets/ventana-francesa.jpg"
     },
     {
       id: "puertas",
       name: "Puertas",
       tagline: "Accesos que ordenan el espacio",
       blurb: "Corredizas, abatibles y embisagradas con vidrio templado, brazo hidráulico y herrajes de acero.",
-      image: "assets/cat-puertas.jpg"
+      image: "assets/puertas-corredizas.jpg"
     },
     {
       id: "vitrinas",
       name: "Vitrinas",
       tagline: "Tu mercadería, siempre a la vista",
       blurb: "Módulos exhibidores en aluminio y vidrio con entrepaños de canto pulido y puertas con llave.",
-      image: "assets/cat-vitrinas.jpg"
+      image: "assets/vitrina-vidrio.jpg"
     },
     {
       id: "vidrio",
@@ -46,7 +46,7 @@ window.EL_HALCON_DATA = {
       name: "Aluminio y metal",
       tagline: "Estructura, seguridad y acabado",
       blurb: "Puertas metálicas reforzadas con pintura anticorrosiva y perfilería de aluminio por mayor y menor.",
-      image: "assets/cat-aluminio.jpg"
+      image: "assets/puerta-metalica.jpg"
     }
   ],
 
@@ -403,7 +403,10 @@ window.EL_HALCON_DATA = {
       category: "metal",
       categoryLabel: "Aluminio y metal",
       badge: "Venta Directa",
+      /* foto de perfiles pendiente: la envía el negocio. Mientras no llegue,
+         las tarjetas y la ficha muestran un recuadro con el nombre. */
       cover: "assets/cat-aluminio.jpg",
+      photoPending: true,
       shortDesc: "Perfiles, tubos, ángulos y accesorios de aluminio por mayor y menor para instaladores y proyectos propios.",
       details:
         "Contamos con amplio surtido en perfilería de aluminio arquitectónico para ventanas, puertas y vitrinas, con atención tanto a contratistas como a clientes particulares.",
