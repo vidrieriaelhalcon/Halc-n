@@ -34,6 +34,7 @@ const RAIZ = __dirname;
 const ARCHIVOS = [
   "styles.css",
   "decoracion.css",
+  "mensaje.css",
   "config.js",
   "foto-paginas.js",
   "data.js",
@@ -42,7 +43,8 @@ const ARCHIVOS = [
   "shared.js",
   "app.js",
   "producto.js",
-  "decoracion.js"
+  "decoracion.js",
+  "mensaje.js"
 ];
 
 /* páginas HTML donde vive la referencia a esos archivos */

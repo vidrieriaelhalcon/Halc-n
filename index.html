@@ -33,7 +33,13 @@
     "image": "assets/logo-halcon.png",
     "priceRange": "$$",
     "areaServed": { "@type": "Country", "name": "El Salvador" },
-    "address": { "@type": "PostalAddress", "addressCountry": "SV", "addressRegion": "San Salvador" },
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Avenida Monseñor Romero, Edificio Molina Local No. 3",
+      "addressLocality": "San Salvador",
+      "addressRegion": "San Salvador",
+      "addressCountry": "SV"
+    },
     "makesOffer": [
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Ventanas de aluminio y PVC a la medida" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Puertas corredizas y abatibles de vidrio" } },
@@ -43,9 +49,10 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="styles.css?v=b59bb661" />
+  <link rel="stylesheet" href="styles.css?v=82d69b48" />
   <!-- Decoración de temporada: borra estas 2 líneas para quitarla -->
   <link rel="stylesheet" href="decoracion.css?v=32d67bde" />
+  <link rel="stylesheet" href="mensaje.css?v=34b341ca" />
 </head>
 <body>
 
@@ -120,7 +127,7 @@
         <aside class="hero__aside">
           <p class="hero__aside-mark">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.2-7-11a7 7 0 0 1 14 0c0 5.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
-            San Salvador · El Salvador
+            Avenida Monseñor Romero, Edificio Molina Local No. 3
           </p>
           <p class="hero__aside-line">
             Más de <strong>25 años</strong> cortando, armando e instalando
@@ -237,7 +244,7 @@
     <section class="section" id="nosotros">
       <div class="wrap about">
         <div class="about__media">
-          <img src="assets/promo-halcon.jpg" alt="Trabajos con la mejor calidad y seguridad — Vidriería El Halcón" />
+          <img src="assets/promo-halcon.jpg" alt="Trabajos de vidrio, aluminio y PVC realizados por Vidriería El Halcón" />
           <div class="about__badge">
             <strong>+25</strong>
             <span>años<br />en el rubro</span>
@@ -307,6 +314,15 @@
         <a href="#" id="ftrWa" target="_blank" rel="noopener">WhatsApp 7306-0376</a>
         <span>Atención residencial, comercial y por mayor</span>
       </div>
+      <div class="ftr__col">
+        <h4>Visítenos</h4>
+        <address class="ftr__dir">
+          <a href="https://maps.google.com/?q=Avenida+Monse%C3%B1or+Romero,+Edificio+Molina+Local+No.+3,+San+Salvador,+El+Salvador" target="_blank" rel="noopener">
+            Avenida Monseñor Romero,<br />Edificio Molina Local No. 3
+          </a>
+          <span>San Salvador · El Salvador</span>
+        </address>
+      </div>
       <div class="ftr__col ftr__col--note">
         <h4>Cotiza en un solo mensaje</h4>
         <p>Marca los productos que te interesan y envía tu lista completa por WhatsApp.</p>
@@ -316,6 +332,7 @@
     <div class="wrap ftr__base">
       <span>&copy; <span id="yr"></span> Vidriería El Halcón. Todos los derechos reservados.</span>
       <span>Fabricación e instalación a la medida · El Salvador</span>
+      <span><a href="privacidad.html">Aviso de privacidad y condiciones</a></span>
     </div>
   </footer>
 
@@ -369,11 +386,12 @@
 
   <script src="config.js?v=7f914946"></script>
   <script src="foto-paginas.js?v=5466b7da"></script>
-  <script src="data.js?v=2ec74445"></script>
+  <script src="data.js?v=9cecc91e"></script>
   <script src="works.js?v=19c4983b"></script>
   <script src="quote.js?v=b462d6ea"></script>
   <script src="shared.js?v=dc444a29"></script>
   <script src="app.js?v=3bbffdec"></script>
   <script src="decoracion.js?v=ef71d704"></script>
+  <script src="mensaje.js?v=51774eb1"></script>
 </body>
 </html>
