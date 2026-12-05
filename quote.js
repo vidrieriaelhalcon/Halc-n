@@ -20,6 +20,17 @@ window.Halcon = (function () {
   try { note = localStorage.getItem(NOTE_KEY) || ""; } catch (e) { note = ""; }
 
   /* ───────── foto que el cliente está viendo ───────── */
+  /* ══════════ PÁGINAS DE CADA FOTO ══════════
+     build-compartir.js deja aquí la lista de páginas que existen
+     (p/<producto>/<foto>/), una por cada foto de galería. Con eso
+     el enlace de WhatsApp nunca apunta a una página inexistente. */
+  function paginasDeFoto(id, nombre) {
+    try {
+      var lista = window.HALCON_FOTO_PAGINAS || {};
+      return !!(lista[id] && lista[id][nombre]);
+    } catch (e) { return true; }
+  }
+
   var viewed = {};
   try { viewed = JSON.parse(localStorage.getItem(PHOTO_KEY) || "{}") || {}; } catch (e) { viewed = {}; }
 
@@ -177,6 +188,9 @@ window.Halcon = (function () {
        foto que el cliente estaba viendo. */
     var nombre = photo && String(photo).split("/").pop().replace(/\.\w+$/, "");
     if (!nombre || photo === (p.cover || p.image)) return base;
+    /* ¿existe la página de ESA foto? Si por lo que sea no existe, se manda la
+       portada: el enlace NUNCA debe llevar a una página que no está. */
+    if (!paginasDeFoto(p.id, nombre)) return base;
     return base + encodeURIComponent(nombre) + "/";
   }
 
