@@ -76,15 +76,18 @@ DATA.products.forEach((p) => {
     .replace(/\n  <meta name="description"[^>]*>/g, "")
     .replace(/\n  <link rel="canonical"[^>]*>/g, "");
 
+  /* Las rutas del HTML y las que arma producto.js son relativas a la raíz
+     del sitio. Con <base> siguen apuntando bien desde /p/<id>/ sin tener
+     que reescribir una por una (si no, las fotos de la galería se rompen). */
+  html = html.replace(
+    '<meta charset="UTF-8" />',
+    '<meta charset="UTF-8" />\n  <base href="../../" />'
+  );
+
   // el producto se resuelve por la ruta p/<id>/
   html = html.replace(
     '<script src="producto.js"></script>',
-    `<script>window.__PRODUCTO_FIJO__ = ${JSON.stringify(p.id)};</script>\n  <script src="../../producto.js"></script>`
-  );
-  // las rutas de recursos suben dos niveles (respetando el nombre completo)
-  html = html.replace(
-    /(src|href)="((?:assets\/)?[A-Za-z0-9_.-]+\.(?:jpg|jpeg|png|svg|css|js)|index\.html)/g,
-    (m, attr, target) => `${attr}="../../${target}"`
+    `<script>window.__PRODUCTO_FIJO__ = ${JSON.stringify(p.id)};</script>\n  <script src="producto.js"></script>`
   );
 
   const dir = path.join(ROOT, "p", p.id);
