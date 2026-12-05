@@ -1,170 +1,41 @@
-# Vidriería El Halcón — Sitio web
+# Vidriería El Halcón — Portafolio
 
-Portafolio en línea de **Vidriería El Halcón**: ventanas, puertas, vitrinas, espejos,
-puertas metálicas y venta de aluminio por mayor y menor.
+Sitio estático publicado con GitHub Pages:
+**https://vidrieriaelhalcon.github.io/Halc-n/**
 
-**Sitio publicado:** <https://vidrieriaelhalcon.github.io/Halc-n/>
+## Estructura
 
----
-
-## Cómo está armado
-
-Sitio estático puro (HTML + CSS + JavaScript, sin build ni dependencias). Se publica
-automáticamente con **GitHub Pages** desde la rama `main`.
-
-| Archivo | Para qué sirve |
+| Archivo | Qué contiene |
 |---|---|
-| `index.html` | Página principal: hero, colecciones, portafolio, obras reales, proceso y nosotros |
-| `producto.html` | Ficha de producto con galería completa, especificaciones y relacionados |
-| `styles.css` | Sistema de diseño completo (tokens, componentes, responsive) |
-| `data.js` | **Contenido editable:** colecciones y los 11 productos |
-| `works.js` | **Fotos de obras reales** (lista a llenar) |
-| `config.js` | **Datos de contacto:** WhatsApp, teléfono y nombre del negocio |
-| `quote.js` | Sistema de cotización (lista persistente en `localStorage`) |
-| `shared.js` | Componentes comunes: header, panel de cotización, lightbox, avisos |
-| `app.js` | Lógica de la página principal (filtros, búsqueda, tarjetas) |
-| `producto.js` | Lógica de la ficha de producto |
-| `404.html` | Redirección de respaldo para GitHub Pages |
-| `assets/` | **Solo fotografías originales del negocio** + `logo-halcon.png` |
+| `index.html` | Portada: hero, catálogo, obras reales, cómo cotizar, nosotros |
+| `producto.html` | Ficha de producto (lee `?p=<id>`) |
+| `data.js` | Catálogo: colecciones y productos |
+| `works.js` | Fotos de obras reales |
+| `quote.js` | Lista de cotización y mensajes de WhatsApp |
+| `app.js` / `producto.js` | Portada y ficha |
+| `build-compartir.js` | Genera `p/<producto>/` para las vistas previas |
 
-### Cómo navega el visitante
+## ⚠️ Al cambiar el catálogo
 
-```
-Inicio  →  Colección (Ventanas, Puertas…)  →  Ficha del producto + galería
-                                              ↓
-                            "+ Agregar a mi cotización"
-                                              ↓
-                    Panel "Mi cotización" → un solo mensaje de WhatsApp
-```
-
-La selección de productos **se conserva al pasar de una página a otra** gracias a
-`localStorage`, y el mensaje de WhatsApp se genera con todos los productos,
-sus acabados y las medidas que el cliente haya escrito.
-
----
-
-## Cómo editar el contenido
-
-### Cambiar el número de WhatsApp o el teléfono
-
-En `config.js`:
-
-```js
-window.EL_HALCON_CONFIG = {
-  whatsappNumber: "50373060376",   // solo dígitos, con código de país
-  whatsappDisplay: "7306-0376",    // como se muestra en pantalla
-  phoneDisplay: "2281-5247"
-};
-```
-
-> Si cambias el número, actualiza también el texto visible en `index.html` y
-> `producto.html` (aparece como `7306-0376` en el pie de página).
-
-### Regla de imágenes
-
-En `assets/` **solo van fotografías originales del negocio**. No se usan imágenes
-generadas ni de banco.
-
-- Cada tarjeta y cada mosaico de colección usa **una foto distinta**: sin repetir
-  imagen ni nombre entre tarjetas.
-- Cada producto muestra **su propia foto** en la tarjeta y en la ficha.
-- Cuando envíes más fotos de un producto, se agregan a su campo `extra` y
-  aparecen como galería (la portada se agrega sola al inicio).
-
-### Agregar fotos de obras reales
-
-Edita `works.js`:
-
-```js
-window.EL_HALCON_WORKS = [
-  { src: "assets/obra-01.jpg", caption: "Ventanal para casa en Soyapango" },
-  { src: "assets/obra-02.jpg", caption: "Vitrina para panadería", size: "tall" },
-];
-```
-
-Mientras la lista esté vacía, la sección muestra un aviso de espacio reservado
-con un botón para pedir fotos por WhatsApp.
-
-### Agregar, quitar o editar un producto
-
-Todo vive en `data.js`, arreglo `products`. La estructura de un producto:
-
-```js
-{
-  id: "ventanas-francesas",           // único, sin espacios ni acentos
-  name: "Ventanas Francesas",
-  category: "ventanas",               // ventanas | puertas | vitrinas | vidrio | metal
-  categoryLabel: "Ventanas",
-  badge: "Clásico & Elegante",
-  cover: "assets/ventana-francesa.jpg",   // SIEMPRE foto original del negocio
-  shortDesc: "…",                     // aparece en la tarjeta
-  details: "…",                       // aparece en la ficha
-  highlights: [                       // exactamente 3 bloques "Por qué elegirlo"
-    { title: "…", text: "…" }
-  ],
-  extra: [],                          // fotos adicionales del mismo producto
-  specs: ["…"],                       // lista de especificaciones
-  finishes: ["Blanco", "Negro"],      // opciones del selector de acabado
-  applications: ["Fachadas", "Salas"] // etiquetas "Ideal para"
-}
-```
-
-Para agregar fotos: cópialas a `assets/`, redimensiónalas a 1600 px de ancho máximo
-y agrégalas al arreglo `gallery`.
-
----
-
-## Ver el sitio en tu computadora
-
-**Opción rápida (Python):**
+Después de editar `data.js`, ejecuta:
 
 ```bash
-python3 -m http.server 8000
+node build-compartir.js
 ```
 
-**Windows (PowerShell):**
+Genera una página estática por producto en `p/<id>/`.
 
-```powershell
-./serve.ps1
-```
+**¿Por qué?** WhatsApp, Facebook, Telegram y X **no ejecutan JavaScript**: leen el HTML tal como está en el servidor. Si las etiquetas `og:image` se crean por código, esas redes nunca las ven y el enlace se comparte **sin foto**. Las páginas de `p/` llevan la foto ya escrita en el HTML, así que cada producto se comparte con su propia imagen.
 
-Luego abre <http://localhost:8000>.
+## Cómo se comparte
 
----
+- **La web completa** → `compartir-halcon.jpg` (la foto del local con el logo)
+- **Un producto** → `p/<id>/` con la foto de su tarjeta
+- **El mensaje de WhatsApp** incluye el enlace de la ficha, así que llega con la foto del producto
 
-## Publicar cambios
+### Si la vista previa no se actualiza
 
-1. Edita los archivos.
-2. Confirma y sube a `main`:
+WhatsApp y Facebook **guardan la imagen en caché**. Para forzar la actualización:
 
-```bash
-git add .
-git commit -m "Descripción del cambio"
-git push origin main
-```
-
-3. GitHub Pages republica el sitio en 1–2 minutos.
-   El progreso se ve en la pestaña **Actions** del repositorio.
-
----
-
-## Notas de diseño
-
-- **Tipografías:** Fraunces (títulos, serif editorial), Outfit (interfaz) y DM Sans (texto).
-- **Paleta:** obsidiana `#0d0c0b`, hueso `#f7f4ee`, rojo Halcón `#c0131b`, oro `#b9985a`.
-  El encabezado y el pie usan **negro puro** (`#000000`) para que el logo
-  transparente se integre sin que se note el borde.
-- **Responsive:** puntos de quiebre en 1080 px, 820 px y 640 px.
-- **Accesibilidad:** foco visible, `alt` en todas las imágenes, navegación por teclado
-  en galerías (← → Esc) y respeto a `prefers-reduced-motion`.
-- **Rendimiento:** imágenes optimizadas (de 8.2 MB a 4.1 MB sin pérdida visible),
-  `loading="lazy"` en todo lo que está fuera de pantalla.
-
----
-
-## Pendientes sugeridos
-
-- Integrar las fotografías de obras reales en `works.js`.
-- Confirmar nombres, descripciones y acabados de cada producto.
-- Agregar precios si se decide publicarlos.
-- Dominio propio (`vidrieriaelhalcon.com`) apuntando a GitHub Pages.
+- Facebook: [Sharing Debugger](https://developers.facebook.com/tools/debug/) → pega el enlace → *Scrape Again*
+- WhatsApp: espera unos minutos; si persiste, comparte el enlace con `?v=2` al final
