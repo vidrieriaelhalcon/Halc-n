@@ -1,11 +1,14 @@
 #!/usr/bin/env node
 /**
- * Genera páginas estáticas por producto, con las etiquetas de vista previa
- * ya escritas en el HTML.
+ * Genera una página estática por CADA FOTO de cada producto.
  *
  * ¿Por qué? WhatsApp, Facebook, Telegram y X NO ejecutan JavaScript: leen el
- * HTML tal como está en el servidor. Si las etiquetas og:image se crean por
- * código, esas redes nunca las ven y el enlace se comparte sin foto.
+ * HTML tal como está en el servidor. Por eso la foto que el cliente está
+ * viendo en la galería tiene que tener una URL propia, con su og:image ya
+ * escrito en el HTML. El sitio (producto.js / quote.js) comparte justo esa URL.
+ *
+ *   p/<producto>/                  → portada del producto
+ *   p/<producto>/<foto>/           → esa foto de la galería
  *
  * Uso:  node build-compartir.js
  * Se debe volver a ejecutar cada vez que cambie data.js.
@@ -17,7 +20,7 @@ const vm = require("vm");
 const ROOT = __dirname;
 const SITE = "https://vidrieriaelhalcon.github.io/Halc-n/";
 
-/* ── cargar los datos del sitio ── */
+/* ── datos del sitio ── */
 const ctx = { window: {} };
 vm.createContext(ctx);
 ["config.js", "data.js"].forEach((f) => {
@@ -32,101 +35,126 @@ const esc = (s) =>
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
 
-/* ── plantilla: misma página de producto, con los metadatos ya puestos ── */
-const base = fs.readFileSync(path.join(ROOT, "producto.html"), "utf8");
+const slug = (src) => String(src).split("/").pop().replace(/\.\w+$/, "");
 
-/* del HTML base se quitan los metadatos fijos y el script que los genera:
-   aquí los escribimos de forma estática para cada producto */
-function plantilla() {
-  let html = base;
-  // quitar el bloque fijo de vista previa de la ficha
-  html = html.replace(/\n  <meta property="og:type"[\s\S]*?<meta name="twitter:card" content="summary_large_image" \/>/, "");
-  return html;
-}
-const BASE = plantilla();
-
-/* galería del producto: portada + fotos extra (igual que en el sitio) */
+/* ── galería: portada + fotos extra (mismo orden que en el sitio) ── */
 function galeria(p) {
   const seen = {};
   const out = [];
-  const push = (src) => {
+  const push = (src, caption) => {
     if (!src || seen[src]) return;
     seen[src] = 1;
-    out.push(src);
+    out.push({ src, caption: caption || "" });
   };
-  push(p.cover || p.image);
-  (p.extra || p.gallery || []).forEach((g) => g && g.src && push(g.src));
+  push(p.cover || p.image, p.name);
+  (p.extra || p.gallery || []).forEach((g) => g && g.src && push(g.src, g.caption));
   return out;
 }
 
-function escribir(p, foto, url, esPortada) {
-  const img = SITE + encodeURI(foto.replace(/^\//, ""));
-  const titulo = p.name + " | Vidriería El Halcón";
-  const desc = p.shortDesc + " Fabricación a la medida en El Salvador.";
+/* ══════════ plantilla de la página ══════════ */
+function pagina({ titulo, desc, img, url, foto, nivel }) {
+  /* nivel: cuántas carpetas hay que subir para llegar a la raíz del sitio */
+  return `<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${esc(titulo)}</title>
+  <meta name="description" content="${esc(desc)}" />
+  <link rel="canonical" href="${esc(url)}" />
+  <link rel="icon" href="${esc("../".repeat(nivel))}assets/logo-halcon.png" />
 
-  const meta = [
-    `<title>${esc(titulo)}</title>`,
-    `<meta name="description" content="${esc(desc)}" />`,
-    `<link rel="canonical" href="${esc(url)}" />`,
-    `<meta property="og:type" content="product" />`,
-    `<meta property="og:site_name" content="Vidriería El Halcón" />`,
-    `<meta property="og:title" content="${esc(p.name + " — Vidriería El Halcón")}" />`,
-    `<meta property="og:description" content="${esc(desc)}" />`,
-    `<meta property="og:image" content="${esc(img)}" />`,
-    `<meta property="og:image:alt" content="${esc(p.name)}" />`,
-    `<meta property="og:url" content="${esc(url)}" />`,
-    `<meta property="og:locale" content="es_SV" />`,
-    `<meta name="twitter:card" content="summary_large_image" />`,
-    `<meta name="twitter:title" content="${esc(p.name + " — Vidriería El Halcón")}" />`,
-    `<meta name="twitter:description" content="${esc(desc)}" />`,
-    `<meta name="twitter:image" content="${esc(img)}" />`,
-  ].join("\n  ");
+  <!-- Si alguien abre esta página: va a la ficha en esa foto (los visitantes sí
+       ejecutan JS; las redes sociales lo ignoran y leen las etiquetas de abajo). -->
+  <meta http-equiv="refresh" content="0; url=${esc("../".repeat(nivel))}producto.html?p=${esc(foto.id)}${foto.src ? "&amp;f=" + esc(slug(foto.src)) : ""}" />
+  <script>location.replace(${JSON.stringify("../".repeat(nivel) + "producto.html?p=" + foto.id + (foto.src ? "&f=" + slug(foto.src) : ""))});</script>
 
-  let html = BASE
-    // el título y la descripción se sustituyen por los del producto
-    .replace(/<title>[\s\S]*?<\/title>/, meta)
-    .replace(/\n  <meta name="description"[^>]*>/g, "")
-    .replace(/\n  <link rel="canonical"[^>]*>/g, "");
-
-  /* Las rutas del HTML y las que arma producto.js son relativas a la raíz
-     del sitio. Con <base> siguen apuntando bien desde /p/<id>/ sin tener
-     que reescribir una por una (si no, las fotos de la galería se rompen). */
-  /* desde p/<id>/ hay que subir 2 niveles; desde p/<id>/<foto>/ son 3 */
-  html = html.replace(
-    '<meta charset="UTF-8" />',
-    '<meta charset="UTF-8" />\n  <base href="' + (esPortada ? "../../" : "../../../") + '" />'
-  );
-
-  // el producto se resuelve por la ruta p/<id>/
-  html = html.replace(
-    '<script src="producto.js"></script>',
-    `<script>window.__PRODUCTO_FIJO__ = ${JSON.stringify(p.id)};</script>\n  ` +
-    (esPortada ? "" : `<script>window.__FOTO_FIJA__ = ${JSON.stringify(foto)};</script>\n  `) +
-    `<script src="producto.js"></script>`
-  );
-
-  const dir = path.join(ROOT, "p", p.id);
-  fs.mkdirSync(dir, { recursive: true });
-  /* la portada del producto vive en p/<id>/index.html; cada foto extra en su
-     propia carpeta, para que al compartirla salga ESA foto */
-  const file = esPortada ? path.join(dir, "index.html") : path.join(dir, slug(foto), "index.html");
-  fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(file, html);
-  generados++;
+  <!-- Vista previa del enlace: ya escrita en el HTML, sin JavaScript -->
+  <meta property="og:type" content="product" />
+  <meta property="og:site_name" content="Vidriería El Halcón" />
+  <meta property="og:title" content="${esc(titulo)}" />
+  <meta property="og:description" content="${esc(desc)}" />
+  <meta property="og:image" content="${esc(img)}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="${esc(foto.nombre)}" />
+  <meta property="og:url" content="${esc(url)}" />
+  <meta property="og:locale" content="es_SV" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="${esc(titulo)}" />
+  <meta name="twitter:description" content="${esc(desc)}" />
+  <meta name="twitter:image" content="${esc(img)}" />
+</head>
+<body>
+  <p><a href="${esc("../".repeat(nivel))}producto.html?p=${esc(foto.id)}${foto.src ? "&amp;f=" + esc(slug(foto.src)) : ""}">Ver ${esc(foto.nombre)}</a></p>
+</body>
+</html>
+`;
 }
 
-function slug(src) {
-  return String(src).split("/").pop().replace(/\.\w+$/, "");
+/* ══════════ vistas previas en 1200x630 ══════════
+   Las redes recortan a 1.91:1. Si se les da la foto tal cual (verticales de
+   776x1280), la vista previa sale recortada o diminuta. Aquí se arma un lienzo
+   1200x630 con la foto completa encima y el mismo fondo de la foto detrás,
+   desenfocado y oscurecido. La foto nunca se recorta. */
+let sharp = null;
+try { sharp = require("sharp"); } catch (e) { /* opcional */ }
+
+const CACHE = path.join(ROOT, "assets", "share");
+
+async function vista(src, destino) {
+  const out = path.join(CACHE, destino + ".jpg");
+  fs.mkdirSync(CACHE, { recursive: true });
+  if (fs.existsSync(out)) return out;
+  if (!sharp) return null;
+  const buf = fs.readFileSync(path.join(ROOT, src));
+  const bg = await sharp(buf).resize(1200, 630, { fit: "cover" }).blur(26).modulate({ brightness: 0.55 }).toBuffer();
+  const fg = await sharp(buf).resize(1120, 590, { fit: "inside", withoutEnlargement: true }).toBuffer();
+  await sharp(bg)
+    .composite([{ input: fg, gravity: "center" }])
+    .jpeg({ quality: 86, progressive: true })
+    .toFile(out);
+  return out;
 }
 
-let generados = 0;
-DATA.products.forEach((p) => {
-  const fotos = galeria(p);
-  if (!fotos.length) return; // producto esperando su foto
-  fotos.forEach((foto, i) => {
-    const url = SITE + "p/" + p.id + "/" + (i === 0 ? "" : slug(foto) + "/");
-    escribir(p, foto, url, i === 0);
-  });
-});
+/* ══════════ generar ══════════ */
+(async () => {
+  const previews = [];   // [{ producto, foto, archivo }]
 
-console.log(`✅ ${generados} páginas generadas en p/<producto>/`);
+  for (const p of DATA.products) {
+    const fotos = galeria(p);
+    for (let i = 0; i < fotos.length; i++) {
+      const f = fotos[i];
+      try {
+        const arch = await vista(f.src, p.id + "-" + slug(f.src));
+        if (arch) previews.push({ p, foto: f, archivo: path.relative(ROOT, arch).split(path.sep).join("/") });
+      } catch (e) {
+        console.warn("  ! vista previa de " + f.src + ": " + e.message);
+      }
+    }
+  }
+
+  let n = 0;
+  for (const { p, foto, archivo } of previews) {
+    const portada = foto.src === (p.cover || p.image);
+    const url = SITE + "p/" + p.id + "/" + (portada ? "" : slug(foto.src) + "/");
+    const nivel = portada ? 2 : 3;
+    const html = pagina({
+      titulo: p.name + " | Vidriería El Halcón",
+      desc: p.shortDesc + " Fabricación a la medida en El Salvador.",
+      img: SITE + encodeURI(archivo),
+      url,
+      foto: { id: p.id, src: portada ? "" : foto.src, nombre: p.name },
+      nivel
+    });
+    const dir = portada
+      ? path.join(ROOT, "p", p.id)
+      : path.join(ROOT, "p", p.id, slug(foto.src));
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, "index.html"), html);
+    n++;
+  }
+
+  console.log("✅ " + n + " páginas generadas (una por foto) en p/<producto>/" +
+    (sharp ? "" : "  ⚠️ falta sharp: no se generaron las vistas previas 1200x630"));
+})();
