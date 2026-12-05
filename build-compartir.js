@@ -134,6 +134,15 @@ async function vista(src, destino) {
     }
   }
 
+  /* lista de páginas por foto, para que quote.js nunca invente un enlace */
+  const paginasFoto = {};
+  previews.forEach(({ p, foto }) => {
+    if (foto.src && foto.src !== (p.cover || p.image)) {
+      paginasFoto[p.id] = paginasFoto[p.id] || {};
+      paginasFoto[p.id][slug(foto.src)] = 1;
+    }
+  });
+
   let n = 0;
   for (const { p, foto, archivo } of previews) {
     const portada = foto.src === (p.cover || p.image);
@@ -154,6 +163,10 @@ async function vista(src, destino) {
     fs.writeFileSync(path.join(dir, "index.html"), html);
     n++;
   }
+
+  /* index.html lee esta lista antes que quote.js */
+  const lista = "window.HALCON_FOTO_PAGINAS = " + JSON.stringify(paginasFoto) + ";\n";
+  fs.writeFileSync(path.join(ROOT, "foto-paginas.js"), lista);
 
   console.log("✅ " + n + " páginas generadas (una por foto) en p/<producto>/" +
     (sharp ? "" : "  ⚠️ falta sharp: no se generaron las vistas previas 1200x630"));

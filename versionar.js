@@ -35,6 +35,7 @@ const ARCHIVOS = [
   "styles.css",
   "decoracion.css",
   "config.js",
+  "foto-paginas.js",
   "data.js",
   "works.js",
   "quote.js",
