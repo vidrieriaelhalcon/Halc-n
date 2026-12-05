@@ -134,6 +134,16 @@ window.Halcon = (function () {
     save();
   }
 
+  /** pasa la foto que se está viendo a los productos que ya están en la lista */
+  function syncViewed() {
+    var touched = false;
+    items.forEach(function (it) {
+      if (viewed[it.id] && it.photo !== viewed[it.id]) { it.photo = viewed[it.id]; touched = true; }
+    });
+    if (touched) save();
+    return touched;
+  }
+
   function clear() {
     items = [];
     note = "";
@@ -224,6 +234,7 @@ window.Halcon = (function () {
     setExtra: setExtra,
     setPhoto: setPhoto,
     photoFor: photoFor,
+    syncViewed: syncViewed,
     clear: clear,
     count: count,
     onChange: onChange,
