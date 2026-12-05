@@ -192,11 +192,14 @@ window.Halcon = (function () {
     return "https://vidrieriaelhalcon.github.io/Halc-n/";
   }
 
+  /* UN producto: se manda el enlace de la ficha, para que WhatsApp
+     muestre la foto del producto junto al mensaje. Si el cliente está
+     viendo una foto concreta de la galería, se manda esa. */
   function singleMessage(p) {
     return "Hola " + (CFG.companyName || "Vidriería El Halcón") +
       ", me interesa cotizar: *" + p.name + "*." +
       "\n¿Me pueden dar precio y disponibilidad?" +
-      "\n\n" + urlSitio();
+      "\n\n" + shareUrl(p, photoFor(p));
   }
 
   function quoteMessage() {
