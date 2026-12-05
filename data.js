@@ -434,7 +434,7 @@ window.EL_HALCON_DATA = {
         "Venta por rollo, por lote o para proyectos completos",
         "Disponible para ventaneros, vidrierías e instaladores"
       ],
-      finishes: ["Negro", "Gris"],
+      finishes: ["Negro"],
       applications: ["Ventanas corredizas", "Puertas corredizas", "Talleres de aluminio", "Vidrierías"]
     },
     {
