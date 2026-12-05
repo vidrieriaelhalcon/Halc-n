@@ -89,7 +89,7 @@
           ? '<div class="pdp__thumbs" id="thumbs" aria-label="Más fotos de este producto">' +
               gallery.map(function (g, i) {
                 return '<button class="pdp__thumb' + (i === 0 ? " is-active" : "") + '" type="button" data-thumb="' + i + '" aria-label="Ver foto ' + (i + 1) + ' de ' + gallery.length + '">' +
-                  '<img src="' + esc(H.thumb(g.src)) + '" alt="" loading="lazy" width="120" height="120" /></button>';
+                  '<img src="' + esc(g.src) + '" alt="" loading="lazy" /></button>';
               }).join("") +
             '</div>'
           : "") +

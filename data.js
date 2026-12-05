@@ -16,26 +16,36 @@ window.EL_HALCON_DATA = {
     {
       id: "ventanas",
       name: "Ventanas",
+      tagline: "Luz natural, controlada y hermética",
+      blurb: "Perfilería de aluminio y PVC con sellado contra polvo y lluvia, fabricada a la medida exacta de tu vano.",
       image: "assets/ventana-francesa.jpg"
     },
     {
       id: "puertas",
       name: "Puertas",
+      tagline: "Accesos que ordenan el espacio",
+      blurb: "Corredizas, abatibles y embisagradas con vidrio templado, brazo hidráulico y herrajes de acero.",
       image: "assets/puertas-corredizas.jpg"
     },
     {
       id: "vitrinas",
       name: "Vitrinas",
+      tagline: "Tu mercadería, siempre a la vista",
+      blurb: "Módulos exhibidores en aluminio y vidrio con entrepaños de canto pulido y puertas con llave.",
       image: "assets/vitrina-vidrio.jpg"
     },
     {
       id: "vidrio",
       name: "Espejos y cortes",
+      tagline: "Corte de precisión a la medida",
+      blurb: "Espejos en formas clásicas y especiales, y cubiertas para mesas o escritorios con canto pulido o biselado.",
       image: "assets/espejos.jpg"
     },
     {
       id: "metal",
       name: "Aluminio y metal",
+      tagline: "Estructura, seguridad y acabado",
+      blurb: "Puertas metálicas reforzadas con pintura anticorrosiva y perfilería de aluminio por mayor y menor.",
       image: "assets/puerta-metalica.jpg"
     }
   ],
@@ -62,6 +72,12 @@ window.EL_HALCON_DATA = {
       extra: [
         { src: "assets/ventana-francesa-2.jpg", caption: "Corrediza de dos hojas en perfil oscuro" }
       ],
+      specs: [
+        "Perfilería de aluminio en tonos blanco, negro, bronce o natural",
+        "Vidrio claro, bronce, gris o templado",
+        "Sellado hermético contra polvo y lluvia",
+        "Fabricación exacta a la medida de tu espacio"
+      ],
       finishes: ["Blanco", "Negro"],
       applications: ["Fachadas", "Salas", "Estudios", "Comercios"]
     },
@@ -84,6 +100,12 @@ window.EL_HALCON_DATA = {
         { src: "assets/ventana-pvc-2.jpg", caption: "Línea blanca con divisiones de cuatro paños" },
         { src: "assets/ventana-pvc-3.jpg", caption: "Línea oscura con apertura corrediza" }
       ],
+      specs: [
+        "Perfiles multicámara con refuerzo interno",
+        "Excelente aislamiento acústico y térmico",
+        "Compatible con vidrio simple, doble o de seguridad",
+        "Libre de corrosión y de mínimo mantenimiento"
+      ],
       finishes: ["Blanco", "Negro", "Color madera"],
       applications: ["Recámaras", "Oficinas", "Zonas ruidosas", "Clima cálido"]
     },
@@ -103,6 +125,12 @@ window.EL_HALCON_DATA = {
         { title: "Deslizamiento suave", text: "Rodamientos silenciosos de alta duración." }
       ],
       extra: [],
+      specs: [
+        "Perfilería robusta y acabado arquitectónico limpio",
+        "Deslizamiento suave y cierre hermético",
+        "Opción de cedazo integrado contra insectos",
+        "Acabados en negro, bronce, blanco y natural"
+      ],
       finishes: ["Negro", "Blanco"],
       applications: ["Terrazas", "Salas familiares", "Apartamentos", "Locales"]
     },
@@ -125,6 +153,12 @@ window.EL_HALCON_DATA = {
       extra: [
         { src: "assets/ventana-solaire-2.jpg", caption: "Paletas de vidrio vistas de cerca" }
       ],
+      specs: [
+        "Paletas de vidrio graduables con mecanismo resistente",
+        "Vidrio claro, bronce o polarizado",
+        "Fácil limpieza y mantenimiento",
+        "Opción de cedazo integrado"
+      ],
       finishes: ["Negro", "Natural"],
       applications: ["Baños", "Cocinas", "Pasillos", "Lavanderías"]
     },
@@ -144,6 +178,12 @@ window.EL_HALCON_DATA = {
         { title: "Perfil oscuro", text: "Contraste marcado que no se despinta." }
       ],
       extra: [],
+      specs: [
+        "Perfilería de aluminio en negro o bronce",
+        "Vidrio bronce, gris o claro",
+        "Divisiones rectangulares a la medida del vano",
+        "Cierre hermético contra polvo y lluvia"
+      ],
       finishes: ["Negro"],
       applications: ["Fachadas", "Terrazas", "Pasillos", "Comercios"]
     },
@@ -164,6 +204,12 @@ window.EL_HALCON_DATA = {
         { title: "A la medida", text: "De 2 a 4 hojas según tu espacio." }
       ],
       extra: [],
+      specs: [
+        "Rieles de aluminio reforzado con rodamientos silenciosos",
+        "Vidrio templado o laminado de seguridad",
+        "Cerradura con llave para mayor protección",
+        "Diseños de 2, 3 o 4 hojas a la medida"
+      ],
       finishes: ["Negro", "Blanco"],
       applications: ["Terrazas", "Oficinas", "Divisiones", "Balcones"]
     },
@@ -185,6 +231,12 @@ window.EL_HALCON_DATA = {
       extra: [
         { src: "assets/puerta-vidrio-hielo.jpg", caption: "Variante en vidrio hielo" }
       ],
+      specs: [
+        "Bisagras reforzadas para uso diario continuo",
+        "Disponible en cuadrícula clásica o vidrio hielo",
+        "Opción de brazo hidráulico cierrapuertas",
+        "Chapa de seguridad y sellado perimetral limpio"
+      ],
       finishes: ["Blanco", "Negro", "Natural"],
       applications: ["Entradas", "Cocinas", "Baños", "Divisiones"]
     },
@@ -204,6 +256,12 @@ window.EL_HALCON_DATA = {
         { title: "Presencia profesional", text: "Vidrio claro o polarizado para tu fachada." }
       ],
       extra: [],
+      specs: [
+        "Configuración de 1 o 2 hojas con apertura interior/exterior",
+        "Compatible con brazo hidráulico y haladeras de acero",
+        "Vidrio templado, claro o polarizado",
+        "Fabricación sobre medida para tu local u hogar"
+      ],
       finishes: ["Negro", "Blanco", "Natural"],
       applications: ["Comercios", "Oficinas", "Clínicas", "Restaurantes"]
     },
@@ -225,6 +283,12 @@ window.EL_HALCON_DATA = {
         { title: "Niveles a medida", text: "Ajustamos alturas y cantidad de repisas." }
       ],
       extra: [],
+      specs: [
+        "Estructura en aluminio natural, negro o champagne",
+        "Entrepaños de vidrio con cantos pulidos",
+        "Puertas traseras corredizas o abatibles con llave",
+        "Medidas y niveles personalizados para tu negocio"
+      ],
       finishes: ["Gris"],
       applications: ["Tiendas", "Joyerías", "Panaderías", "Farmacias"]
     },
@@ -244,6 +308,12 @@ window.EL_HALCON_DATA = {
         { title: "Módulo adaptable", text: "Se ajusta a la forma de tu recepción." }
       ],
       extra: [],
+      specs: [
+        "Estructura firme en perfilería de aluminio comercial",
+        "Gavetas inferiores con haladeras y cerradura",
+        "Vidrio protector claro o templado",
+        "Diseño adaptable al espacio de tu negocio"
+      ],
       finishes: ["Natural"],
       applications: ["Bancos", "Clínicas", "Recepción", "Puntos de venta"]
     },
@@ -265,6 +335,12 @@ window.EL_HALCON_DATA = {
         { title: "Con o sin marco", text: "Aluminio, madera o vidrio flotado al aire." }
       ],
       extra: [],
+      specs: [
+        "Espejo flotado de 3 mm a 6 mm",
+        "Corte en formas curvas, geométricas o rectas",
+        "Canto pulido, biselado o con marco de aluminio",
+        "Perforaciones y herrajes para instalación"
+      ],
       finishes: ["A la medida"],
       applications: ["Baños", "Salas", "Salones de belleza", "Comercios"]
     },
@@ -284,6 +360,12 @@ window.EL_HALCON_DATA = {
         { title: "Canto biselado", text: "Acabado brillante que realza el borde." }
       ],
       extra: [],
+      specs: [
+        "Cortes rectos, redondos y formas especiales",
+        "Espesores desde 3 mm hasta 10 mm",
+        "Canto pulido brillante o biselado",
+        "Cubiertas para mesas, escritorios y muebles"
+      ],
       finishes: ["Claro"],
       applications: ["Mesas", "Escritorios", "Muebles", "Cubiertas"]
     },
@@ -305,6 +387,12 @@ window.EL_HALCON_DATA = {
         { title: "Diseño a tu gusto", text: "Combinaciones con madera, lámina o vidrio." }
       ],
       extra: [],
+      specs: [
+        "Estructura metálica reforzada de alta seguridad",
+        "Base anticorrosiva y acabado duradero",
+        "Preparación para cerraduras de seguridad",
+        "Diseños personalizados y fabricación a la medida"
+      ],
       finishes: ["Diferentes estilos"],
       applications: ["Accesos", "Portones", "Bodegas", "Exteriores"]
     },
@@ -328,6 +416,12 @@ window.EL_HALCON_DATA = {
         { title: "Asesoría técnica", text: "Más de 25 años eligiendo el perfil correcto." }
       ],
       extra: [],
+      specs: [
+        "Perfiles para ventanas, puertas y vitrinas",
+        "Acabados natural, blanco, negro y bronce",
+        "Venta por barra, lote o proyecto completo",
+        "Asesoría con más de 25 años de experiencia"
+      ],
       finishes: ["Negro", "Blanco"],
       applications: ["Instaladores", "Contratistas", "Talleres", "Proyectos"]
     }

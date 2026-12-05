@@ -56,12 +56,6 @@ window.Halcon = (function () {
   function product(id) {
     return DATA.products.find(function (p) { return p.id === id; }) || null;
   }
-  /** versión ligera de una foto, para las tarjetas pequeñas del sitio */
-  function thumb(src) {
-    if (!src) return "";
-    return String(src).replace(/^assets\//, "assets/thumbs/");
-  }
-
   /** galería = foto de portada del producto + fotos extra (si las hay) */
   function galleryOf(p) {
     var seen = {};
@@ -230,19 +224,19 @@ window.Halcon = (function () {
     collections: DATA.collections,
     product: product,
     galleryOf: galleryOf,
-    thumb: thumb,
     collection: collection,
     items: function () { return items.slice(); },
     has: has,
     add: add,
-    count: count,
     remove: remove,
     toggle: toggle,
     setFinish: setFinish,
     setExtra: setExtra,
     setPhoto: setPhoto,
+    photoFor: photoFor,
     syncViewed: syncViewed,
     clear: clear,
+    count: count,
     onChange: onChange,
     getNote: function () { return note; },
     setNote: function (v) { note = v; save(); },
