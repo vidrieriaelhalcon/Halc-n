@@ -34,9 +34,9 @@ window.UI = (function () {
   if (yr) yr.textContent = new Date().getFullYear();
 
   /* collage del pie: ir a una colección del portafolio (funciona desde producto.html) */
-  $$("[data-goto]").forEach(function (a) {
+  $$("[data-goto-cat]").forEach(function (a) {
     a.addEventListener("click", function () {
-      try { sessionStorage.setItem("halcon.cat", a.dataset.goto); } catch (e) {}
+      try { sessionStorage.setItem("halcon.cat", a.dataset.gotoCat); } catch (e) {}
     });
   });
 
