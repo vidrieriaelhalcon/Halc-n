@@ -1,0 +1,112 @@
+/* ══════════════════════════════════════════════════════════
+   VIDRIERÍA EL HALCÓN — Decoración de temporada
+   Todo vive dentro de `html.hl-deco` y usa clases `hl-deco__*`:
+   si este archivo se borra, el sitio queda exactamente igual.
+   Nada de aquí toca tarjetas, fichas, botones ni cotización.
+   ══════════════════════════════════════════════════════════ */
+
+.hl-deco{
+  --hl-rojo:#c0131b;
+  --hl-oro:#d8bb7d;
+  --hl-verde:#2f6b46;
+  --hl-hueso:#f7f4ee;
+}
+
+/* las capas no bloquean clics ni selección de texto */
+.hl-deco__guirnalda,
+.hl-deco__copos,
+.hl-deco__ramas{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:60;               /* encima del contenido, debajo del panel de cotización */
+}
+
+/* ───────────── GUIRNALDA DE FOQUITOS ───────────── */
+.hl-deco__guirnalda{
+  inset:0 0 auto 0;
+  height:26px;
+}
+.hl-deco__guirnalda::before{
+  content:"";
+  position:absolute;left:0;right:0;top:0;
+  height:18px;
+  border-bottom:2px solid rgba(47,107,70,.55);
+  border-radius:0 0 50% 50%/0 0 100% 100%;
+}
+.hl-deco__guirnalda i{
+  position:absolute;top:12px;
+  width:7px;height:7px;margin-left:-3.5px;border-radius:50%;
+  background:var(--hl-oro);
+  box-shadow:0 0 8px 2px rgba(216,187,125,.75);
+  animation:hl-luce 4.2s ease-in-out infinite;
+}
+.hl-deco__guirnalda i[data-color="0"]{
+  background:var(--hl-rojo);
+  box-shadow:0 0 8px 2px rgba(192,19,27,.6);
+  animation-duration:3.4s;
+}
+.hl-deco__guirnalda i[data-color="1"]{
+  background:var(--hl-oro);
+  animation-duration:5s;
+}
+.hl-deco__guirnalda i[data-color="2"]{
+  background:#fff6df;
+  box-shadow:0 0 10px 3px rgba(255,246,223,.8);
+  animation-duration:2.8s;
+}
+@keyframes hl-luce{
+  0%,100%{opacity:.35;transform:scale(.85)}
+  50%{opacity:1;transform:scale(1.15)}
+}
+
+/* ───────────── COPOS DE NIEVE ───────────── */
+.hl-deco__copos{overflow:hidden}
+.hl-deco__copos b{
+  position:absolute;top:-12px;
+  border-radius:50%;
+  background:#fff;
+  box-shadow:0 0 6px rgba(255,255,255,.55);
+  animation-name:hl-cae;
+  animation-timing-function:linear;
+  animation-iteration-count:infinite;
+  will-change:transform;
+}
+@keyframes hl-cae{
+  0%{transform:translate3d(0,-10px,0) rotate(0)}
+  100%{transform:translate3d(28px,105vh,0) rotate(180deg)}
+}
+
+/* ───────────── RAMAS EN LAS ESQUINAS ───────────── */
+.hl-deco__rama{
+  position:absolute;top:0;
+  width:clamp(90px,13vw,190px);height:clamp(90px,13vw,190px);
+  opacity:.92;
+  background:
+    radial-gradient(circle at 22% 22%, var(--hl-verde) 0 30%, transparent 31%),
+    radial-gradient(circle at 46% 12%, #3d8358 0 24%, transparent 25%),
+    radial-gradient(circle at 16% 48%, #3d8358 0 26%, transparent 27%),
+    radial-gradient(circle at 38% 36%, var(--hl-verde) 0 22%, transparent 23%),
+    radial-gradient(circle at 30% 60%, #245437 0 20%, transparent 21%);
+  filter:drop-shadow(0 3px 6px rgba(20,18,14,.18));
+}
+.hl-deco__rama--izq{left:0;transform:scaleX(-1)}
+.hl-deco__rama--der{right:0}
+
+/* ───────────── VARIANTES ───────────── */
+/* "luces": solo la guirnalda, sin copos ni ramas */
+.hl-deco--luces .hl-deco__copos,
+.hl-deco--luces .hl-deco__ramas{display:none}
+
+/* "nieve": copos y ramas, sin guirnalda */
+.hl-deco--nieve .hl-deco__guirnalda{display:none}
+
+/* ───────────── RESPETO AL MOVIMIENTO ───────────── */
+.hl-deco--quieto .hl-deco__guirnalda i{animation:none;opacity:.9}
+.hl-deco--quieto .hl-deco__copos{display:none}
+
+/* en pantallas angostas las ramas estorban menos pequeñas */
+@media (max-width:560px){
+  .hl-deco__rama{width:76px;height:76px}
+  .hl-deco__guirnalda i{width:6px;height:6px}
+}
