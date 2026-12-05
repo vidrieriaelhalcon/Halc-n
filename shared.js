@@ -7,6 +7,45 @@ window.UI = (function () {
 
   var H = window.Halcon;
 
+  /* ══════════ AUTOACTUALIZACIÓN ══════════
+     GitHub Pages fuerza Cache-Control: max-age=600 en todo y no se
+     puede cambiar. Si el cliente ya tiene la página en caché y hay una
+     versión nueva en el servidor, se recarga sola una vez para que vea
+     siempre lo último, sin borrar caché a mano.
+     - no hace nada sin conexión
+     - respeta a quien tenga ahorro de datos
+     - nunca entra en bucle: una sola recarga por sesión de página  */
+  (function autoActualizar() {
+    try {
+      var clave = "halcon.version";
+      var guardado = localStorage.getItem(clave);
+      /* sonda con marca de tiempo: jamás sale de la caché */
+      fetch("index.html?actualizar=" + Date.now(), { cache: "no-store" })
+        .then(function (r) { return r.ok ? r.text() : null; })
+        .then(function (html) {
+          if (!html) return;
+          /* la huella de styles.css es el marcador de versión del sitio */
+          var m = html.match(/styles\.css\?v=([a-f0-9]{6,})/);
+          if (!m) return;
+          var ahora = m[1];
+          if (!guardado) { localStorage.setItem(clave, ahora); return; }
+          if (guardado === ahora) {
+            localStorage.setItem(clave, ahora);
+            return;
+          }
+          /* cambiaron los estilos o los scripts: recargar una vez */
+          if (sessionStorage.getItem("halcon.recargado") === ahora) {
+            localStorage.setItem(clave, ahora);
+            return;
+          }
+          sessionStorage.setItem("halcon.recargado", ahora);
+          localStorage.setItem(clave, ahora);
+          location.reload();
+        })
+        .catch(function () { /* sin red: se queda como está */ });
+    } catch (e) { /* navegador muy viejo o modo privado: no pasa nada */ }
+  })();
+
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var esc = function (s) {
@@ -62,7 +101,7 @@ window.UI = (function () {
   function paintLb() {
     var it = lbList[lbIdx];
     if (!it) return;
-    lbImg.src = it.src;
+    lbImg.src = vFoto(it.src);
     lbImg.alt = it.caption || "";
     if (it.caption) {
       lbCap.textContent = it.caption;
@@ -308,8 +347,32 @@ window.UI = (function () {
     if (b) b.addEventListener("click", openDrawer);
   });
 
+  /* ══════════ FOTOS SIN CACHÉ VIEJA ══════════
+     Las fotos pesan y conviene que el navegador se las guarde. Se les
+     pone la fecha de la última publicación: si la foto cambia, cambia
+     la URL y se descarga; si no, se sirve del caché y carga rápido. */
+  var vFotos = (function () {
+    try {
+      var m = (document.documentElement.getAttribute("data-version") || "");
+      if (m) return m;
+      var l = document.querySelector('link[rel="stylesheet"][href*="styles.css?v="]');
+      if (l) {
+        var h = l.getAttribute("href").match(/v=([a-f0-9]{6,})/);
+        if (h) return h[1];
+      }
+    } catch (e) {}
+    return "";
+  })();
+
+  function vFoto(src) {
+    if (!src || !vFotos) return src;
+    if (/^(data:|blob:|https?:)/.test(src)) return src;
+    if (src.indexOf("?") > -1) return src;
+    return src + "?v=" + vFotos;
+  }
+
   return {
-    $: $, $$: $$, esc: esc,
+    $: $, $$: $$, esc: esc, vFoto: vFoto,
     lbPhoto: function () { var it = lbList[lbIdx]; return it ? it.src : ""; },
     toast: toast, bump: bump,
     openLb: openLb, closeLb: closeLb, stepLb: stepLb,

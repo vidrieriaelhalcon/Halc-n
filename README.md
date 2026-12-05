@@ -61,3 +61,42 @@ WhatsApp y Facebook **guardan la imagen en caché**. Para forzar la actualizaci�
 
 - Facebook: [Sharing Debugger](https://developers.facebook.com/tools/debug/) → pega el enlace → *Scrape Again*
 - WhatsApp: espera unos minutos; si persiste, comparte el enlace con `?v=2` al final
+
+---
+
+## Cómo se publican los cambios (importante)
+
+GitHub Pages responde **siempre** con `Cache-Control: max-age=600` y no deja cambiarlo
+(GitHub lo confirmó). Sin más, un cliente que ya visitó el sitio puede tardar hasta
+10 minutos en ver archivos nuevos, y por eso había que borrar la caché a mano.
+
+Eso está resuelto en dos partes:
+
+### 1. Cada archivo se pide con su huella
+
+`index.html` y `producto.html` piden `styles.css?v=8f3ac1de` y compañía. Cuando el
+archivo cambia, cambia la huella, cambia la URL y el navegador lo descarga como nuevo.
+**El cliente nunca ve una versión vieja.**
+
+Después de cambiar cualquier `.css` o `.js`, correr:
+
+```bash
+node versionar.js
+```
+
+Es idempotente: si nada cambió, no toca nada. Las fotos hacen lo mismo solas
+(`UI.vFoto` les añade la versión en el momento de pintarlas), así que reemplazar
+una foto por otra con el mismo nombre también se ve al instante.
+
+### 2. La página se actualiza sola
+
+`shared.js` compara la versión que tiene el navegador con la del servidor usando una
+sonda con marca de tiempo (`?actualizar=<ms>` y `cache: "no-store"`), que por diseño
+nunca sale de la caché. Si hay algo nuevo, **recarga una sola vez** y el cliente ve
+la última versión. Nunca entra en bucle, y sin conexión no hace nada.
+
+### Si algún día se cambia de hosting
+
+La causa de fondo es de GitHub Pages. En Cloudflare Pages, Netlify o Vercel se puede
+declarar `Cache-Control: no-cache` para el HTML y `immutable` para lo versionado, y
+esto deja de hacer falta. Mientras tanto, `node versionar.js` lo resuelve.
