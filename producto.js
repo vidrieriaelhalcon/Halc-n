@@ -19,7 +19,8 @@
     var m = window.location.pathname.match(/\/productos\/([^\/]+)\/?$/);
     if (m) id = decodeURIComponent(m[1]);
     if (!id) {
-      m = window.location.pathname.match(/\/p\/([^\/]+)\/?$/);
+      /* p/<id>/ y también p/<id>/<foto>/ */
+      m = window.location.pathname.match(/\/p\/([^\/]+)\/?(?:[^\/]+\/?)?$/);
       if (m) id = decodeURIComponent(m[1]);
     }
   }
@@ -186,11 +187,12 @@
   }
 
   /* ── WhatsApp de este producto ── */
-  /* Si el enlace trae ?f=<foto> (se compartió esa foto), se abre en ella. */
-  var fParam = params.get("f");
+  /* Si la página es la de una foto concreta, o el enlace trae ?f=<foto>
+     (se compartió esa foto), se abre en ella. */
+  var fParam = window.__FOTO_FIJA__ || params.get("f");
   if (fParam) {
     var k = gallery.findIndex(function (g) {
-      return g.src.split("/").pop().replace(/\.\w+$/, "") === fParam;
+      return g.src.split("/").pop().replace(/\.\w+$/, "") === String(fParam).split("/").pop().replace(/\.\w+$/, "");
     });
     if (k > 0) show(k);
   }
