@@ -57,6 +57,30 @@ window.EL_HALCON_DATA = {
     }
   ],
 
+  /* ══════════ GRUPOS DEL CATÁLOGO ══════════
+     Dos bloques en la página de inicio:
+       · portafolio   → lo que el cliente manda a hacer a su medida
+       · surtimiento  → lo que el taller vende suelto a otros talleres
+     El orden de `lineas` es el orden en que salen las tarjetas. */
+  grupos: [
+    {
+      id: "portafolio",
+      eyebrow: "01 — Catálogo",
+      title: "Todo lo que podemos fabricar para ti",
+      lede: "Abre la ficha de cada producto para ver sus detalles. Marca con el + los que te interesan y arma una sola cotización al final.",
+      /* todo lo que no esté listado abajo entra aquí, en el orden del archivo */
+      resto: true
+    },
+    {
+      id: "surtimiento",
+      eyebrow: "02 — Para talleres",
+      title: "Surtimiento a su taller",
+      lede: "Material que tenemos en existencia para vidrierías, ventaneros e instaladores. Se vende suelto, sin pedido mínimo: llega, lo escoge y se lo lleva.",
+      /* primero el aluminio y la felpa, después lo que se agregue */
+      lineas: ["aluminio-mayor-menor", "felpa"]
+    }
+  ],
+
   /* ══════════ PRODUCTOS (1 foto original por tarjeta) ══════════ */
   products: [
 
@@ -104,7 +128,6 @@ window.EL_HALCON_DATA = {
         { title: "Alta resistencia", text: "No requiere pintura y resiste la corrosión." }
       ],
       extra: [
-        { src: "assets/ventana-pvc-2.jpg", caption: "Línea blanca con divisiones de cuatro paños" },
         { src: "assets/ventana-pvc-3.jpg", caption: "Línea oscura con apertura corrediza" }
       ],
       specs: [
@@ -115,6 +138,37 @@ window.EL_HALCON_DATA = {
       ],
       finishes: ["Blanco", "Negro", "Color madera"],
       applications: ["Recámaras", "Oficinas", "Zonas ruidosas", "Clima cálido"]
+    },
+    {
+      /* llegó del taller: la ventana embisagrada y sus baquelitas.
+         La foto estaba antes en la ficha de Ventanas PVC: se movió aquí,
+         que es donde corresponde. */
+      id: "ventana-embisagrada",
+      name: "Ventana Embisagrada",
+      category: "ventanas",
+      categoryLabel: "Ventanas",
+      badge: "Abre hacia afuera",
+      cover: "assets/ventana-embisagrada.jpg",
+      extra: [
+        { src: "assets/baquelita-negra.jpg", caption: "Baquelita negra para ventanas francesas" },
+        { src: "assets/baquelita-blanca.jpg", caption: "Baquelita blanca para ventanas francesas" }
+      ],
+      shortDesc: "Ventana de dos hojas que abren hacia afuera, con baquelitas negras o blancas para las ventanas francesas.",
+      details:
+        "Ventana embisagrada de dos hojas abatibles, con bisagras a la vista y cierre central. La fabricamos a la medida de su vano, en perfilería de aluminio. Las baquelitas van en la misma tarjeta: son los mangos y remates que se montan en las ventanas francesas, y se piden en negro o en blanco según el color del perfil.",
+      highlights: [
+        { title: "Dos hojas abatibles", text: "Abren hacia afuera y dejan el vano libre." },
+        { title: "Baquelita negra o blanca", text: "Para las ventanas francesas, a juego con el perfil." },
+        { title: "A la medida", text: "Perfilería de aluminio cortada para su espacio." }
+      ],
+      specs: [
+        "Dos hojas abatibles con bisagras a la vista",
+        "Baquelitas negras o blancas para ventanas francesas",
+        "Perfilería de aluminio a la medida del vano",
+        "Cierre central y sellado perimetral"
+      ],
+      finishes: ["Blanco", "Negro", "Natural"],
+      applications: ["Fachadas", "Salas", "Recámaras", "Terrazas"]
     },
     {
       id: "ventanas-tipo-europeo",
@@ -221,26 +275,24 @@ window.EL_HALCON_DATA = {
       applications: ["Terrazas", "Oficinas", "Divisiones", "Balcones"]
     },
     {
-      id: "puerta-embisagrada-cuadricula-hielo",
-      name: "Puerta Embisagrada de Cuadrícula o Vidrio Hielo",
+      id: "puerta-embisagrada-vidrio-hielo",
+      name: "Puerta Embisagrada de Vidrio Hielo",
       category: "puertas",
       categoryLabel: "Puertas",
-      badge: "Privacidad & Estilo",
-      cover: "assets/puerta-cuadricula-clasica.jpg",
-      shortDesc: "Elige entre la cuadrícula clásica o la privacidad luminosa del vidrio hielo, con cierre hidráulico.",
+      badge: "Privacidad Luminosa",
+      cover: "assets/puerta-vidrio-hielo.jpg",
+      shortDesc: "Vidrio hielo que deja pasar la luz pero no la mirada, con bisagras reforzadas y cierre hidráulico.",
       details:
-        "Puerta abatible con bisagras reforzadas para entradas principales, cocinas, patios o divisiones interiores. Disponible con cuadrícula clásica tradicional o vidrio hielo.",
+        "Puerta abatible con bisagras reforzadas para entradas principales, cocinas, patios o divisiones interiores. El vidrio hielo da privacidad sin oscurecer el ambiente.",
       highlights: [
-        { title: "Dos acabados", text: "Cuadrícula clásica o vidrio hielo." },
+        { title: "Luz sin miradas", text: "El vidrio hielo ilumina y reserva la intimidad." },
         { title: "Cierre hidráulico", text: "Brazo cierrapuertas opcional para alto tránsito." },
         { title: "Bisagras firmes", text: "Reforzadas para uso diario continuo." }
       ],
-      extra: [
-        { src: "assets/puerta-vidrio-hielo.jpg", caption: "Variante en vidrio hielo" }
-      ],
+      extra: [],
       specs: [
         "Bisagras reforzadas para uso diario continuo",
-        "Disponible en cuadrícula clásica o vidrio hielo",
+        "Vidrio hielo: privacidad con luz natural",
         "Opción de brazo hidráulico cierrapuertas",
         "Chapa de seguridad y sellado perimetral limpio"
       ],
@@ -411,6 +463,32 @@ window.EL_HALCON_DATA = {
     },
 
     {
+      id: "aluminio-mayor-menor",
+      name: "Aluminio por Mayor y Menor",
+      category: "metal",
+      categoryLabel: "Aluminio y metal",
+      badge: "Venta Directa",
+      /* llegó la foto real de perfiles del taller (ronda 18) */
+      cover: "assets/aluminio-perfiles.jpg",
+      shortDesc: "Perfiles, tubos, ángulos y accesorios de aluminio por mayor y menor para instaladores y proyectos propios.",
+      details:
+        "Contamos con amplio surtido en perfilería de aluminio arquitectónico para ventanas, puertas y vitrinas, con atención tanto a contratistas como a clientes particulares.",
+      highlights: [
+        { title: "Surtido amplio", text: "Perfiles para ventana, puerta y vitrina." },
+        { title: "Por barra o lote", text: "Compra la cantidad exacta que necesitas." },
+        { title: "Asesoría técnica", text: "Más de 25 años eligiendo el perfil correcto." }
+      ],
+      extra: [],
+      specs: [
+        "Perfiles para ventanas, puertas y vitrinas",
+        "Acabados natural, blanco, negro y bronce",
+        "Venta por barra, lote o proyecto completo",
+        "Asesoría con más de 25 años de experiencia"
+      ],
+      finishes: ["Negro", "Blanco"],
+      applications: ["Instaladores", "Contratistas", "Talleres", "Proyectos"]
+    },
+    {
       id: "felpa",
       name: "Felpa",
       category: "felpa",
@@ -437,32 +515,6 @@ window.EL_HALCON_DATA = {
       finishes: ["Negro"],
       applications: ["Ventanas corredizas", "Puertas corredizas", "Talleres de aluminio", "Vidrierías"]
     },
-    {
-      id: "aluminio-mayor-menor",
-      name: "Aluminio por Mayor y Menor",
-      category: "metal",
-      categoryLabel: "Aluminio y metal",
-      badge: "Venta Directa",
-      /* llegó la foto real de perfiles del taller (ronda 18) */
-      cover: "assets/aluminio-perfiles.jpg",
-      shortDesc: "Perfiles, tubos, ángulos y accesorios de aluminio por mayor y menor para instaladores y proyectos propios.",
-      details:
-        "Contamos con amplio surtido en perfilería de aluminio arquitectónico para ventanas, puertas y vitrinas, con atención tanto a contratistas como a clientes particulares.",
-      highlights: [
-        { title: "Surtido amplio", text: "Perfiles para ventana, puerta y vitrina." },
-        { title: "Por barra o lote", text: "Compra la cantidad exacta que necesitas." },
-        { title: "Asesoría técnica", text: "Más de 25 años eligiendo el perfil correcto." }
-      ],
-      extra: [],
-      specs: [
-        "Perfiles para ventanas, puertas y vitrinas",
-        "Acabados natural, blanco, negro y bronce",
-        "Venta por barra, lote o proyecto completo",
-        "Asesoría con más de 25 años de experiencia"
-      ],
-      finishes: ["Negro", "Blanco"],
-      applications: ["Instaladores", "Contratistas", "Talleres", "Proyectos"]
-    }
 
   ]
 };
