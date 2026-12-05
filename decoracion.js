@@ -4,10 +4,10 @@
  * ═══════════════════════════════════════════════════════════
  *  PRINCIPIO: no tapa nada.
  *  Cada adorno ocupa su propio espacio:
- *     · cinta  → entra ANTES del header y lo empuja hacia abajo
- *     · copos  → solo dentro del hero, que ya es una foto con velo
- *     · rincón → rama en la esquina del hero, sin texto debajo
- *     · cierre → franja después del footer
+ *     · guirnalda → franja curva con luces sobre el header
+ *     · nieve     → copos lentos por toda la ventana
+ *     · rincón    → rama con esferas en el hero
+ *     · orlas     → filo dorado entre secciones
  *  La decoración no se coloca encima de ninguna foto de producto.
  *
  *  CÓMO QUITARLO
@@ -27,11 +27,11 @@
   var opciones = {
     enabled: true,        // ← false y desaparece todo
     theme: "navidad",     // "navidad" | "luces" | "nieve"
-    cinta: true,          // banda superior con luces
-    copos: true,          // nieve dentro del hero
+    guirnalda: true,      // franja curva con luces sobre el header
+    nieve: true,          // copos cayendo por toda la página
     rincon: true,         // rama con esferas en el hero
-    cierre: true,         // franja de cierre tras el pie
-    frase: "Felices fiestas · Vidriería El Halcón"
+    orlas: true,          // filo dorado entre secciones
+    copos: 26             // cuántos copos (18 en celular)
   };
 
   /* el enlace puede mandar: ?tema=nieve · ?tema=luces · ?tema=ninguno */
@@ -62,18 +62,21 @@
   /* ══════════ 1. CINTA SUPERIOR ══════════
      Se inserta ANTES del header en el flujo normal del documento:
      ocupa su propia franja y empuja el contenido, no lo tapa. */
-  if (opciones.cinta) {
+  if (opciones.guirnalda) {
     var cabecera = document.querySelector("header.hdr") || document.querySelector("header");
     if (cabecera && cabecera.parentNode) {
-      var cinta = crear("div", "hl-deco__cinta");
-      var focos = 28;
+      var g = crear("div", "hl-deco__guirnalda");
+      var focos = 30;
       for (var i = 0; i < focos; i++) {
-        var f = crear("i", "", cinta);
-        f.style.left = (i * (100 / (focos - 1))).toFixed(2) + "%";
-        f.style.animationDelay = (i * 0.13).toFixed(2) + "s";
-        f.dataset.color = String(i % 3);
+        var f = crear("i", "", g);
+        var t = i / (focos - 1);              /* de 0 a 1 a lo ancho */
+        var curva = Math.sin(t * Math.PI);    /* la curva que se hunde */
+        f.style.left = (t * 100).toFixed(2) + "%";
+        f.style.top = (15 + curva * 24).toFixed(1) + "px";
+        f.style.animationDelay = (i * 0.11).toFixed(2) + "s";
+        f.dataset.color = String(i % 4);
       }
-      cabecera.parentNode.insertBefore(cinta, cabecera);
+      cabecera.parentNode.insertBefore(g, cabecera);
     }
   }
 
@@ -82,42 +85,30 @@
      y el texto lleva sombra propia, así que no se tapa nada legible. */
   var hero = document.querySelector(".hero");
 
-  if (hero && opciones.copos && !quieto) {
-    var nieve = crear("div", "hl-deco__copos", hero);
-    var cuantos = 16;
-    /* menos copos en celular */
-    try { if (window.matchMedia("(max-width:640px)").matches) cuantos = 10; } catch (e) {}
+  if (opciones.nieve && !quieto) {
+    var capaNieve = crear("div", "hl-deco__nieve");
+    document.body.appendChild(capaNieve);
+    var cuantos = opciones.copos;
+    try { if (window.matchMedia("(max-width:640px)").matches) cuantos = 18; } catch (e) {}
     for (var j = 0; j < cuantos; j++) {
-      var copo = crear("b", "", nieve);
-      var tam = 3 + Math.random() * 4;
+      var copo = crear("b", "", capaNieve);
+      var tam = 2.5 + Math.random() * 4.5;
       copo.style.left = (Math.random() * 100).toFixed(2) + "%";
       copo.style.setProperty("--tam", tam.toFixed(1) + "px");
-      copo.style.setProperty("--alto", (70 + Math.random() * 40).toFixed(0) + "%");
-      copo.style.animationDuration = (14 + Math.random() * 14).toFixed(1) + "s";
-      copo.style.animationDelay = (-Math.random() * 24).toFixed(1) + "s";
-      copo.style.opacity = (0.25 + Math.random() * 0.45).toFixed(2);
+      copo.style.setProperty("--deriva", (Math.random() * 60 - 30).toFixed(0) + "px");
+      copo.style.animationDuration = (16 + Math.random() * 16).toFixed(1) + "s";
+      copo.style.animationDelay = (-Math.random() * 30).toFixed(1) + "s";
+      copo.style.opacity = (0.22 + Math.random() * 0.42).toFixed(2);
     }
   }
 
   if (hero && opciones.rincon) {
     var rincon = crear("div", "hl-deco__rincon", hero);
-    crear("i", "", rincon);
-    crear("i", "", rincon);
-    crear("i", "", rincon);
+    for (var k = 0; k < 4; k++) crear("i", "", rincon);
   }
 
   /* ══════════ 4. FRANJA DE CIERRE ══════════
      Va después del footer: cierra la página, no se superpone. */
-  if (opciones.cierre) {
-    var pie = document.querySelector("footer.ftr") || document.querySelector("footer");
-    var fin = crear("div", "hl-deco__cierre");
-    var txt = document.createElement("span");
-    txt.textContent = opciones.frase;
-    fin.appendChild(crear("b"));
-    fin.appendChild(txt);
-    fin.appendChild(crear("b"));
-    fin.setAttribute("aria-hidden", "false");
-    if (pie && pie.parentNode) pie.parentNode.insertBefore(fin, pie.nextSibling);
-    else document.body.appendChild(fin);
-  }
+  /* las orlas viven en el CSS; aquí solo se deja la opción de apagarlas */
+  if (!opciones.orlas) root.classList.add("hl-deco--sin-orlas");
 })();
