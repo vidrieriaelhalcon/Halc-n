@@ -1,112 +1,185 @@
 /* ══════════════════════════════════════════════════════════
    VIDRIERÍA EL HALCÓN — Decoración de temporada
-   Todo vive dentro de `html.hl-deco` y usa clases `hl-deco__*`:
-   si este archivo se borra, el sitio queda exactamente igual.
-   Nada de aquí toca tarjetas, fichas, botones ni cotización.
+   
+   REGLA DE ORO: no tapa nada.
+   Cada adorno ocupa su propio espacio dentro del flujo de la página,
+   nunca flota encima de fotos, textos ni botones.
+
+     · Cinta  → banda de 30px arriba del todo (el header se corre hacia abajo)
+     · Copos  → solo en el hero, que ya es una foto con texto oscurecido
+     · Rincón → rama dentro del hero, en la esquina, sin tapar el texto
+     · Pie    → franja de cierre después del footer
+
+   Todo vive dentro de `html.hl-deco` y usa clases `hl-deco__*`.
+   Si se borra este archivo y el .js, el sitio queda idéntico.
    ══════════════════════════════════════════════════════════ */
 
 .hl-deco{
   --hl-rojo:#c0131b;
+  --hl-rojo-2:#8d0d13;
   --hl-oro:#d8bb7d;
-  --hl-verde:#2f6b46;
-  --hl-hueso:#f7f4ee;
+  --hl-oro-2:#b9985a;
+  --hl-verde:#1f4d33;
+  --hl-verde-2:#3a7a55;
+  --hl-nieve:#f2f7f4;
+  --hl-cinta:clamp(24px, 3.2vw, 34px);
 }
 
-/* las capas no bloquean clics ni selección de texto */
-.hl-deco__guirnalda,
-.hl-deco__copos,
-.hl-deco__ramas{
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  z-index:60;               /* encima del contenido, debajo del panel de cotización */
+/* ══════════ 1. CINTA SUPERIOR ══════════
+   No es una capa flotante: empuja el header de verdad, así que
+   nunca tapa el logo ni los botones. */
+.hl-deco__cinta{
+  position:relative;
+  height:var(--hl-cinta);
+  display:block;
+  background:
+    repeating-linear-gradient(115deg,
+      var(--hl-rojo) 0 18px,
+      var(--hl-rojo-2) 18px 26px,
+      var(--hl-rojo) 26px 44px);
+  box-shadow:0 2px 10px -4px rgba(140,12,18,.55);
+  overflow:hidden;
+  z-index:91;
 }
-
-/* ───────────── GUIRNALDA DE FOQUITOS ───────────── */
-.hl-deco__guirnalda{
-  inset:0 0 auto 0;
-  height:26px;
-}
-.hl-deco__guirnalda::before{
+/* el borde inferior en hilo dorado */
+.hl-deco__cinta::after{
   content:"";
-  position:absolute;left:0;right:0;top:0;
-  height:18px;
-  border-bottom:2px solid rgba(47,107,70,.55);
-  border-radius:0 0 50% 50%/0 0 100% 100%;
+  position:absolute;left:0;right:0;bottom:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--hl-oro-2) 18%,var(--hl-oro) 50%,var(--hl-oro-2) 82%,transparent);
+  opacity:.9;
 }
-.hl-deco__guirnalda i{
-  position:absolute;top:12px;
-  width:7px;height:7px;margin-left:-3.5px;border-radius:50%;
+/* los foquitos cuelgan del borde inferior, dentro de la franja */
+.hl-deco__cinta i{
+  position:absolute;bottom:-1px;
+  width:6px;height:6px;margin-left:-3px;
+  border-radius:50%;
   background:var(--hl-oro);
-  box-shadow:0 0 8px 2px rgba(216,187,125,.75);
-  animation:hl-luce 4.2s ease-in-out infinite;
+  box-shadow:0 0 6px 1px rgba(216,187,125,.85);
+  animation:hl-late 4.6s ease-in-out infinite;
 }
-.hl-deco__guirnalda i[data-color="0"]{
-  background:var(--hl-rojo);
-  box-shadow:0 0 8px 2px rgba(192,19,27,.6);
-  animation-duration:3.4s;
-}
-.hl-deco__guirnalda i[data-color="1"]{
-  background:var(--hl-oro);
-  animation-duration:5s;
-}
-.hl-deco__guirnalda i[data-color="2"]{
-  background:#fff6df;
-  box-shadow:0 0 10px 3px rgba(255,246,223,.8);
-  animation-duration:2.8s;
-}
-@keyframes hl-luce{
-  0%,100%{opacity:.35;transform:scale(.85)}
-  50%{opacity:1;transform:scale(1.15)}
+.hl-deco__cinta i[data-color="0"]{background:#ffe9c2;box-shadow:0 0 7px 2px rgba(255,233,194,.9);animation-duration:3.6s}
+.hl-deco__cinta i[data-color="1"]{background:var(--hl-oro);animation-duration:5.4s}
+.hl-deco__cinta i[data-color="2"]{background:#9fd3b0;box-shadow:0 0 7px 2px rgba(159,211,176,.7);animation-duration:4.1s}
+@keyframes hl-late{
+  0%,100%{opacity:.4}
+  50%{opacity:1}
 }
 
-/* ───────────── COPOS DE NIEVE ───────────── */
-.hl-deco__copos{overflow:hidden}
+/* ══════════ 2. COPOS — solo dentro del hero ══════════
+   El hero ya es una foto con velo oscuro y el texto encima tiene
+   sombra propia. Los copos viven en esa zona, sin tocar las fotos
+   de los productos. */
+.hl-deco__copos{
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:1;              /* sobre la foto, debajo del texto del hero */
+}
 .hl-deco__copos b{
-  position:absolute;top:-12px;
+  position:absolute;top:-14px;
+  width:var(--tam,6px);height:var(--tam,6px);
   border-radius:50%;
-  background:#fff;
-  box-shadow:0 0 6px rgba(255,255,255,.55);
+  background:rgba(255,255,255,.92);
+  box-shadow:0 0 5px rgba(255,255,255,.55);
   animation-name:hl-cae;
   animation-timing-function:linear;
   animation-iteration-count:infinite;
   will-change:transform;
 }
 @keyframes hl-cae{
-  0%{transform:translate3d(0,-10px,0) rotate(0)}
-  100%{transform:translate3d(28px,105vh,0) rotate(180deg)}
+  0%{transform:translate3d(0,-20px,0)}
+  100%{transform:translate3d(22px,var(--alto,60vh),0)}
 }
 
-/* ───────────── RAMAS EN LAS ESQUINAS ───────────── */
-.hl-deco__rama{
-  position:absolute;top:0;
-  width:clamp(90px,13vw,190px);height:clamp(90px,13vw,190px);
-  opacity:.92;
+/* el contenido del hero siempre por delante de los copos */
+.hl-deco .hero .wrap{position:relative;z-index:2}
+
+/* ══════════ 3. RAMA EN EL RINCÓN DEL HERO ══════════
+   Va pegada a la esquina inferior derecha del hero (la zona más
+   vacía, bajo el teléfono), con un degradado suave: no hay nada
+   que tapar ahí. */
+.hl-deco__rincon{
+  position:absolute;
+  right:0;bottom:0;
+  width:clamp(120px,17vw,260px);
+  height:clamp(120px,17vw,260px);
+  pointer-events:none;
+  z-index:1;
+  opacity:.9;
   background:
-    radial-gradient(circle at 22% 22%, var(--hl-verde) 0 30%, transparent 31%),
-    radial-gradient(circle at 46% 12%, #3d8358 0 24%, transparent 25%),
-    radial-gradient(circle at 16% 48%, #3d8358 0 26%, transparent 27%),
-    radial-gradient(circle at 38% 36%, var(--hl-verde) 0 22%, transparent 23%),
-    radial-gradient(circle at 30% 60%, #245437 0 20%, transparent 21%);
-  filter:drop-shadow(0 3px 6px rgba(20,18,14,.18));
+    radial-gradient(ellipse 62% 44% at 78% 88%, var(--hl-verde-2) 0%, transparent 62%),
+    radial-gradient(ellipse 50% 36% at 92% 70%, var(--hl-verde) 0%, transparent 60%),
+    radial-gradient(ellipse 44% 30% at 60% 96%, var(--hl-verde) 0%, transparent 62%);
+  filter:blur(.3px) drop-shadow(0 6px 18px rgba(10,9,8,.35));
 }
-.hl-deco__rama--izq{left:0;transform:scaleX(-1)}
-.hl-deco__rama--der{right:0}
+/* tres esferas doradas, como adornos */
+.hl-deco__rincon i{
+  position:absolute;
+  border-radius:50%;
+  background:radial-gradient(circle at 32% 28%, #f4e3b8, var(--hl-oro-2) 62%, #8a6f3c 100%);
+  box-shadow:0 2px 6px rgba(10,9,8,.4), inset 0 -2px 4px rgba(0,0,0,.25);
+}
+.hl-deco__rincon i:nth-child(1){width:9px;height:9px;right:34%;bottom:26%}
+.hl-deco__rincon i:nth-child(2){width:7px;height:7px;right:20%;bottom:38%}
+.hl-deco__rincon i:nth-child(3){width:6px;height:6px;right:46%;bottom:16%}
 
-/* ───────────── VARIANTES ───────────── */
-/* "luces": solo la guirnalda, sin copos ni ramas */
+/* ══════════ 4. FRANJA DE CIERRE, DESPUÉS DEL PIE ══════════
+   Cierra la página por abajo. No se superpone a nada. */
+.hl-deco__cierre{
+  display:flex;align-items:center;justify-content:center;gap:14px;
+  padding:16px 18px;
+  background:linear-gradient(180deg, #14110f, #0a0908);
+  border-top:1px solid rgba(216,187,125,.22);
+  font-family:"Outfit",sans-serif;
+  font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;
+  color:rgba(247,244,238,.62);
+  text-align:center;
+}
+.hl-deco__cierre span{white-space:nowrap}
+.hl-deco__cierre::before,
+.hl-deco__cierre::after{
+  content:"";
+  width:clamp(24px,7vw,90px);height:1px;
+  background:linear-gradient(90deg,transparent,var(--hl-oro-2),transparent);
+}
+/* una estrella dibujada con CSS, sin imágenes */
+.hl-deco__cierre b{
+  width:12px;height:12px;flex:0 0 12px;
+  background:var(--hl-oro);
+  clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+  animation:hl-brilla 3.4s ease-in-out infinite;
+}
+@keyframes hl-brilla{
+  0%,100%{opacity:.55;transform:scale(.9)}
+  50%{opacity:1;transform:scale(1.12)}
+}
+
+/* ══════════ VARIANTES ══════════ */
+/* "luces": cinta y cierre, sin copos ni rama */
 .hl-deco--luces .hl-deco__copos,
-.hl-deco--luces .hl-deco__ramas{display:none}
+.hl-deco--luces .hl-deco__rincon{display:none}
 
-/* "nieve": copos y ramas, sin guirnalda */
-.hl-deco--nieve .hl-deco__guirnalda{display:none}
+/* "nieve": copos, rama y cierre; sin cinta roja */
+.hl-deco--nieve .hl-deco__cinta{display:none}
+.hl-deco--nieve .hl-deco__cierre{
+  background:linear-gradient(180deg,#101a15,#080c0a);
+  border-top-color:rgba(159,211,176,.24);
+}
 
-/* ───────────── RESPETO AL MOVIMIENTO ───────────── */
-.hl-deco--quieto .hl-deco__guirnalda i{animation:none;opacity:.9}
+/* ══════════ ACCESIBILIDAD ══════════ */
+/* si el sistema pide menos movimiento, todo queda quieto */
 .hl-deco--quieto .hl-deco__copos{display:none}
+.hl-deco--quieto .hl-deco__cinta i,
+.hl-deco--quieto .hl-deco__cierre b{animation:none;opacity:.9}
 
-/* en pantallas angostas las ramas estorban menos pequeñas */
-@media (max-width:560px){
-  .hl-deco__rama{width:76px;height:76px}
-  .hl-deco__guirnalda i{width:6px;height:6px}
+/* ══════════ PANTALLAS ANGOSTAS ══════════ */
+@media (max-width:640px){
+  /* en celular los adornos se achican: el espacio es del producto */
+  .hl-deco__rincon{width:96px;height:96px}
+  .hl-deco__cierre{font-size:.66rem;letter-spacing:.1em;padding:14px}
+  .hl-deco__cierre::before,
+  .hl-deco__cierre::after{display:none}
+  /* menos copos y más pequeños */
+  .hl-deco__copos b:nth-child(n+11){display:none}
 }
