@@ -127,12 +127,11 @@ window.Halcon = (function () {
   /* Enlace público de la ficha: al pegarlo en WhatsApp se muestra la foto
      del producto junto al mensaje. */
   function shareUrl(p) {
-    try {
-      var base = window.location.href.replace(/[^\/]*$/, "");
-      return new URL("producto.html?p=" + encodeURIComponent(p.id), base).href;
-    } catch (e) {
-      return "producto.html?p=" + encodeURIComponent(p.id);
-    }
+    /* Las redes sociales no ejecutan JavaScript: solo leen las etiquetas que
+       ya vienen escritas en el HTML. Por eso se comparte la página estática
+       p/<id>/, que trae la foto del producto en og:image. */
+    var SITE = "https://vidrieriaelhalcon.github.io/Halc-n/";
+    return SITE + "p/" + encodeURIComponent(p.id) + "/";
   }
 
   function singleMessage(p) {

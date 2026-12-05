@@ -12,11 +12,16 @@
 
   /* ── resolver producto ── */
   /* acepta /productos/<id>, producto.html?p=<id> y ?p=<id> */
+  /* páginas estáticas generadas en p/<id>/ : el producto viene fijado */
   var params = new URLSearchParams(window.location.search);
-  var id = params.get("p");
+  var id = window.__PRODUCTO_FIJO__ || params.get("p");
   if (!id) {
     var m = window.location.pathname.match(/\/productos\/([^\/]+)\/?$/);
     if (m) id = decodeURIComponent(m[1]);
+    if (!id) {
+      m = window.location.pathname.match(/\/p\/([^\/]+)\/?$/);
+      if (m) id = decodeURIComponent(m[1]);
+    }
   }
   var prod = id ? H.product(id) : null;
 
