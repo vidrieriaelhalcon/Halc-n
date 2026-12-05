@@ -128,6 +128,7 @@
     if (empty) {
       if (listaPortafolio.length) {
         empty.classList.add("hidden");
+        empty.hidden = true;
       } else {
         var soloTaller = catSoloSurtido(activeCat);
         var msg = empty.querySelector("[data-empty-msg]");
@@ -139,14 +140,13 @@
         var bajar = empty.querySelector("[data-empty-gosurtido]");
         if (bajar) bajar.classList.toggle("hidden", !listaSurtido.length || !soloTaller);
         empty.classList.remove("hidden");
+        empty.hidden = false;
       }
     }
 
     if (gridSurtido) {
       gridSurtido.innerHTML = listaSurtido.map(tarjeta).join("");
       UI.$$("[data-pick]", gridSurtido).forEach(function (btn) { UI.bindPick(btn); });
-      var secSurtido = $(".sec-surtido-wrap");
-      if (secSurtido) secSurtido.style.display = listaSurtido.length ? "" : "none";
     }
 
     UI.$$("[data-pick]", grid).forEach(function (btn) {
