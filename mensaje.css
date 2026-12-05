@@ -1,0 +1,124 @@
+/* ══════════════════════════════════════════════════════════
+   VIDRIERÍA EL HALCÓN — Tarjeta de felicitación de temporada
+   Se borra junto con mensaje.js: nada fuera de estos dos archivos
+   menciona las clases `hl-mensaje`.
+   ══════════════════════════════════════════════════════════ */
+
+.hl-mensaje{
+  position:relative;
+  margin:0 auto;
+  max-width:640px;
+  padding:26px 30px 24px;
+  border-radius:var(--r-md, 16px);
+  background:
+    linear-gradient(160deg, rgba(255,253,250,.97), rgba(247,244,238,.97));
+  border:1px solid rgba(185,152,90,.42);
+  box-shadow:
+    0 24px 60px -28px rgba(10,9,8,.55),
+    inset 0 0 0 1px rgba(255,255,255,.6);
+  color:var(--tx, #161513);
+  text-align:center;
+  overflow:hidden;
+  animation:hl-msg-entra .7s cubic-bezier(.16,1,.3,1);
+}
+/* filo dorado arriba, como el resto de la decoración */
+.hl-mensaje::before{
+  content:"";
+  position:absolute;
+  inset:0 0 auto 0;
+  height:3px;
+  background:linear-gradient(90deg,
+    transparent, var(--gold-2, #d8bb7d) 20%,
+    #fff6df 50%, var(--gold-2, #d8bb7d) 80%, transparent);
+  filter:drop-shadow(0 0 6px rgba(216,187,125,.7));
+}
+@keyframes hl-msg-entra{
+  from{opacity:0;transform:translateY(14px)}
+  to{opacity:1;transform:none}
+}
+.hl-mensaje.is-cerrado{
+  opacity:0;
+  transform:translateY(8px);
+  transition:opacity .35s ease, transform .35s ease;
+}
+
+/* la estrella dibujada, discreta arriba del título */
+.hl-mensaje__estrella{
+  display:block;
+  width:22px;height:22px;
+  margin:0 auto 10px;
+  background:var(--gold-2, #d8bb7d);
+  clip-path:polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%,
+                    50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  filter:drop-shadow(0 2px 4px rgba(140,12,18,.28));
+}
+
+.hl-mensaje__titulo{
+  margin:0 0 10px;
+  font-size:clamp(20px,2.3vw,25px);
+  letter-spacing:.01em;
+  color:var(--red, #c0131b);
+}
+.hl-mensaje__texto{
+  margin:0 0 12px;
+  font-size:15px;
+  line-height:1.62;
+  color:var(--tx-2, #5c574f);
+}
+.hl-mensaje__cierre{
+  margin:0 0 10px;
+  font-size:14px;
+  line-height:1.55;
+  color:var(--tx, #161513);
+  font-weight:600;
+}
+.hl-mensaje__firma{
+  margin:0;
+  font-size:12.5px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--gold-2, #d8bb7d);
+}
+
+.hl-mensaje__cerrar{
+  position:absolute;
+  top:10px;right:12px;
+  width:30px;height:30px;
+  display:grid;place-items:center;
+  border:0;border-radius:50%;
+  background:rgba(20,18,14,.06);
+  color:var(--tx-2, #5c574f);
+  font-size:19px;line-height:1;
+  cursor:pointer;
+  transition:background .25s ease, color .25s ease;
+}
+.hl-mensaje__cerrar:hover{
+  background:rgba(192,19,27,.12);
+  color:var(--red, #c0131b);
+}
+
+/* en el hero queda debajo del contenido, con aire */
+.hl-mensaje-on .hero .hl-mensaje{
+  position:relative;
+  z-index:2;
+  margin:36px auto 0;
+}
+/* en la ficha, al final, sin apretar el pie */
+.hl-mensaje-on main > .hl-mensaje{
+  margin:40px auto 0;
+}
+
+@media (max-width:640px){
+  .hl-mensaje{
+    margin:auto 16px 0;
+    padding:22px 18px 20px;
+    border-radius:14px;
+  }
+  .hl-mensaje__texto{font-size:14px}
+  .hl-mensaje__cerrar{top:8px;right:8px;width:28px;height:28px}
+}
+
+/* si el cliente pidió menos movimiento */
+@media (prefers-reduced-motion:reduce){
+  .hl-mensaje{animation:none}
+}

@@ -499,6 +499,10 @@ p{margin:0}
 .ftr__col a,.ftr__col span{font-size:.845rem;color:rgba(247,244,238,.62);transition:color .2s;line-height:1.6}
 .ftr__col a:hover{color:#fff}
 .ftr__col--note p{font-size:.83rem;line-height:1.65;margin-bottom:4px}
+/* dirección del local: se lee igual que el resto del pie */
+.ftr__dir{display:flex;flex-direction:column;gap:6px;font-style:normal}
+.ftr__dir a{line-height:1.55}
+.ftr__dir span{font-size:.8rem;color:rgba(247,244,238,.46)}
 .ftr__col--note .btn{margin-top:10px;align-self:flex-start}
 .ftr__base{
   display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;

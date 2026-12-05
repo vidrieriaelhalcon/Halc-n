@@ -95,13 +95,13 @@ window.EL_HALCON_DATA = {
       categoryLabel: "Ventanas",
       badge: "Aislamiento Térmico y Acústico",
       cover: "assets/ventana-pvc.jpg",
-      shortDesc: "Ventanas corredizas de perfiles multicámara, libres de corrosión, que reducen el ruido exterior y mantienen tus espacios frescos.",
+      shortDesc: "Ventanas corredizas de perfiles multicámara, con alta resistencia a la corrosión, que reducen el ruido exterior y mantienen tus espacios frescos.",
       details:
-        "Las ventanas de PVC son corredizas y ofrecen un aislamiento superior frente al calor, frío y ruido urbano. Sus uniones garantizan hermeticidad y una larga vida útil sin oxidarse ni deformarse.",
+        "Las ventanas de PVC son corredizas y ofrecen un aislamiento superior frente al calor, frío y ruido urbano. Sus uniones están pensadas para mantener el cierre hermético y una larga vida útil, con alta resistencia a la corrosión y a la deformación.",
       highlights: [
         { title: "Multicámara", text: "Perfiles con refuerzo interno que frenan el calor." },
         { title: "Silencio real", text: "Reduce el ruido de calle y vecindario." },
-        { title: "Cero corrosión", text: "No se oxida ni requiere pintura." }
+        { title: "Alta resistencia", text: "No requiere pintura y resiste la corrosión." }
       ],
       extra: [
         { src: "assets/ventana-pvc-2.jpg", caption: "Línea blanca con divisiones de cuatro paños" },
@@ -111,7 +111,7 @@ window.EL_HALCON_DATA = {
         "Perfiles multicámara con refuerzo interno",
         "Excelente aislamiento acústico y térmico",
         "Compatible con vidrio simple, doble o de seguridad",
-        "Libre de corrosión y de mínimo mantenimiento"
+        "Alta resistencia a la corrosión y de mínimo mantenimiento"
       ],
       finishes: ["Blanco", "Negro", "Color madera"],
       applications: ["Recámaras", "Oficinas", "Zonas ruidosas", "Clima cálido"]
@@ -123,7 +123,7 @@ window.EL_HALCON_DATA = {
       categoryLabel: "Ventanas",
       badge: "Alta Hermeticidad",
       cover: "assets/ventana-europeo.jpg",
-      shortDesc: "Ventanas corredizas de líneas modernas, cierre firme y opción de cedazo integrado para máxima comodidad y seguridad.",
+      shortDesc: "Ventanas corredizas de líneas modernas, cierre firme y opción de cedazo integrado para mayor comodidad y seguridad.",
       details:
         "Inspiradas en la carpintería arquitectónica europea, destacan por sus perfiles robustos, estética limpia, desplazamiento corredizo suave y cierres seguros contra filtraciones.",
       highlights: [
@@ -155,7 +155,7 @@ window.EL_HALCON_DATA = {
       highlights: [
         { title: "Aire a tu medida", text: "Gira las paletas y regula la entrada de aire." },
         { title: "Privacidad", text: "Vidrio bronce o polarizado que filtra la vista." },
-        { title: "Ideal en húmedos", text: "Perfecta para baños y cocinas." }
+        { title: "Ideal en húmedos", text: "Funciona muy bien en baños y cocinas." }
       ],
       extra: [
         { src: "assets/ventana-solaire-2.jpg", caption: "Paletas de vidrio vistas de cerca" }
@@ -422,7 +422,7 @@ window.EL_HALCON_DATA = {
       ],
       shortDesc: "Rollo de felpa para el sello de ventanas y puertas corredizas. Disponible por mayor para nuestros amigos ventaneros y para todo el que la necesite en su proyecto.",
       details:
-        "Tenemos felpa disponible para nuestros amigos ventaneros y demás personas que la necesiten en sus proyectos. Se vende por rollo o por lote, para talleres de aluminio, vidrierías, instaladores y trabajos propios. Es la cinta que va en el marco de la ventana corrediza para que cierre parejo, no entre polvo ni agua y la hoja deslice sin ruido.",
+        "Tenemos felpa disponible para nuestros amigos ventaneros y demás personas que la necesiten en sus proyectos. Se vende por rollo o por lote, para talleres de aluminio, vidrierías, instaladores y trabajos propios. Es la cinta que va en el marco de la ventana corrediza para que cierre parejo, ayude a que no entre polvo ni agua y la hoja deslice con menos ruido.",
       highlights: [
         { title: "Para ventaneros", text: "El mismo material que usamos en el taller, disponible para su negocio." },
         { title: "Por rollo o por lote", text: "Compra la cantidad exacta que necesita su proyecto." },
@@ -430,7 +430,7 @@ window.EL_HALCON_DATA = {
       ],
       specs: [
         "Felpa para marcos de ventanas y puertas corredizas",
-        "Sella contra polvo, agua y ruido",
+        "Ayuda a sellar contra polvo, agua y ruido",
         "Venta por rollo, por lote o para proyectos completos",
         "Disponible para ventaneros, vidrierías e instaladores"
       ],
