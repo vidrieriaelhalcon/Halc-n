@@ -45,7 +45,7 @@ window.EL_HALCON_DATA = {
       id: "felpa",
       name: "Felpa y accesorios",
       tagline: "Para ventaneros y proyectos",
-      blurb: "Rollo de felpa para el sello de ventanas y puertas corredizas. Disponible por mayor para talleres, vidrierías e instaladores.",
+      blurb: "Felpa para el sello de ventanas corredizas y baquelitas negras o blancas para las ventanas francesas. Disponible por mayor para talleres, vidrierías e instaladores.",
       image: "assets/felpa-1.jpg"
     },
     {
@@ -77,7 +77,7 @@ window.EL_HALCON_DATA = {
       title: "Surtimiento a su taller",
       lede: "Material que tenemos en existencia para vidrierías, ventaneros e instaladores. Se vende suelto, sin pedido mínimo: llega, lo escoge y se lo lleva.",
       /* primero el aluminio y la felpa, después lo que se agregue */
-      lineas: ["aluminio-mayor-menor", "felpa"]
+      lineas: ["aluminio-mayor-menor", "baquelitas", "felpa"]
     }
   ],
 
@@ -140,32 +140,28 @@ window.EL_HALCON_DATA = {
       applications: ["Recámaras", "Oficinas", "Zonas ruidosas", "Clima cálido"]
     },
     {
-      /* llegó del taller: la ventana embisagrada y sus baquelitas.
-         La foto estaba antes en la ficha de Ventanas PVC: se movió aquí,
-         que es donde corresponde. */
+      /* la foto que estaba guardada en la ficha de Ventanas PVC es esta:
+         la ventana embisagrada del taller. Tiene su tarjeta propia. */
       id: "ventana-embisagrada",
       name: "Ventana Embisagrada",
       category: "ventanas",
       categoryLabel: "Ventanas",
       badge: "Abre hacia afuera",
       cover: "assets/ventana-embisagrada.jpg",
-      extra: [
-        { src: "assets/baquelita-negra.jpg", caption: "Baquelita negra para ventanas francesas" },
-        { src: "assets/baquelita-blanca.jpg", caption: "Baquelita blanca para ventanas francesas" }
-      ],
-      shortDesc: "Ventana de dos hojas que abren hacia afuera, con baquelitas negras o blancas para las ventanas francesas.",
+      shortDesc: "Ventana de dos hojas que abren hacia afuera, con bisagras a la vista y cierre central.",
       details:
-        "Ventana embisagrada de dos hojas abatibles, con bisagras a la vista y cierre central. La fabricamos a la medida de su vano, en perfilería de aluminio. Las baquelitas van en la misma tarjeta: son los mangos y remates que se montan en las ventanas francesas, y se piden en negro o en blanco según el color del perfil.",
+        "Ventana embisagrada de dos hojas abatibles, con bisagras a la vista y cierre central. La fabricamos a la medida de su vano, en perfilería de aluminio o PVC, con el vidrio que pida el proyecto.",
       highlights: [
         { title: "Dos hojas abatibles", text: "Abren hacia afuera y dejan el vano libre." },
-        { title: "Baquelita negra o blanca", text: "Para las ventanas francesas, a juego con el perfil." },
-        { title: "A la medida", text: "Perfilería de aluminio cortada para su espacio." }
+        { title: "Bisagras a la vista", text: "Herraje firme, fácil de ajustar con el tiempo." },
+        { title: "A la medida", text: "Perfilería cortada para su espacio exacto." }
       ],
+      extra: [],
       specs: [
         "Dos hojas abatibles con bisagras a la vista",
-        "Baquelitas negras o blancas para ventanas francesas",
-        "Perfilería de aluminio a la medida del vano",
-        "Cierre central y sellado perimetral"
+        "Perfilería de aluminio o PVC a la medida del vano",
+        "Cierre central y sellado perimetral",
+        "Vidrio claro, bronce, gris o templado"
       ],
       finishes: ["Blanco", "Negro", "Natural"],
       applications: ["Fachadas", "Salas", "Recámaras", "Terrazas"]
@@ -273,6 +269,32 @@ window.EL_HALCON_DATA = {
       ],
       finishes: ["Negro", "Blanco"],
       applications: ["Terrazas", "Oficinas", "Divisiones", "Balcones"]
+    },
+    {
+      /* la puerta de cuadrícula, con su propia tarjeta y su foto */
+      id: "puerta-embisagrada-cuadricula",
+      name: "Puerta Embisagrada de Cuadrícula",
+      category: "puertas",
+      categoryLabel: "Puertas",
+      badge: "Cuadrícula Clásica",
+      cover: "assets/puerta-cuadricula-clasica.jpg",
+      shortDesc: "Puerta de una hoja con divisiones en cuadrícula y vidrio claro, para patios, terrazas y accesos interiores.",
+      details:
+        "Puerta embisagrada de una hoja con divisiones en cuadrícula que dan carácter clásico y refuerzan el vidrio. Se fabrica a la medida, con perfil blanco, negro o natural, y chapa de seguridad.",
+      highlights: [
+        { title: "Cuadrícula clásica", text: "Divisiones que dan estilo y refuerzan el vidrio." },
+        { title: "Una hoja", text: "Apertura amplia para patios y terrazas." },
+        { title: "Chapa de seguridad", text: "Cierre firme y sellado perimetral limpio." }
+      ],
+      extra: [],
+      specs: [
+        "Hoja única con divisiones en cuadrícula",
+        "Bisagras reforzadas para uso diario",
+        "Chapa de seguridad y sellado perimetral",
+        "Perfil blanco, negro o natural a la medida"
+      ],
+      finishes: ["Blanco", "Negro", "Natural"],
+      applications: ["Patios", "Terrazas", "Cocinas", "Divisiones"]
     },
     {
       id: "puerta-embisagrada-vidrio-hielo",
@@ -462,6 +484,35 @@ window.EL_HALCON_DATA = {
       applications: ["Accesos", "Portones", "Bodegas", "Exteriores"]
     },
 
+    {
+      /* las baquelitas: van en su propia tarjeta, y esa tarjeta va
+         ARRIBA de la felpa dentro de la sección de surtimiento */
+      id: "baquelitas",
+      name: "Baquelitas para Ventana Francesa",
+      category: "felpa",
+      categoryLabel: "Felpa y accesorios",
+      badge: "Negra o blanca",
+      cover: "assets/baquelita-negra.jpg",
+      extra: [
+        { src: "assets/baquelita-blanca.jpg", caption: "Baquelita blanca para ventanas francesas" }
+      ],
+      shortDesc: "Baquelitas en negro o blanco para las ventanas francesas: el remate y el mango que se montan en el perfil.",
+      details:
+        "Tenemos baquelitas disponibles en negro y en blanco para nuestras ventanas francesas. Es la pieza que remata el perfil y sirve de mango para abrir la hoja; se pide del color que combine con el aluminio. Se vende suelta, por unidad o por lote, para talleres y para quien esté armando su ventana.",
+      highlights: [
+        { title: "Negra o blanca", text: "Para combinar con el color del perfil." },
+        { title: "Para ventanas francesas", text: "La medida que ya usamos en el taller." },
+        { title: "Suelta o por lote", text: "La cantidad que necesite, sin pedido mínimo." }
+      ],
+      specs: [
+        "Baquelita negra y blanca en existencia",
+        "Para ventanas francesas",
+        "Se vende por unidad, por juego o por lote",
+        "Disponible para talleres y proyectos propios"
+      ],
+      finishes: ["Negro", "Blanco"],
+      applications: ["Ventanas francesas", "Talleres de aluminio", "Vidrierías", "Reparaciones"]
+    },
     {
       id: "aluminio-mayor-menor",
       name: "Aluminio por Mayor y Menor",
