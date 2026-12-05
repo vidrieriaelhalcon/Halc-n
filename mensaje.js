@@ -19,7 +19,9 @@
 
   var opciones = {
     enabled: true,          // ← false y desaparece
-    dias: 30,               // cuántos días se muestra desde el 1 de diciembre
+    /* aparece UNA sola vez por persona: si la cierra, no vuelve nunca.
+       (antes volvía en cada sesión, y eso era lo molesto) */
+    unaVez: true,
     /* el mismo apagador que la decoración: ?tema=ninguno lo quita todo */
     respetarTema: true
   };
@@ -30,8 +32,7 @@
       "Gracias por un año más. A los clientes que nos abrieron la puerta de su casa " +
       "y a los vidrieros y colegas del rubro con quienes compartimos taller: " +
       "que tengan una Navidad tranquila y un año nuevo con trabajo y salud.",
-    firma: "Vidriería El Halcón · desde 1999",
-    cierre: "Cerramos del 24 al 26 de diciembre y el 31. Volvemos el 2 de enero."
+    firma: "Vidriería El Halcón · desde 1999"
   };
 
   /* ── apagadores ── */
@@ -47,9 +48,10 @@
 
   if (!opciones.enabled) return;
 
-  /* no repetir la tarjeta si el cliente ya la cerró */
+  /* no repetir la tarjeta si el cliente ya la cerró, ni esta visita ni
+     las siguientes: se guarda en el navegador del cliente, no en un servidor */
   try {
-    if (sessionStorage.getItem("halcon.mensaje.cerrado") === "1") return;
+    if (localStorage.getItem("halcon.mensaje.visto") === "1") return;
   } catch (e) {}
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -74,18 +76,17 @@
   h.textContent = texto.titulo;
   var p = crear("p", "hl-mensaje__texto", cuerpo);
   p.textContent = texto.parrafo;
-  var c = crear("p", "hl-mensaje__cierre", cuerpo);
-  c.textContent = texto.cierre;
   var f = crear("p", "hl-mensaje__firma", cuerpo);
   f.textContent = texto.firma;
 
   var cerrar = crear("button", "hl-mensaje__cerrar", caja);
   cerrar.type = "button";
   cerrar.setAttribute("aria-label", "Cerrar el mensaje");
-  cerrar.innerHTML = "&times;";
+  cerrar.title = "Cerrar";
+  cerrar.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   cerrar.addEventListener("click", function () {
     caja.classList.add("is-cerrado");
-    try { sessionStorage.setItem("halcon.mensaje.cerrado", "1"); } catch (e) {}
+    try { localStorage.setItem("halcon.mensaje.visto", "1"); } catch (e) {}
     setTimeout(function () { if (caja.parentNode) caja.parentNode.removeChild(caja); }, 400);
   });
 
