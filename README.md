@@ -31,7 +31,21 @@ Genera una página estática por producto en `p/<id>/`.
 
 - **La web completa** → `compartir-halcon.jpg` (la foto del local con el logo)
 - **Un producto** → `p/<id>/` con la foto de su tarjeta
-- **El mensaje de WhatsApp** incluye el enlace de la ficha, así que llega con la foto del producto
+- **Una foto concreta de la galería** → `p/<id>/<foto>/`, una página por foto
+- **El mensaje de WhatsApp** incluye el enlace de la ficha, así que llega con la foto
+  que el cliente estaba viendo. Si cambió de foto en la galería, el enlace se
+  comparte como `p/<id>/?f=<foto>` y las redes muestran esa foto.
+
+## Reglas del contenido
+
+- Solo se usan fotografías del negocio. **No se usan imágenes generadas por IA.**
+- **Cuidado con la foto del local:** el letrero de la fachada anuncia servicios que
+  ya no se venden (*"selocia - cielo falso"*). Por eso el hero usa `hero-local.jpg`,
+  que es un recorte de esa misma foto donde el letrero no se ve. No volver a poner
+  `local-halcon.jpg` en el hero.
+- `aluminio-mayor-menor` está marcado con `photoPending: true`: muestra un recuadro
+  con el nombre en lugar de foto hasta que llegue una foto de perfiles. Al recibirla,
+  se pone en `cover` y se quita la marca.
 
 ### Si la vista previa no se actualiza
 

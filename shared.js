@@ -175,7 +175,7 @@ window.UI = (function () {
           '</select>'
         : "";
       return '<div class="qi" data-id="' + esc(p.id) + '">' +
-        '<img class="qi__img" src="' + esc(p.cover || p.image) + '" alt="" />' +
+        '<img class="qi__img" src="' + esc(it.photo || p.cover || p.image) + '" alt="" />' +
         '<div class="qi__main">' +
           '<p class="qi__name">' + esc(p.name) + '</p>' +
           (sel ? '<div class="qi__opts">' + sel + '</div>' : "") +

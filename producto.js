@@ -37,6 +37,8 @@
 
   var coll = H.collection(prod.category);
   var gallery = H.galleryOf(prod);
+  /* producto que todavía espera su fotografía (aún no hay imagen que mostrar) */
+  var sinFoto = gallery.length === 0;
 
   document.title = prod.name + " | Vidriería El Halcón";
 
@@ -45,7 +47,7 @@
     var og = [
       ["og:title", prod.name + " — Vidriería El Halcón"],
       ["og:description", prod.shortDesc],
-      ["og:image", new URL(prod.cover || prod.image, window.location.href).href],
+      ["og:image", new URL(prod.cover || prod.image || "assets/compartir-halcon.jpg", window.location.href).href],
       ["og:type", "product"]
     ];
     og.forEach(function (pair) {
@@ -74,8 +76,10 @@
   wrap$("pdpHero").innerHTML =
     '<div class="pdp__hero">' +
       '<div class="pdp__stage">' +
-        '<div class="pdp__main">' +
-          '<img id="mainImg" src="' + esc(gallery[0].src) + '" alt="' + esc(prod.name) + '" />' +
+        '<div class="pdp__main' + (sinFoto ? " pdp__main--sinfoto" : "") + '">' +
+          (sinFoto
+            ? '<div class="pdp__noimg"><b>' + esc(prod.name) + '</b><small>Foto en camino</small></div>'
+            : '<img id="mainImg" src="' + esc(gallery[0].src) + '" alt="' + esc(prod.name) + '" />') +
           '<button class="pdp__zoom" id="zoomBtn" type="button" aria-label="Ampliar imagen">' +
             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>' +
           '</button>' +
@@ -130,9 +134,19 @@
   var mainImg = $("#mainImg"), thumbs = $("#thumbs");
   var current = 0;
 
+  /* la foto que el cliente está viendo es la que se comparte al cotizar */
+  function syncPhoto() {
+    var g = gallery[current];
+    if (!g) return;
+    if (H.setPhoto(prod.id, g.src) && pdpWa) {
+      pdpWa.href = H.waUrl(H.singleMessage(prod));
+    }
+  }
+
   function show(i) {
     current = i;
     var g = gallery[i];
+    syncPhoto();
     mainImg.style.opacity = "0";
     setTimeout(function () {
       mainImg.src = g.src;
@@ -172,6 +186,16 @@
   }
 
   /* ── WhatsApp de este producto ── */
+  /* Si el enlace trae ?f=<foto> (se compartió esa foto), se abre en ella. */
+  var fParam = params.get("f");
+  if (fParam) {
+    var k = gallery.findIndex(function (g) {
+      return g.src.split("/").pop().replace(/\.\w+$/, "") === fParam;
+    });
+    if (k > 0) show(k);
+  }
+  syncPhoto();
+
   var pdpWa = $("#pdpWa");
   if (pdpWa) {
     pdpWa.href = H.waUrl(H.singleMessage(prod));
@@ -185,6 +209,10 @@
     UI.bindPick(pickBtn, function (added) {
       var lbl = pickBtn.querySelector("[data-pick-label]");
       if (lbl) lbl.textContent = added ? "En tu cotización" : "Agregar a mi cotización";
+      if (added) {
+        var g = gallery[current];
+        if (g) { H.setPhoto(prod.id, g.src); pdpWa.href = H.waUrl(H.singleMessage(prod)); }
+      }
     });
     document.addEventListener("halcon:picks", function () {
       var lbl = pickBtn.querySelector("[data-pick-label]");

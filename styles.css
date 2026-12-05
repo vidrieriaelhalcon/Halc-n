@@ -342,6 +342,20 @@ p{margin:0}
   opacity:0;transition:opacity .35s
 }
 .card:hover .card__shot::after{opacity:1}
+/* tarjeta que todavía espera su fotografía */
+.card__noimg{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:6px;padding:22px;text-align:center;
+  background:linear-gradient(135deg,var(--ink-2),var(--ink-3));color:var(--gold-2)
+}
+.card__noimg b{
+  font-family:"Fraunces",serif;font-weight:500;font-size:clamp(.95rem,1.4vw,1.15rem);
+  color:var(--paper);line-height:1.25
+}
+.card__noimg small{
+  font-family:"Outfit",sans-serif;font-size:.68rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--gold)
+}
 .card__count{
   position:absolute;top:12px;right:12px;z-index:2;
   display:inline-flex;align-items:center;gap:5px;
@@ -654,6 +668,20 @@ p{margin:0}
   position:relative;width:fit-content;max-width:100%;
   margin-inline:auto;border-radius:var(--r-md);overflow:hidden;
   box-shadow:0 14px 40px -22px rgba(20,18,14,.45)
+}
+.pdp__main--sinfoto{width:100%;min-height:clamp(240px,44vh,420px)}
+.pdp__noimg{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  min-height:clamp(240px,44vh,420px);padding:30px;text-align:center;
+  background:linear-gradient(135deg,var(--ink-2),var(--ink-3))
+}
+.pdp__noimg b{
+  font-family:"Fraunces",serif;font-weight:500;font-size:clamp(1.1rem,2vw,1.6rem);
+  color:var(--paper);line-height:1.25
+}
+.pdp__noimg small{
+  font-family:"Outfit",sans-serif;font-size:.7rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--gold)
 }
 .pdp__main img{
   display:block;width:auto;height:auto;max-width:100%;
