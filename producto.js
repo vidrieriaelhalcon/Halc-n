@@ -38,6 +38,12 @@
 
   var coll = H.collection(prod.category);
   var gallery = H.galleryOf(prod);
+
+  /* ¿es material de surtimiento para talleres? (lo define data.js → grupos) */
+  function esSurtimiento() {
+    var g = H.project && H.project("surtimiento");
+    return !!(g && g.lineas && g.lineas.indexOf(prod.id) !== -1);
+  }
   /* producto que todavía espera su fotografía (aún no hay imagen que mostrar) */
   var sinFoto = gallery.length === 0;
 
@@ -100,6 +106,10 @@
         '<h1 class="pdp__title">' + esc(prod.name) + '</h1>' +
         '<p class="pdp__desc">' + esc(prod.details) + '</p>' +
 
+        (esSurtimiento()
+          ? '<p class="pdp__surtido"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-6 9 6v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21V12h6v9"/></svg>' +
+            'Material de surtimiento para talleres: se vende suelto, sin pedido mínimo.</p>'
+          : "") +
         '<div class="pdp__meta">' +
           (prod.finishes && prod.finishes.length
             ? '<div class="pdp__meta-row"><span class="pdp__meta-label">Acabados disponibles</span>' +

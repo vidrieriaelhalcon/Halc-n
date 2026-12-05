@@ -270,6 +270,8 @@ p{margin:0}
 .section{padding-block:clamp(56px,8vw,110px)}
 .section--stone{background:var(--bone-2)}
 .section--dark{background:var(--ink);color:var(--paper)}
+/* banda clara para separar el surtimiento del catálogo */
+.section--bone{background:var(--bone);border-block:1px solid var(--line)}
 
 /* ───────────── BARRA DE CATEGORÍAS ───────────── */
 .cats{
@@ -321,7 +323,18 @@ p{margin:0}
 .inline-add{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--ink);color:#fff;font-size:.72rem;font-weight:700;vertical-align:-2px}
 
 /* ───────────── CARDS ───────────── */
+/* aviso de surtimiento dentro de la ficha */
+.pdp__surtido{
+  display:flex;align-items:flex-start;gap:9px;margin:14px 0 18px;
+  padding:11px 14px;border-radius:var(--r-sm);
+  background:var(--gold-wash);border-left:3px solid var(--gold-2);
+  font-size:.88rem;line-height:1.5;color:var(--tx-2)
+}
+.pdp__surtido svg{width:16px;height:16px;flex:none;margin-top:2px;color:var(--gold-2)}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+/* surtimiento: menos tarjetas, más grandes, para que se vean los rollos y los perfiles */
+.cards--surtido{grid-template-columns:repeat(2,minmax(0,1fr));max-width:900px;margin-inline:auto}
+@media (max-width:760px){.cards--surtido{grid-template-columns:1fr}}
 .card{
   display:flex;flex-direction:column;position:relative;
   background:var(--paper);border:1px solid var(--line);border-radius:var(--r-md);

@@ -249,8 +249,19 @@ window.Halcon = (function () {
     return lines.join("\n");
   }
 
+  /* grupo del catálogo al que pertenece un producto ("surtimiento" o "portafolio") */
+  function project(grupo) {
+    var grupos = DATA.grupos || [];
+    for (var i = 0; i < grupos.length; i++) {
+      if (grupos[i].id === grupo) return grupos[i];
+    }
+    return null;
+  }
+
   return {
     products: DATA.products,
+    grupos: DATA.grupos || [],
+    project: project,
     collections: DATA.collections,
     product: product,
     galleryOf: galleryOf,

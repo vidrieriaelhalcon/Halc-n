@@ -54,7 +54,7 @@
 
   /* ══════════ FILTROS ══════════ */
   var activeCat = "todos", query = "";
-  var grid = $("#grid"), empty = $("#empty"),
+  var grid = $("#grid"), gridSurtido = $("#gridSurtido"), empty = $("#empty"),
       search = $("#searchInput"), resetBtn = $("#resetBtn"),
       resultCount = $("#resultCount");
 
@@ -89,7 +89,37 @@
     }
     empty.classList.add("hidden");
 
-    grid.innerHTML = list.map(function (p) {
+    /* ══════════ DOS BLOQUES ══════════
+       · portafolio   → lo que se fabrica a la medida del cliente
+       · surtimiento  → lo que el taller vende suelto a otros talleres
+       El surtimiento tiene su propio orden (data.js → grupos). */
+    var surtido = (H.project && H.project("surtimiento")) || [];
+    var enSurtido = function (p) {
+      return surtido.lineas ? surtido.lineas.indexOf(p.id) !== -1 : false;
+    };
+
+    /* con una categoría elegida manda el filtro; sin filtro, cada tarjeta va a su bloque */
+    var listaPortafolio = activeCat === "todos" ? list.filter(function (p) { return !enSurtido(p); }) : list;
+    var listaSurtido = activeCat === "todos"
+      ? surtido.lineas.map(function (id) { return H.product(id); }).filter(Boolean)
+      : list.filter(enSurtido);
+
+    grid.innerHTML = listaPortafolio.map(tarjeta).join("");
+
+    if (gridSurtido) {
+      gridSurtido.innerHTML = listaSurtido.map(tarjeta).join("");
+      UI.$$("[data-pick]", gridSurtido).forEach(function (btn) { UI.bindPick(btn); });
+      var secSurtido = $(".sec-surtido-wrap");
+      if (secSurtido) secSurtido.style.display = listaSurtido.length ? "" : "none";
+    }
+
+    UI.$$("[data-pick]", grid).forEach(function (btn) {
+      UI.bindPick(btn);
+    });
+  }
+
+  /* ══════════ UNA TARJETA ══════════ */
+  function tarjeta(p) {
       var picked = H.has(p.id);
       var nPhotos = H.galleryOf(p).length;
       var href = "producto.html?p=" + encodeURIComponent(p.id);
@@ -129,11 +159,6 @@
           '</div>' +
         '</div>' +
       '</article>';
-    }).join("");
-
-    UI.$$("[data-pick]", grid).forEach(function (btn) {
-      UI.bindPick(btn);
-    });
   }
 
   if (search) {
