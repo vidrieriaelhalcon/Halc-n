@@ -160,7 +160,7 @@
     syncPhoto();
     mainImg.style.opacity = "0";
     setTimeout(function () {
-      mainImg.src = g.src;
+      mainImg.src = UI.vFoto(g.src);
       mainImg.alt = g.caption || prod.name;
       mainImg.style.opacity = "1";
     }, 110);
@@ -190,7 +190,7 @@
     if (i < 0) return;
     if (i !== current) {
       current = i;
-      mainImg.src = gallery[i].src;
+      mainImg.src = UI.vFoto(gallery[i].src);
       mainImg.alt = gallery[i].caption || prod.name;
       UI.$$("[data-thumb]", thumbs).forEach(function (b) {
         b.classList.toggle("is-active", parseInt(b.dataset.thumb, 10) === i);

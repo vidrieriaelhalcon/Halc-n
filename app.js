@@ -43,7 +43,7 @@
     rail.innerHTML = todos + H.collections.map(function (c) {
       var n = H.products.filter(function (p) { return p.category === c.id; }).length;
       return '<button class="cat" type="button" data-cat="' + esc(c.id) + '">' +
-        '<span class="cat__shot"><img src="' + esc(c.image) + '" alt="" loading="lazy" /></span>' +
+        '<span class="cat__shot"><img src="' + esc(UI.vFoto(c.image)) + '" alt="" loading="lazy" /></span>' +
         '<span class="cat__txt">' +
           '<span class="cat__name">' + esc(c.name) + '</span>' +
           '<span class="cat__n">' + n + (n === 1 ? " producto" : " productos") + '</span>' +
@@ -96,7 +96,7 @@
       return '<article class="card' + (picked ? " is-picked" : "") + '" data-id="' + esc(p.id) + '">' +
         '<a class="card__shot" href="' + href + '" aria-label="Ver ficha y galería de ' + esc(p.name) + '">' +
           (p.cover || p.image
-            ? '<img src="' + esc(p.cover || p.image) + '" alt="' + esc(p.name) + '" loading="lazy" />'
+            ? '<img src="' + esc(UI.vFoto(p.cover || p.image)) + '" alt="' + esc(p.name) + '" loading="lazy" />'
             : '<span class="card__noimg"><b>' + esc(p.name) + '</b>' +
                 '<small>Foto en camino</small></span>') +
           (nPhotos > 1
@@ -156,7 +156,7 @@
     worksEl.innerHTML = WORKS.map(function (w, i) {
       return '<button class="work' + (w.size === "tall" ? " work--tall" : w.size === "wide" ? " work--wide" : "") + '" ' +
         'type="button" data-work="' + i + '">' +
-        '<img src="' + esc(w.src) + '" alt="' + esc(w.caption || "Trabajo realizado") + '" loading="lazy" />' +
+        '<img src="' + esc(UI.vFoto(w.src)) + '" alt="' + esc(w.caption || "Trabajo realizado") + '" loading="lazy" />' +
         (w.caption ? '<span class="work__cap">' + esc(w.caption) + '</span>' : "") +
       '</button>';
     }).join("");
