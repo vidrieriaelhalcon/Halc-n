@@ -91,6 +91,13 @@
   }
 
   /* ══════════ TARJETAS ══════════ */
+  /* el aviso de «aquí no hay» se escribe desde aquí: el HTML no lleva texto fijo
+     para que nunca aparezca antes de que el catálogo esté armado */
+  function textoVacio(txt) {
+    var msg = empty && empty.querySelector("[data-empty-msg]");
+    if (msg) msg.textContent = txt;
+  }
+
   function render() {
     var q = query.trim().toLowerCase();
     var list = H.products.filter(function (p) {
@@ -131,12 +138,9 @@
         empty.hidden = true;
       } else {
         var soloTaller = catSoloSurtido(activeCat);
-        var msg = empty.querySelector("[data-empty-msg]");
-        if (msg) {
-          msg.textContent = (q && !list.length)
-            ? "No encontramos ese producto en el portafolio."
-            : "De esta categoría no hay nada en el catálogo: todo lo tenemos en Surtimiento a su taller, justo abajo.";
-        }
+        textoVacio((q && !list.length)
+          ? "No encontramos ese producto en el portafolio."
+          : "De esta categoría no hay nada en el catálogo: todo lo tenemos en Surtimiento a su taller, justo abajo.");
         var bajar = empty.querySelector("[data-empty-gosurtido]");
         if (bajar) bajar.classList.toggle("hidden", !listaSurtido.length || !soloTaller);
         empty.classList.remove("hidden");
