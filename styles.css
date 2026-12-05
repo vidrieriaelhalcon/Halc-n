@@ -504,12 +504,19 @@ p{margin:0}
 .ftr__dir a{line-height:1.55}
 .ftr__dir span{font-size:.8rem;color:rgba(247,244,238,.46)}
 .ftr__col--note .btn{margin-top:10px;align-self:flex-start}
-/* el aviso legal: visible pero callado, sin competir con el contenido */
-.ftr__legal{font-size:.72em;color:rgba(247,244,238,.34)}
-.ftr__legal:hover{color:rgba(247,244,238,.7)}
+/* el aviso legal: legible y visible, sin gritar */
+.ftr__legal{
+  font-size:1.06em;
+  color:rgba(247,244,238,.78);
+  text-decoration:underline;
+  text-decoration-color:rgba(216,187,125,.55);
+  text-underline-offset:3px;
+  transition:color .2s ease, text-decoration-color .2s ease;
+}
+.ftr__legal:hover{color:#fff;text-decoration-color:var(--gold-2)}
 .ftr__base{
   display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
-  padding-block:20px;border-top:1px solid var(--line-dark);font-size:.76rem;color:rgba(247,244,238,.4)
+  padding-block:20px;border-top:1px solid var(--line-dark);font-size:.82rem;color:rgba(247,244,238,.5)
 }
 
 /* ═══════════════════ FAB ═══════════════════ */
