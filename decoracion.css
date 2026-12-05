@@ -1,8 +1,13 @@
 /* ══════════════════════════════════════════════════════════
    VIDRIERÍA EL HALCÓN — Decoración de temporada
-   Decora TODA la página: guirnalda curva arriba, nieve cayendo por
-   toda la ventana, orlas doradas entre secciones, luces en el pie y
-   un adorno en el hero.
+   ──────────────────────────────────────────────────────────
+   Piezas, de arriba a abajo:
+     1 · guirnalda de pino con luces, sobre el header
+     2 · nieve cayendo por toda la página
+     3 · orlas doradas entre secciones
+     4 · rama con esferas en el hero
+     5 · luces en el pie
+     6 · filo dorado en las tarjetas al pasar el mouse
 
    Todo vive dentro de `html.hl-deco` y usa clases `hl-deco__*`.
    Si se borran decoracion.css y decoracion.js, el sitio queda igual.
@@ -13,62 +18,60 @@
   --hl-rojo-2:#8d0d13;
   --hl-oro:#d8bb7d;
   --hl-oro-2:#b9985a;
-  --hl-verde:#1f4d33;
-  --hl-verde-2:#3a7a55;
+  --hl-verde:#1d4630;
+  --hl-verde-2:#2f6b46;
+  --hl-verde-3:#3f8a5b;
   --hl-crema:#fff6df;
 }
 
-/* ══════════ 1. GUIRNALDA CURVA SOBRE EL HEADER ══════════
-   Ocupa su propia franja (no flota): el header baja y queda intacto. */
+/* ══════════ 1. GUIRNALDA ══════════
+   Una cuerda de pino que se hunde en el centro, con foquitos colgando
+   en la curva. Se construye desde un <svg> en decoracion.js: la curva
+   y las hojas se recalculan solas al cambiar el ancho, así que no se
+   rompe en celular como pasaba con la versión dibujada a mano.
+   El fondo es el mismo del header: es una sola pieza con él. */
 .hl-deco__guirnalda{
   position:relative;
   display:block;
-  height:54px;
-  background:
-    linear-gradient(180deg, #0a0908 0%, #17120f 100%);
+  height:60px;
+  background:var(--ink-bar, #000);
+  border-bottom:1px solid rgba(216,187,125,.16);
   overflow:hidden;
   z-index:92;
 }
-/* la cuerda verde que se hunde en el centro */
-.hl-deco__guirnalda::before{
-  content:"";
-  position:absolute;left:-2%;right:-2%;top:6px;height:34px;
-  border-bottom:3px solid var(--hl-verde);
-  border-radius:0 0 50% 50%/0 0 100% 100%;
-  filter:drop-shadow(0 2px 3px rgba(0,0,0,.5));
+.hl-deco__guirnalda svg{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:block;
 }
-/* agujas de pino sobre la cuerda */
-.hl-deco__guirnalda::after{
-  content:"";
-  position:absolute;left:0;right:0;top:0;height:22px;
-  background:
-    radial-gradient(circle at 4% 42%, var(--hl-verde-2) 0 42%, transparent 43%),
-    radial-gradient(circle at 12% 50%, var(--hl-verde) 0 40%, transparent 41%),
-    radial-gradient(circle at 22% 46%, var(--hl-verde-2) 0 38%, transparent 39%),
-    radial-gradient(circle at 34% 52%, var(--hl-verde) 0 42%, transparent 43%),
-    radial-gradient(circle at 46% 46%, var(--hl-verde-2) 0 40%, transparent 41%),
-    radial-gradient(circle at 58% 52%, var(--hl-verde) 0 38%, transparent 39%),
-    radial-gradient(circle at 70% 46%, var(--hl-verde-2) 0 42%, transparent 43%),
-    radial-gradient(circle at 82% 50%, var(--hl-verde) 0 40%, transparent 41%),
-    radial-gradient(circle at 92% 46%, var(--hl-verde-2) 0 38%, transparent 39%);
-  opacity:.9;
-}
-/* los foquitos, colgados de la curva */
+/* cada foquito se apoya en la cuerda con su propio halo */
 .hl-deco__guirnalda i{
   position:absolute;
-  width:7px;height:7px;margin-left:-3.5px;
+  width:8px;height:8px;margin:-4px 0 0 -4px;
   border-radius:50%;
   background:var(--hl-oro);
-  box-shadow:0 0 8px 2px rgba(216,187,125,.7);
+  transform:translate3d(0,0,0);
+}
+.hl-deco__guirnalda i::after{
+  content:"";
+  position:absolute;inset:-7px;
+  border-radius:50%;
+  background:radial-gradient(circle, currentColor 0 12%, transparent 68%);
+  opacity:.55;
   animation:hl-late 4.4s ease-in-out infinite;
 }
-.hl-deco__guirnalda i[data-color="0"]{background:var(--hl-rojo);box-shadow:0 0 9px 2px rgba(192,19,27,.65);animation-duration:3.6s}
-.hl-deco__guirnalda i[data-color="1"]{background:var(--hl-crema);box-shadow:0 0 10px 3px rgba(255,246,223,.8);animation-duration:5.2s}
-.hl-deco__guirnalda i[data-color="2"]{background:var(--hl-oro);animation-duration:4.2s}
-.hl-deco__guirnalda i[data-color="3"]{background:#9fd3b0;box-shadow:0 0 8px 2px rgba(159,211,176,.6);animation-duration:3s}
+.hl-deco__guirnalda i[data-color="0"]{background:#ff5a5f;color:#ff5a5f}
+.hl-deco__guirnalda i[data-color="1"]{background:var(--hl-crema);color:#ffe9ae}
+.hl-deco__guirnalda i[data-color="2"]{background:var(--hl-oro);color:var(--hl-oro)}
+.hl-deco__guirnalda i[data-color="3"]{background:#7fe3a3;color:#7fe3a3}
+.hl-deco__guirnalda i[data-color="0"]::after{animation-duration:3.6s}
+.hl-deco__guirnalda i[data-color="1"]::after{animation-duration:5.2s}
+.hl-deco__guirnalda i[data-color="3"]::after{animation-duration:3s}
 @keyframes hl-late{
-  0%,100%{opacity:.42}
-  50%{opacity:1}
+  0%,100%{opacity:.28}
+  50%{opacity:.95}
 }
 
 /* ══════════ 2. NIEVE EN TODA LA PÁGINA ══════════
@@ -98,8 +101,8 @@
 }
 
 /* ══════════ 3. ORLA DORADA ENTRE SECCIONES ══════════
-   Una hairline con tres rombos en el centro: marca cada cambio de
-   sección, de arriba a abajo de la página. */
+   Una hairline con un rombo al centro: marca cada cambio de sección,
+   de arriba a abajo de la página. */
 .hl-deco .section{position:relative}
 .hl-deco .section::before{
   content:"";
@@ -111,7 +114,7 @@
 }
 .hl-deco .section::after{
   content:"";
-  position:absolute;top:-3px;left:50%;transform:translateX(-50%);
+  position:absolute;top:-3px;left:50%;
   width:9px;height:9px;
   background:var(--hl-oro);
   transform:translateX(-50%) rotate(45deg);
@@ -119,40 +122,34 @@
   pointer-events:none;
   opacity:.9;
 }
-/* en la sección oscura el adorno va más claro */
-.hl-deco .section--dark::after{background:var(--hl-oro)}
 .hl-deco .section--dark::before{
   background:linear-gradient(90deg,
     transparent 0%, rgba(216,187,125,.4) 12%,
     rgba(216,187,125,.9) 50%, rgba(216,187,125,.4) 88%, transparent 100%);
 }
 
-/* ══════════ 4. ADORNO EN EL HERO ══════════
-   Rama con esferas en la esquina baja derecha, la zona sin texto. */
+/* ══════════ 4. RAMA CON ESFERAS EN EL HERO ══════════
+   Va en la esquina baja derecha, la zona sin texto. */
 .hl-deco__rincon{
   position:absolute;
   right:0;bottom:0;
-  width:clamp(170px,24vw,380px);
-  height:clamp(150px,20vw,300px);
+  width:clamp(150px,20vw,300px);
+  height:clamp(130px,17vw,240px);
   pointer-events:none;
   z-index:1;
-  background:
-    radial-gradient(ellipse 58% 46% at 82% 92%, var(--hl-verde-2) 0%, transparent 64%),
-    radial-gradient(ellipse 46% 34% at 96% 72%, var(--hl-verde) 0%, transparent 62%),
-    radial-gradient(ellipse 40% 26% at 62% 99%, var(--hl-verde) 0%, transparent 64%);
-  filter:blur(.4px) drop-shadow(0 8px 22px rgba(10,9,8,.45));
-  opacity:.95;
+  overflow:hidden;
 }
+.hl-deco__rincon svg{position:absolute;right:-4%;bottom:-6%;width:100%;height:auto;opacity:.96}
 .hl-deco__rincon i{
   position:absolute;
   border-radius:50%;
   background:radial-gradient(circle at 32% 28%, #f8ecc9, var(--hl-oro-2) 60%, #7d6335 100%);
   box-shadow:0 2px 7px rgba(10,9,8,.45), inset 0 -2px 4px rgba(0,0,0,.28);
 }
-.hl-deco__rincon i:nth-child(1){width:13px;height:13px;right:33%;bottom:27%}
-.hl-deco__rincon i:nth-child(2){width:10px;height:10px;right:18%;bottom:41%}
-.hl-deco__rincon i:nth-child(3){width:8px;height:8px;right:45%;bottom:17%}
-.hl-deco__rincon i:nth-child(4){width:7px;height:7px;right:26%;bottom:14%}
+.hl-deco__rincon i:nth-child(1){width:13px;height:13px;right:33%;bottom:29%}
+.hl-deco__rincon i:nth-child(2){width:10px;height:10px;right:19%;bottom:43%}
+.hl-deco__rincon i:nth-child(3){width:8px;height:8px;right:44%;bottom:18%}
+.hl-deco__rincon i:nth-child(4){width:7px;height:7px;right:27%;bottom:15%}
 
 /* el texto del hero siempre por delante */
 .hl-deco .hero .wrap{position:relative;z-index:2}
@@ -171,36 +168,43 @@
   pointer-events:none;
 }
 
-/* ══════════ 6. MARCOS DORADOS EN LAS TARJETAS ══════════
-   Solo un filo dorado al pasar el mouse: no cambia el tamaño ni la foto. */
-.hl-deco .card{
-  transition:box-shadow .35s ease;
-}
+/* ══════════ 6. FILO DORADO EN LAS TARJETAS ══════════
+   Solo al pasar el mouse: no cambia el tamaño ni la foto. */
+.hl-deco .card{transition:box-shadow .35s ease}
 .hl-deco .card:hover{
   box-shadow:0 0 0 1px rgba(216,187,125,.55), 0 18px 40px -18px rgba(140,12,18,.35);
 }
 
 /* ══════════ VARIANTES ══════════ */
-/* orlas apagadas a mano */
 .hl-deco--sin-orlas .section::before,
 .hl-deco--sin-orlas .section::after{display:none}
 
 /* "luces": guirnalda y orlas, sin nieve ni rama */
 .hl-deco--luces .hl-deco__nieve,
 .hl-deco--luces .hl-deco__rincon{display:none}
-/* "nieve": nieve y rama, sin guirnalda de luces */
+/* "nieve": nieve y rama, sin guirnalda */
 .hl-deco--nieve .hl-deco__guirnalda{display:none}
 
 /* ══════════ ACCESIBILIDAD ══════════ */
 .hl-deco--quieto .hl-deco__nieve{display:none}
-.hl-deco--quieto .hl-deco__guirnalda i{animation:none;opacity:.9}
+.hl-deco--quieto .hl-deco__guirnalda i::after{animation:none;opacity:.6}
 
-/* ══════════ PANTALLAS ANGOSTAS ══════════ */
+/* ══════════ PANTALLAS ANGOSTAS ══════════
+   La guirnalda no se deforma: el mismo SVG se recoloca solo. Baja de
+   alto, los foquitos se achican y se quedan todos dentro del ancho
+   (antes el último se salía por la derecha). */
 @media (max-width:640px){
-  .hl-deco__guirnalda{height:42px}
-  .hl-deco__guirnalda::before{height:26px}
-  .hl-deco__rincon{width:120px;height:110px}
+  .hl-deco__guirnalda{height:44px}
+  .hl-deco__guirnalda i{width:6px;height:6px;margin:-3px 0 0 -3px}
+  .hl-deco__guirnalda i::after{inset:-5px}
+  .hl-deco__rincon{width:120px;height:105px}
   /* menos nieve: la pantalla es del producto */
   .hl-deco__nieve b:nth-child(n+15){display:none}
   .hl-deco .section::after{width:7px;height:7px;top:-2px}
+}
+
+/* pantallas muy angostas (celulares chicos) */
+@media (max-width:380px){
+  .hl-deco__guirnalda{height:38px}
+  .hl-deco__guirnalda i{width:5px;height:5px;margin:-2.5px 0 0 -2.5px}
 }
