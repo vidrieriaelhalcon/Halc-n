@@ -100,13 +100,21 @@ function pagina({ titulo, desc, img, url, foto, nivel }) {
 let sharp = null;
 try { sharp = require("sharp"); } catch (e) { /* opcional */ }
 
+/* sin sharp no se puede dejar la ficha apuntando a una vista previa que no
+   existe: la red social mostraría un enlace sin foto. Se corta en seco. */
+if (!sharp) {
+  console.error("Falta sharp: sin él no se generan las vistas previas 1200x630.");
+  console.error("Instálalo antes de publicar:  npm install sharp");
+  console.error("(no se tocó ningún archivo)");
+  process.exit(1);
+}
+
 const CACHE = path.join(ROOT, "assets", "share");
 
 async function vista(src, destino) {
   const out = path.join(CACHE, destino + ".jpg");
   fs.mkdirSync(CACHE, { recursive: true });
   if (fs.existsSync(out)) return out;
-  if (!sharp) return null;
   const buf = fs.readFileSync(path.join(ROOT, src));
   const bg = await sharp(buf).resize(1200, 630, { fit: "cover" }).blur(26).modulate({ brightness: 0.55 }).toBuffer();
   const fg = await sharp(buf).resize(1120, 590, { fit: "inside", withoutEnlargement: true }).toBuffer();
@@ -169,5 +177,5 @@ async function vista(src, destino) {
   fs.writeFileSync(path.join(ROOT, "foto-paginas.js"), lista);
 
   console.log("✅ " + n + " páginas generadas (una por foto) en p/<producto>/" +
-    (sharp ? "" : "  ⚠️ falta sharp: no se generaron las vistas previas 1200x630"));
+    "  vistas previas 1200x630 en assets/share/");
 })();

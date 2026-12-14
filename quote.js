@@ -217,6 +217,23 @@ window.Halcon = (function () {
   }
 
   function quoteMessage() {
+    /* UN solo producto: mismo mensaje que la ficha, para que WhatsApp muestre
+       la foto de la ficha (antes salía como lista y se perdía la vista previa) */
+    if (items.length === 1) {
+      var solo = items[0];
+      var pr = product(solo.id);
+      if (pr) {
+        var uno = "Hola " + (CFG.companyName || "Vidriería El Halcón") +
+          ", me interesa cotizar: *" + pr.name + "*.";
+        if (solo.finish) uno += "\nAcabado: " + solo.finish + ".";
+        if (solo.extra && solo.extra.trim()) uno += "\nMedidas/detalles: " + solo.extra.trim();
+        if (note && note.trim()) uno += "\nNota: " + note.trim();
+        uno += "\n¿Me pueden dar precio y disponibilidad?";
+        uno += "\n\n" + shareUrl(pr, photoFor(pr));
+        return uno;
+      }
+    }
+
     if (!items.length) {
       return "Hola " + (CFG.companyName || "Vidriería El Halcón") +
         ", vi su portafolio en línea y me gustaría una cotización.";

@@ -15,6 +15,36 @@ Sitio estático publicado con GitHub Pages:
 | `app.js` / `producto.js` | Portada y ficha |
 | `build-compartir.js` | Genera `p/<producto>/` para las vistas previas |
 
+## 🧪 Pruebas (antes de publicar)
+
+```bash
+npm install     # una vez: jsdom + sharp
+npm test        # corre las 6 suites
+```
+
+| Suite | Qué vigila |
+|---|---|
+| `test-inicio.js` | catálogo de 18, dos bloques (portafolio / surtimiento), filtros, búsqueda, menú |
+| `test-fichas.js` | las 18 fichas: nombre, foto, miniaturas, visor, WhatsApp, regreso |
+| `test-cotizar.js` | un producto → mensaje con foto; varios → lista y un solo enlace |
+| `test-seguridad.js` | inyección por almacenamiento y por URL, enlaces, rastreo, EXIF, secretos |
+| `test-cache-publicacion.js` | huellas `?v=` al día, enlaces y fotos rotas, vistas previas 1200x630, peso |
+| `test-movil-legal.js` | vista fija en celular, decoración, menú, aviso legal exacto |
+
+Las pruebas **no se publican**: son solo de Node y no las carga el sitio. Si una
+falla, el comando termina con error y no hay que publicar.
+
+## 🔐 Qué se revisó de seguridad (resumen)
+
+- **No hay formularios, ni cuentas, ni servidor**: nadie puede enviar datos al sitio
+  ni entrar a un panel. No hay nada que «hackear» del lado del servidor.
+- **Todo lo que el cliente escribe se escapa** antes de dibujarse (`UI.esc`), y el
+  carrito guardado en el navegador se valida contra el catálogo real.
+- **Nada se ejecuta desde la URL**: `?tema=`, `?p=` y `?f=` no se interpretan como HTML.
+- **Ningún dato sale a terceros**: solo se enlaza (no se incrusta) a WhatsApp y Maps.
+- **Las fotos se publican sin EXIF**: no llevan GPS ni datos del teléfono.
+- **Ni una credencial en el repositorio** (revisado en todo el historial).
+
 ## ⚠️ Al cambiar el catálogo
 
 Después de editar `data.js`, ejecuta:
