@@ -113,7 +113,10 @@ console.log("\n=== 4. Enlaces que sacan al cliente del sitio ===");
     }
   }
   sinNoopener === 0 ? ok("ninguna ventana nueva se abre con permisos sobre la nuestra") : mal(sinNoopener + " enlaces sin noopener");
-  const permitidos = ["wa.me", "maps.google.com", "fonts.googleapis.com", "fonts.gstatic.com", "schema.org", "www.w3.org"];
+  /* dominios conocidos y con motivo: el propio Facebook del negocio (enlazado
+     desde el pie y declarado en los datos estructurados) y la ficha de Maps */
+  const permitidos = ["wa.me", "maps.google.com", "fonts.googleapis.com", "fonts.gstatic.com",
+    "schema.org", "www.w3.org", "www.facebook.com", "www.google.com", "tel:"];
   const raros = [...externos].filter((d) => !permitidos.includes(d));
   raros.length === 0 ? ok("solo salimos a sitios conocidos: " + [...externos].join(", ")) : mal("dominios no previstos: " + raros.join(", "));
 }
