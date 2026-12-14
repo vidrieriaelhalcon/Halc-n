@@ -170,6 +170,13 @@ const paginas = fs.readdirSync(ROOT).filter((f) => f.endsWith(".html"))
   /application\/ld\+json/.test(inicio) && /HomeAndConstructionBusiness/.test(inicio)
     ? ok("el negocio se declara a Google con dirección y teléfono")
     : mal("sin datos estructurados del negocio");
+  const ld = JSON.parse(inicio.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  (ld.telephone || []).join(" ").includes("50373060376") && (ld.telephone || []).includes("+50322815247")
+    ? ok("con los dos teléfonos que usa el negocio")
+    : mal("los datos de Google deben coincidir con la ficha del negocio");
+  Array.isArray(ld.openingHoursSpecification) && ld.openingHoursSpecification.length === 2
+    ? ok("y el mismo horario que ya figura en Google")
+    : mal("sin horario, o distinto al de la ficha de Google");
 }
 
 /* ── 8. peso: que el sitio no se vuelva lento ── */
