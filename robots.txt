@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /p/*/*/
+
+Sitemap: https://vidrieriaelhalcon.github.io/Halc-n/sitemap.xml
