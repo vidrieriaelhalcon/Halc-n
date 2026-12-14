@@ -128,7 +128,51 @@ const paginas = fs.readdirSync(ROOT).filter((f) => f.endsWith(".html"))
   chicas.length === 0 ? ok("todas son exactamente 1200x630") : mal("con medida equivocada: " + chicas.join(", "));
 }
 
-/* ── 7. peso: que el sitio no se vuelva lento ── */
+/* ── 7. que Google pueda encontrar y entender cada producto ── */
+{
+  const sm = fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8");
+  const robots = fs.readFileSync(path.join(ROOT, "robots.txt"), "utf8");
+  const locs = (sm.match(/<loc>/g) || []).length;
+  locs >= 20 ? ok("sitemap.xml con " + locs + " direcciones (inicio, productos y legal)") : mal("sitemap corto: " + locs);
+  /Sitemap: https:\/\/vidrieriaelhalcon\.github\.io\/Halc-n\/sitemap\.xml/.test(robots)
+    ? ok("robots.txt apunta al mapa del sitio")
+    : mal("robots.txt no apunta al sitemap");
+  /Disallow: \/p\/\*\/\*\//.test(robots) ? ok("las páginas por foto quedan fuera del buscador (solo para compartir)") : mal("las páginas por foto se indexan");
+
+  /* cada ficha de producto es una página real, no un salto */
+  const datos = require("vm").runInNewContext(
+    fs.readFileSync(path.join(ROOT, "data.js"), "utf8") + ";window.EL_HALCON_DATA",
+    { window: {} }
+  );
+  const malas = [];
+  for (const p of datos.products) {
+    const f = path.join(ROOT, "p", p.id, "index.html");
+    if (!fs.existsSync(f)) { malas.push(p.id + ": falta"); continue; }
+    const html = fs.readFileSync(f, "utf8");
+    const problemas = [];
+    if (/http-equiv="refresh"/.test(html)) problemas.push("sigue siendo un salto");
+    if (!/<h1>[^<]{3,}</.test(html)) problemas.push("sin título visible");
+    if (!new RegExp(p.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).test(html)) problemas.push("no nombra el producto");
+    if (!/"@type":\s*"Product"/.test(html)) problemas.push("sin datos de producto");
+    if (!/<img[^>]+alt="[^"]+"/.test(html)) problemas.push("foto sin descripción");
+    if (!/canonical/.test(html)) problemas.push("sin dirección oficial");
+    if (problemas.length) malas.push(p.id + ": " + problemas.join(", "));
+  }
+  malas.length === 0
+    ? ok("las 18 fichas son páginas completas que Google puede leer")
+    : mal("fichas incompletas → " + malas.slice(0, 4).join(" | "));
+
+  /* el inicio declara su dirección oficial */
+  const inicio = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+  /rel="canonical" href="https:\/\/vidrieriaelhalcon\.github\.io\/Halc-n\/"/.test(inicio)
+    ? ok("el inicio declara su dirección oficial")
+    : mal("el inicio no declara canonical");
+  /application\/ld\+json/.test(inicio) && /HomeAndConstructionBusiness/.test(inicio)
+    ? ok("el negocio se declara a Google con dirección y teléfono")
+    : mal("sin datos estructurados del negocio");
+}
+
+/* ── 8. peso: que el sitio no se vuelva lento ── */
 {
   const js = fs.readdirSync(ROOT).filter((f) => f.endsWith(".js") && f !== "build-compartir.js" && f !== "versionar.js");
   const kb = js.reduce((t, f) => t + fs.statSync(path.join(ROOT, f)).size, 0) / 1024;

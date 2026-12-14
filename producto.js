@@ -69,9 +69,11 @@
         document.head.appendChild(tw);
       }
     });
+    /* La dirección oficial de este producto es su página estática p/<id>/,
+       que es la que Google indexa. Así no competimos con ella como duplicado. */
     var link = document.createElement("link");
     link.rel = "canonical";
-    link.href = window.location.href;
+    link.href = "https://vidrieriaelhalcon.github.io/Halc-n/p/" + encodeURIComponent(prod.id) + "/";
     document.head.appendChild(link);
   } catch (e) { /* file:// */ }
 

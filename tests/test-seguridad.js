@@ -153,9 +153,14 @@ console.log("\n=== 6. Lo que las fotos podrían contar sin querer ===");
 console.log("\n=== 7. Repositorio y publicación ===");
 {
   let historial = "";
-  try { historial = execSync("git log --all -p", { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 28 }); } catch (e) { historial = ""; }
+  /* se excluye la propia carpeta de pruebas: aquí están escritos los patrones
+     que se buscan, y si no, la prueba se encontraría a sí misma */
+  try {
+    historial = execSync('git log --all -p -- . ":(exclude)tests/**"', { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 28 });
+  } catch (e) { historial = ""; }
+  const soloArchivosReales = historial.split(/^diff --git /m).filter((bloque) => !/^a\/tests\//.test(bloque)).join("\n");
   const patrones = [/ghp_[A-Za-z0-9]{20,}/, /gho_[A-Za-z0-9]{20,}/, /sk-[A-Za-z0-9]{20,}/, /BEGIN [A-Z ]*PRIVATE KEY/, /aws_secret_access_key/i];
-  const filtrado = historial.replace(/vidrieriaelhalcon/g, "");
+  const filtrado = soloArchivosReales.replace(/vidrieriaelhalcon/g, "");
   const hallado = patrones.some((p) => p.test(filtrado));
   hallado ? mal("¡hay algo con pinta de credencial en el historial!") : ok("ni una credencial en todo el historial de git");
 
