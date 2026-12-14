@@ -86,7 +86,7 @@
         '<div class="pdp__main' + (sinFoto ? " pdp__main--sinfoto" : "") + '">' +
           (sinFoto
             ? '<div class="pdp__noimg"><b>' + esc(prod.name) + '</b><small>Foto en camino</small></div>'
-            : '<img id="mainImg" src="' + esc(gallery[0].src) + '" alt="' + esc(prod.name) + '" />') +
+            : '<img id="mainImg" src="' + esc(UI.vFoto(gallery[0].src)) + '" alt="' + esc(prod.name) + '" />') +
           '<button class="pdp__zoom" id="zoomBtn" type="button" aria-label="Ampliar imagen">' +
             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>' +
           '</button>' +
@@ -95,7 +95,7 @@
           ? '<div class="pdp__thumbs" id="thumbs" aria-label="Más fotos de este producto">' +
               gallery.map(function (g, i) {
                 return '<button class="pdp__thumb' + (i === 0 ? " is-active" : "") + '" type="button" data-thumb="' + i + '" aria-label="Ver foto ' + (i + 1) + ' de ' + gallery.length + '">' +
-                  '<img src="' + esc(g.src) + '" alt="" loading="lazy" /></button>';
+                  '<img src="' + esc(UI.vFoto(g.src)) + '" alt="" loading="lazy" /></button>';
               }).join("") +
             '</div>'
           : "") +

@@ -1,0 +1,14 @@
+{
+  "name": "vidrieria-el-halcon",
+  "private": true,
+  "description": "Portafolio de Vidriería El Halcón — sitio estático",
+  "scripts": {
+    "build": "node build-compartir.js && node versionar.js",
+    "test": "node tests/correr.js",
+    "versiones": "node versionar.js"
+  },
+  "devDependencies": {
+    "jsdom": "^24.0.0",
+    "sharp": "^0.33.0"
+  }
+}

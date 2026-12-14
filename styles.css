@@ -529,7 +529,7 @@ p{margin:0}
 .ftr__col--note .btn{margin-top:10px;align-self:flex-start}
 /* el aviso legal: legible y visible, sin gritar */
 .ftr__legal{
-  font-size:1.06em;
+  font-size:1.28em;letter-spacing:.005em;font-weight:500;
   color:rgba(247,244,238,.78);
   text-decoration:underline;
   text-decoration-color:rgba(216,187,125,.55);
