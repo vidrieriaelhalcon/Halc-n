@@ -177,6 +177,12 @@ const paginas = fs.readdirSync(ROOT).filter((f) => f.endsWith(".html"))
   Array.isArray(ld.openingHoursSpecification) && ld.openingHoursSpecification.length === 2
     ? ok("y el mismo horario que ya figura en Google")
     : mal("sin horario, o distinto al de la ficha de Google");
+  (ld.sameAs || []).some((u) => /facebook\.com\/vidrieria\.elhalcon/.test(u))
+    ? ok("se declara la página de Facebook oficial del negocio")
+    : mal("Google no puede unir el sitio con el Facebook oficial");
+  (ld.sameAs || []).some((u) => /google\.com\/maps/.test(u)) && ld.hasMap
+    ? ok("y la ficha de Google Maps (nada de datos contradictorios)")
+    : mal("sin enlace a la ficha de Maps");
 }
 
 /* ── 8. peso: que el sitio no se vuelva lento ── */
